@@ -71,13 +71,14 @@ import ProtectedRoute, {
   PublicRoute,
 } from './components/auth/ProtectedRoute';
 
+import SSOCallbackRoute from './components/auth/SSOCallbackRoute';
+
 // Pages
 // FAMILY: pages load on first visit (lazy) so startup only parses what the first screen needs
-import Login from './pages/auth/Login';
-import UserCreation from './pages/auth/UserCreation';
-import SSOCallbackRoute from './components/auth/SSOCallbackRoute';
-import ForceChangePassword from './pages/auth/ForceChangePassword';
-import Dashboard from './pages/Dashboard';
+const Login = lazy(() => import('./pages/auth/Login'));
+const UserCreation = lazy(() => import('./pages/auth/UserCreation'));
+const ForceChangePassword = lazy(() => import('./pages/auth/ForceChangePassword'));
+const Dashboard = lazy(() => import('./pages/Dashboard'));
 const ExportPage = lazy(() => import('./pages/ExportPage'));
 const PatientInfo = lazy(() => import('./pages/medical/Patient-Info'));
 const Medication = lazy(() => import('./pages/medical/Medication'));
@@ -101,7 +102,6 @@ const EmergencyContacts = lazy(
   () => import('./pages/medical/EmergencyContacts')
 );
 const FamilyHistory = lazy(() => import('./pages/medical/FamilyHistory'));
-const PlaceholderPage = lazy(() => import('./pages/PlaceholderPage'));
 const Settings = lazy(() => import('./pages/Settings'));
 const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'));
 const ModelManagement = lazy(() => import('./pages/admin/ModelManagement'));
@@ -151,15 +151,19 @@ import './App.css';
 const ImagingViewer = lazy(() => import('./pages/medical/ImagingViewer'));
 
 // FAMILY: small, centered spinner shown while a page's code loads
-const PageLoading = () => (
-  <div
-    role="status"
-    aria-live="polite"
-    style={{ display: 'flex', justifyContent: 'center', padding: '48px 0' }}
-  >
-    <Loader size="md" />
-  </div>
-);
+function PageLoading() {
+  const { t } = useTranslation('common', { useSuspense: false });
+  return (
+    <div
+      role="status"
+      aria-label={t('labels.loading', 'Loading...')}
+      aria-live="polite"
+      style={{ display: 'flex', justifyContent: 'center', padding: '48px 0' }}
+    >
+      <Loader size="md" />
+    </div>
+  );
+}
 
 // Entity to component mapping for dynamic route generation
 const ENTITY_COMPONENT_MAP = {
@@ -535,7 +539,7 @@ function App() {
                               path="/patients/:section?"
                               element={
                                 <ProtectedRoute>
-                                  <PlaceholderPage />
+                                  <Navigate to="/patients/me" replace />
                                 </ProtectedRoute>
                               }
                             />
@@ -880,8 +884,8 @@ function App() {
                             />
                             {/* Default redirect */}
                             <Route
-                              path="/"
-                              element={<Navigate to="/dashboard" />}
+                              path="*"
+                              element={<Navigate to="/dashboard" replace />}
                             />
                           </Routes>
                         </Suspense>

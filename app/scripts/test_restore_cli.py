@@ -8,7 +8,8 @@ import sys
 from pathlib import Path
 
 
-def test_command(cmd, description):
+# FAMILY: CLI helper, not a parametrized pytest case.
+def run_cli_check(cmd, description):
     """Test a command and report result"""
     print(f"Testing: {description}")
     print(f"  Command: {' '.join(cmd)}")
@@ -54,7 +55,7 @@ def main():
 
     passed = 0
     for cmd, description in tests:
-        if test_command(cmd, description):
+        if run_cli_check(cmd, description):
             passed += 1
 
     print(f"\nResults: {passed}/{len(tests)} tests passed")

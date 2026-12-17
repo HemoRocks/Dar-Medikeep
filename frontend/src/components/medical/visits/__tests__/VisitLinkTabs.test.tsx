@@ -154,7 +154,8 @@ const buildTree = (key: TypeKey, props: TabProps = {}) => {
 
 /** Renders the tab buttons and panels with one type's tab open. */
 const renderTab = (key: TypeKey, props: TabProps = {}) =>
-  render(buildTree(key, props));
+  // FAMILY: Disable menu transitions so visibility checks don't race animation in jsdom.
+  render(buildTree(key, props), { mantineEnv: 'test' });
 
 /** Per-type visit-side rows returned by getEncounterLinks. */
 let linkRows: Record<string, unknown[]>;

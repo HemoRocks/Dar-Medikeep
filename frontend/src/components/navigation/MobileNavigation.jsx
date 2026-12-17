@@ -1,3 +1,4 @@
+import { useFocusReturn, useFocusTrap } from '@mantine/hooks';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { IconX } from '@tabler/icons-react';
@@ -35,17 +36,33 @@ const MobileNavigation = ({
     onClose();
   };
 
+  // FAMILY: keep keyboard navigation in the open drawer and return to its trigger.
+  const trap = useFocusTrap(isOpen);
+  useFocusReturn({ opened: isOpen });
   if (!isOpen) return null;
 
   return (
     <div className="mobile-navigation-overlay" onClick={onClose}>
-      <nav className="mobile-navigation" onClick={e => e.stopPropagation()}>
+      <nav
+        ref={trap}
+        className="mobile-navigation"
+        aria-label={t('family:nav.menu', 'Navigation')}
+        onClick={e => e.stopPropagation()}
+        onKeyDown={event => {
+          if (event.key === 'Escape' && !event.defaultPrevented) {
+            event.stopPropagation();
+            onClose();
+          }
+        }}
+      >
         <div className="mobile-nav-header">
-          <h3>{t('shared:labels.dashboard', 'Navigation')}</h3>
+          <h3>{t('family:nav.menu', 'Navigation')}</h3>
           <button
+            data-autofocus
+            type="button"
             className="mobile-nav-close"
             onClick={onClose}
-            aria-label="Close navigation"
+            aria-label={t('family:nav.close', 'Close navigation')}
           >
             <IconX size={18} />
           </button>

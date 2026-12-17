@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { screen, within, fireEvent } from '@testing-library/react';
+import { screen, within, fireEvent, waitFor } from '@testing-library/react';
 import render from '../../../test-utils/render';
 import PageHeader from '../PageHeader';
 
@@ -53,4 +53,17 @@ describe('PageHeader back button (mobile navigation)', () => {
       screen.getByRole('button', { name: /Retour au tableau de bord/ })
     ).toBeInTheDocument();
   });
+});
+
+// FAMILY: the drawer must be dismissible without a pointer.
+it('moves focus into the mobile menu and restores it on Escape', async () => {
+  render(<PageHeader title="Test" />);
+  const trigger = screen.getByRole('button', { name: 'Toggle navigation menu' });
+  trigger.focus();
+  const nav = openMobileMenu();
+  const close = nav.getByRole('button', { name: 'Close navigation' });
+  await waitFor(() => expect(close).toHaveFocus());
+  fireEvent.keyDown(close, { key: 'Escape' });
+  expect(screen.queryByRole('navigation')).toBeNull();
+  await waitFor(() => expect(trigger).toHaveFocus());
 });

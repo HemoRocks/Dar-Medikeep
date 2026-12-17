@@ -29,10 +29,12 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+import ts from 'typescript';
+
 const DEFAULT_SRC_DIR = path.join(__dirname, '..', 'src');
 const LOCALES_DIR = path.join(__dirname, '..', 'public', 'locales');
-const ALL_LOCALES = ['en', 'de', 'el', 'es', 'fr', 'it', 'nl', 'pl', 'pt', 'ru', 'sv', 'th', 'zh'];
-const ALL_NAMESPACES = ['admin', 'auth', 'common', 'documents', 'errors', 'imaging', 'invitations', 'labresults', 'medical', 'navigation', 'notifications', 'reportPdf', 'reports', 'settings', 'shared', 'vitals'];
+const ALL_LOCALES = ['en', 'ar', 'de', 'el', 'es', 'fr', 'it', 'nl', 'pl', 'pt', 'ru', 'sv', 'th', 'zh'];
+const ALL_NAMESPACES = ['admin', 'auth', 'common', 'documents', 'errors', 'imaging', 'invitations', 'labresults', 'medical', 'navigation', 'notifications', 'reportPdf', 'reports', 'settings', 'shared', 'vitals', 'family'];
 const DEFAULT_NS = 'common';
 const PLURAL_SUFFIXES = ['zero', 'one', 'two', 'few', 'many', 'other'];
 
@@ -93,6 +95,23 @@ Examples:
 // ─── Locale Data Loading ─────────────────────────────────────────────
 
 function loadJSON(locale, namespace) {
+  // FAMILY: these bundles are TS object literals registered at startup.
+  // Read their keys without executing app code or initializing i18next.
+  if (namespace === 'family' && ['en', 'ar'].includes(locale)) {
+    const source = fs.readFileSync(path.join(DEFAULT_SRC_DIR, 'family/i18n.ts'), 'utf8');
+    const file = ts.createSourceFile('i18n.ts', source, ts.ScriptTarget.Latest);
+    const bundle = file.statements.filter(ts.isVariableStatement)
+      .flatMap(statement => statement.declarationList.declarations)
+      .find(declaration => declaration.name.getText(file) === locale);
+    function readObject(node) {
+      if (ts.isStringLiteralLike(node)) return node.text;
+      if (!ts.isObjectLiteralExpression(node)) throw new Error('Unexpected family translation');
+      return Object.fromEntries(node.properties.map(prop => [
+        prop.name.text, readObject(prop.initializer),
+      ]));
+    }
+    return readObject(bundle.initializer);
+  }
   const filePath = path.join(LOCALES_DIR, locale, `${namespace}.json`);
   if (!fs.existsSync(filePath)) return null;
   return JSON.parse(fs.readFileSync(filePath, 'utf8'));

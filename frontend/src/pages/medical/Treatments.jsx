@@ -649,7 +649,8 @@ const Treatments = () => {
             refreshData();
           }
         }}
-        title={editingTreatment ? 'Edit Treatment' : 'Add New Treatment'}
+        // FAMILY: translate the dialog heading as well as the form fields.
+        title={editingTreatment ? t('family:treatmentTitle.edit') : t('family:treatmentTitle.add')}
         editingTreatment={editingTreatment}
         patientId={currentPatient?.id}
         formData={formData}

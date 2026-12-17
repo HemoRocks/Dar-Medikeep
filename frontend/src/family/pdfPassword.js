@@ -16,8 +16,6 @@ const WRONG = 'PDF_PASSWORD_WRONG';
 
 let queue = Promise.resolve();
 
-const say = (key, options) => i18n.t(`family:pdfPassword.${key}`, options);
-
 function showDialog(fileName, wasWrong) {
   return new Promise(resolve => {
     const dialog = document.createElement('dialog');
@@ -30,13 +28,13 @@ function showDialog(fileName, wasWrong) {
 
     const title = document.createElement('h2');
     title.id = 'dar-pdf-password-title';
-    title.textContent = say('title');
+    title.textContent = i18n.t('family:pdfPassword.title');
 
     const body = document.createElement('p');
-    body.textContent = say('body', { name: fileName || 'PDF' });
+    body.textContent = i18n.t('family:pdfPassword.body', { name: fileName || 'PDF' });
 
     const label = document.createElement('label');
-    label.textContent = say('label');
+    label.textContent = i18n.t('family:pdfPassword.label');
     const input = document.createElement('input');
     input.type = 'password';
     input.autocomplete = 'off';
@@ -46,7 +44,7 @@ function showDialog(fileName, wasWrong) {
     const error = document.createElement('p');
     error.className = 'dar-pdf-password-error';
     error.setAttribute('role', 'alert');
-    error.textContent = wasWrong ? say('wrong') : '';
+    error.textContent = wasWrong ? i18n.t('family:pdfPassword.wrong') : '';
     error.hidden = !wasWrong;
 
     const actions = document.createElement('div');
@@ -54,11 +52,11 @@ function showDialog(fileName, wasWrong) {
     const cancel = document.createElement('button');
     cancel.type = 'button';
     cancel.className = 'dar-pdf-password-cancel';
-    cancel.textContent = say('cancel');
+    cancel.textContent = i18n.t('family:pdfPassword.cancel');
     const submit = document.createElement('button');
     submit.type = 'submit';
     submit.className = 'dar-pdf-password-open';
-    submit.textContent = say('open');
+    submit.textContent = i18n.t('family:pdfPassword.open');
     actions.append(cancel, submit);
 
     form.append(title, body, label, error, actions);

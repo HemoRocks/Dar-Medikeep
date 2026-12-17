@@ -492,16 +492,12 @@ export default function LabImport({ forVitals = false }) {
   return (
     <Container size="lg" py="sm" className="fh-labs">
       <PageHeader
-        title={t(
-          forVitals ? 'family:vitalsImport.title' : 'family:labs.importTitle'
-        )}
+        title={forVitals ? t('family:vitalsImport.title') : t('family:labs.importTitle')}
         icon={forVitals ? '❤️' : '🧪'}
       />
       <Stack gap="md" mt="md">
         <Text c="dimmed">
-          {t(
-            forVitals ? 'family:vitalsImport.intro' : 'family:labs.importIntro'
-          )}
+          {forVitals ? t('family:vitalsImport.intro') : t('family:labs.importIntro')}
         </Text>
 
         {!forVitals && (
@@ -511,9 +507,7 @@ export default function LabImport({ forVitals = false }) {
         )}
 
         <Select
-          label={t(
-            forVitals ? 'family:vitalsImport.forWhom' : 'family:labs.forWhom'
-          )}
+          label={forVitals ? t('family:vitalsImport.forWhom') : t('family:labs.forWhom')}
           data={members.map(m => ({
             value: String(m.id),
             label: memberName(m),
@@ -550,18 +544,10 @@ export default function LabImport({ forVitals = false }) {
             </Dropzone.Idle>
             <div>
               <Text fw={600}>
-                {t(
-                  forVitals
-                    ? 'family:vitalsImport.dropTitle'
-                    : 'family:labs.dropTitle'
-                )}
+                {forVitals ? t('family:vitalsImport.dropTitle') : t('family:labs.dropTitle')}
               </Text>
               <Text size="sm" c="dimmed">
-                {t(
-                  forVitals
-                    ? 'family:vitalsImport.dropHint'
-                    : 'family:labs.dropHint'
-                )}
+                {forVitals ? t('family:vitalsImport.dropHint') : t('family:labs.dropHint')}
               </Text>
             </div>
           </Group>

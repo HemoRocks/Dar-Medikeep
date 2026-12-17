@@ -1,19 +1,24 @@
-"""Per-thread DNS pinning for libraries that resolve hosts themselves (requests, smtplib).
+"""Context-local DNS pinning for libraries that resolve hosts themselves (requests, smtplib).
 
-Inside ``pinned_resolution`` the current thread resolves the pinned hostname only to the
-validated addresses and fails to resolve any other host; other threads are unaffected.
+Inside ``pinned_resolution`` the current context resolves the pinned hostname only to the
+validated addresses and fails to resolve any other host; unrelated contexts are unaffected.
 The URL keeps its hostname, so TLS SNI, certificate checks and the Host header still use it.
 """
 
 import socket
 import threading
 from contextlib import contextmanager
+from contextvars import ContextVar
 from typing import Dict, Iterator, Optional, Sequence, Tuple
 
 from app.core.utils.url_security import _IpAddress
 
 _original_getaddrinfo = socket.getaddrinfo
-_state = threading.local()
+# FAMILY: Apprise can dispatch even a sequential send through a coordinator
+# thread. It copies the calling context, but not thread-local variables.
+_pins: ContextVar[Optional[Dict[str, Tuple[_IpAddress, ...]]]] = ContextVar(
+    "notification_dns_pins", default=None
+)
 _install_lock = threading.Lock()
 
 
@@ -27,7 +32,7 @@ def _host_key(host) -> str:
 def _pinned_getaddrinfo(
     host, port, family=0, type=0, proto=0, flags=0  # pylint: disable=redefined-builtin
 ):
-    pins: Optional[Dict[str, Tuple[_IpAddress, ...]]] = getattr(_state, "pins", None)
+    pins = _pins.get()
     if pins is None:
         return _original_getaddrinfo(host, port, family, type, proto, flags)
 
@@ -60,14 +65,13 @@ def _install() -> None:
 
 @contextmanager
 def pinned_resolution(hostname: str, ips: Sequence[_IpAddress]) -> Iterator[None]:
-    """Resolve ``hostname`` only to ``ips`` in this thread; any other host fails to resolve.
+    """Resolve ``hostname`` only to ``ips`` in this context; any other host fails to resolve.
 
     ``ips`` must already be validated, for example by ``validate_integration_url``.
     """
     _install()
-    previous = getattr(_state, "pins", None)
-    _state.pins = {_host_key(hostname): tuple(ips)}
+    token = _pins.set({_host_key(hostname): tuple(ips)})
     try:
         yield
     finally:
-        _state.pins = previous
+        _pins.reset(token)

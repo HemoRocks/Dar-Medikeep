@@ -69,7 +69,9 @@ class FakeRemote:
 def source_locales(monkeypatch):
     """Read the translations from frontend/public/locales, not a stale local build."""
     monkeypatch.setattr(
-        report_translations, "_LOCALES_DIR", Path("frontend/public/locales").resolve()
+        report_translations,
+        "_LOCALES_DIR",
+        Path(__file__).resolve().parents[2] / "frontend/public/locales",
     )
     monkeypatch.setattr(report_translations, "_cache", {})
 

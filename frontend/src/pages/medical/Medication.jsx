@@ -522,6 +522,15 @@ const Medication = () => {
     clampPage(processedMedications.length);
   }, [processedMedications.length, clampPage]);
 
+  // FAMILY: count all quick filters in one pass, independent of search and view changes.
+  const typeCounts = useMemo(() => {
+    const counts = new Map();
+    for (const { medication_type: type } of medications) {
+      counts.set(type, (counts.get(type) || 0) + 1);
+    }
+    return counts;
+  }, [medications]);
+
   if (listLoading) {
     return (
       <MedicalPageLoading
@@ -568,7 +577,7 @@ const Medication = () => {
 
         {/* Quick Type Filters */}
         <Paper p="xs" radius="md" withBorder>
-          <Group gap="xs" wrap="wrap">
+          <Group gap="xs" wrap="wrap" className="dar-medication-types">
             <Text size="sm" fw={500} c="dimmed">
               <IconFilter
                 size={16}
@@ -576,118 +585,32 @@ const Medication = () => {
               />
               {t('medications.quickFilter', 'Quick Filter')}:
             </Text>
-            <Button
-              variant={
-                dataManagement.filters.medicationType === 'all'
-                  ? 'filled'
-                  : 'light'
-              }
-              size="xs"
-              onClick={() =>
-                dataManagement.updateFilter('medicationType', 'all')
-              }
-            >
-              {t('medications.allTypes', 'All Types')}
-              <Badge size="xs" ms={4} variant="filled" color="dark">
-                {medications.length}
-              </Badge>
-            </Button>
-            <Button
-              variant={
-                dataManagement.filters.medicationType ===
-                MEDICATION_TYPES.PRESCRIPTION
-                  ? 'filled'
-                  : 'light'
-              }
-              size="xs"
-              leftSection={<IconPill size={14} />}
-              onClick={() =>
-                dataManagement.updateFilter(
-                  'medicationType',
-                  MEDICATION_TYPES.PRESCRIPTION
-                )
-              }
-            >
-              {t('medications.types.prescription')}
-              <Badge size="xs" ms={4} variant="filled" color="dark">
-                {
-                  medications.filter(
-                    m => m.medication_type === MEDICATION_TYPES.PRESCRIPTION
-                  ).length
-                }
-              </Badge>
-            </Button>
-            <Button
-              variant={
-                dataManagement.filters.medicationType ===
-                MEDICATION_TYPES.SUPPLEMENT
-                  ? 'filled'
-                  : 'light'
-              }
-              size="xs"
-              onClick={() =>
-                dataManagement.updateFilter(
-                  'medicationType',
-                  MEDICATION_TYPES.SUPPLEMENT
-                )
-              }
-            >
-              {t('medications.types.supplement')}
-              <Badge size="xs" ms={4} variant="filled" color="dark">
-                {
-                  medications.filter(
-                    m => m.medication_type === MEDICATION_TYPES.SUPPLEMENT
-                  ).length
-                }
-              </Badge>
-            </Button>
-            <Button
-              variant={
-                dataManagement.filters.medicationType === MEDICATION_TYPES.OTC
-                  ? 'filled'
-                  : 'light'
-              }
-              size="xs"
-              onClick={() =>
-                dataManagement.updateFilter(
-                  'medicationType',
-                  MEDICATION_TYPES.OTC
-                )
-              }
-            >
-              {t('medications.types.otc')}
-              <Badge size="xs" ms={4} variant="filled" color="dark">
-                {
-                  medications.filter(
-                    m => m.medication_type === MEDICATION_TYPES.OTC
-                  ).length
-                }
-              </Badge>
-            </Button>
-            <Button
-              variant={
-                dataManagement.filters.medicationType ===
-                MEDICATION_TYPES.HERBAL
-                  ? 'filled'
-                  : 'light'
-              }
-              size="xs"
-              onClick={() =>
-                dataManagement.updateFilter(
-                  'medicationType',
-                  MEDICATION_TYPES.HERBAL
-                )
-              }
-            >
-              {t('medications.types.herbal')}
-              <Badge size="xs" ms={4} variant="filled" color="dark">
-                {
-                  medications.filter(
-                    m => m.medication_type === MEDICATION_TYPES.HERBAL
-                  ).length
-                }
-              </Badge>
-            </Button>
+            {[
+              ['all', t('medications.allTypes', 'All Types')],
+              [MEDICATION_TYPES.PRESCRIPTION, t('medications.types.prescription')],
+              [MEDICATION_TYPES.SUPPLEMENT, t('medications.types.supplement')],
+              [MEDICATION_TYPES.OTC, t('medications.types.otc')],
+              [MEDICATION_TYPES.HERBAL, t('medications.types.herbal')],
+            ].map(([type, label]) => {
+              const selected = dataManagement.filters.medicationType === type;
+              return (
+                <Button
+                  key={type}
+                  variant={selected ? 'filled' : 'light'}
+                  aria-pressed={selected}
+                  size="xs"
+                  leftSection={
+                    type === MEDICATION_TYPES.PRESCRIPTION ? <IconPill size={14} /> : null
+                  }
+                  onClick={() => dataManagement.updateFilter('medicationType', type)}
+                >
+                  {label.replaceAll('/', '/\u200b')}
+                  <Badge size="xs" ms={4} variant="filled" color="dark">
+                    {type === 'all' ? medications.length : typeCounts.get(type) || 0}
+                  </Badge>
+                </Button>
+              );
+            })}
           </Group>
         </Paper>
 

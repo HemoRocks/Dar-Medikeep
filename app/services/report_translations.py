@@ -38,10 +38,11 @@ def _resolve_locales_dir() -> Path:
         candidates.append(Path(sys._MEIPASS) / "frontend" / "build" / "locales")
 
     project_root = Path(__file__).resolve().parents[2]
-    # Production build
-    candidates.append(project_root / "frontend" / "build" / "locales")
-    # Dev mode
+    # FAMILY: Prefer live sources in checkouts where a previous build may be stale.
     candidates.append(project_root / "frontend" / "public" / "locales")
+    candidates.append(project_root / "frontend" / "build" / "locales")
+    # FAMILY: The production Docker image serves the Vite build from /app/static.
+    candidates.append(project_root / "static" / "locales")
 
     for candidate in candidates:
         if candidate.is_dir() and (candidate / "en" / "reportPdf.json").exists():

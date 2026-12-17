@@ -97,7 +97,8 @@ const PageHeader = ({
               <button
                 className={`header-mobile-nav-toggle ${isMobileNavOpen ? 'active' : ''}`}
                 onClick={toggleMobileNav}
-                aria-label="Toggle navigation menu"
+                // FAMILY: localize the accessible name of the mobile menu.
+                aria-label={t('family:nav.toggle', 'Toggle navigation menu')}
                 aria-expanded={isMobileNavOpen}
                 type="button"
               >

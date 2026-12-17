@@ -42,7 +42,10 @@ const locales = readdirSync(LOCALES_DIR, { withFileTypes: true })
 
 describe('link panel descriptions', () => {
   it('has every locale', () => {
-    expect(locales).toHaveLength(14); // FAMILY: upstream 13 plus Arabic
+    // FAMILY: Arabic is shipped alongside the original 13 locales.
+    expect(locales.sort()).toEqual([
+      'ar', 'de', 'el', 'en', 'es', 'fr', 'it', 'nl', 'pl', 'pt', 'ru', 'sv', 'th', 'zh',
+    ]);
   });
 
   it.each(locales)(

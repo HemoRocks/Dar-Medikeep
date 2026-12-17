@@ -16,7 +16,7 @@ from app.core.logging.constants import LogFields, sanitize_log_input
 from app.core.utils.datetime_utils import set_application_startup_time
 from app.core.utils.security import redact_database_url
 from app.services.imaging_storage import remove_stale_import_staging
-from app.services.notification_handlers import create_notification_handler
+from app.services.notification_handlers import handle_notification_event
 
 logger = get_logger(__name__, "app")
 
@@ -166,6 +166,13 @@ def _log_effective_auth_mode():
     )
 
 
+# FAMILY: keep the same subscriber across repeated ASGI lifespan starts.
+async def _notify_on_event(event):
+    from app.core.database.database import SessionLocal
+
+    await handle_notification_event(event, SessionLocal)
+
+
 async def startup_event():
     """Initialize database tables on startup"""
     # Record the actual application startup time
@@ -209,11 +216,10 @@ async def startup_event():
     from app.core.database.database import SessionLocal
 
     registry = get_event_registry()
-    notification_handler = create_notification_handler(SessionLocal)
 
     event_count = 0
     for event_metadata in registry.all():
-        event_bus.subscribe(event_metadata.event_type, notification_handler)
+        event_bus.subscribe(event_metadata.event_type, _notify_on_event)
         event_count += 1
 
     logger.info(
