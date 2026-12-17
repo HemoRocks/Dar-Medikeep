@@ -174,7 +174,9 @@ const PatientPhotoUpload = ({
             accept="image/*"
             onChange={handleUpload}
             disabled={disabled || isUploading}
-            placeholder="Choose photo"
+            // FAMILY: expose the same localized name to screen readers.
+            placeholder={t('family:choosePhoto', 'Choose photo')}
+            aria-label={t('family:choosePhoto', 'Choose photo')}
             leftSection={<IconCamera size={16} />}
             clearable={false}
             radius="md"

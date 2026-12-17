@@ -6,7 +6,8 @@ import {
   useMemo,
 } from 'react';
 import { notifications } from '@mantine/notifications';
-import { IconCheck, IconX } from '@tabler/icons-react';
+// FAMILY: static imports allow unused icons to be removed.
+import { IconCheck, IconX, IconAlertTriangle, IconExclamationMark } from '@tabler/icons-react';
 import { apiService } from '../../services/api';
 import {
   getPaperlessSettings,
@@ -443,9 +444,6 @@ const useDocumentManagerCore = ({
           );
 
           if (isManualSync) {
-            const { notifications } = await import('@mantine/notifications');
-            const { IconExclamationMark } = await import('@tabler/icons-react');
-
             notifications.show({
               title: 'Sync Check Skipped',
               message:
@@ -569,10 +567,6 @@ const useDocumentManagerCore = ({
 
         // Show notification for manual sync with results
         if (isManualSync) {
-          const { notifications } = await import('@mantine/notifications');
-          const { IconCheck, IconAlertTriangle } =
-            await import('@tabler/icons-react');
-
           if (missingCount > 0) {
             notifications.show({
               title: 'Sync Check Complete',
@@ -621,9 +615,6 @@ const useDocumentManagerCore = ({
 
         // Show error notification for manual sync
         if (isManualSync) {
-          const { notifications } = await import('@mantine/notifications');
-          const { IconX } = await import('@tabler/icons-react');
-
           notifications.show({
             title: 'Sync Check Failed',
             message: `Failed to check Paperless sync status: ${err.message}. Please check your Paperless connection.`,

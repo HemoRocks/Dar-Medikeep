@@ -111,6 +111,24 @@ class TestEventBus:
         assert received[0] == event
 
     @pytest.mark.asyncio
+    async def test_repeated_startup_delivers_one_notification(self, monkeypatch):
+        # FAMILY: exercise two lifespan starts against the same bus.
+        from unittest.mock import AsyncMock
+        from app.core import startup
+
+        bus = EventBus()
+        notify = AsyncMock()
+        monkeypatch.setenv("SKIP_MIGRATIONS", "true")
+        monkeypatch.setattr(startup, "setup_event_system", lambda: bus)
+        monkeypatch.setattr(startup, "handle_notification_event", notify)
+        await startup.startup_event()
+        await startup.startup_event()
+        event = PasswordChangedEvent(user_id=1, change_time="2026-01-29")
+        await bus.publish(event)
+        notify.assert_awaited_once()
+        assert notify.await_args.args[0] is event
+
+    @pytest.mark.asyncio
     async def test_multiple_handlers(self):
         """Multiple handlers should all receive the event."""
         bus = EventBus()

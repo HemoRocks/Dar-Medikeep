@@ -234,7 +234,6 @@ ReportCard.propTypes = {
 
 export default function LabImport({ forVitals = false }) {
   // /vitals/import: the same page, worded for health app exports
-  const k = key => (forVitals ? `family:vitalsImport.${key}` : null);
   const { t } = useTranslation(['family', 'common']);
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
@@ -454,14 +453,14 @@ export default function LabImport({ forVitals = false }) {
   return (
     <Container size="lg" py="sm" className="fh-labs">
       <PageHeader
-        title={t(k('title') || 'family:labs.importTitle')}
+        title={forVitals ? t('family:vitalsImport.title') : t('family:labs.importTitle')}
         icon={forVitals ? '❤️' : '🧪'}
       />
       <Stack gap="md" mt="md">
-        <Text c="dimmed">{t(k('intro') || 'family:labs.importIntro')}</Text>
+        <Text c="dimmed">{forVitals ? t('family:vitalsImport.intro') : t('family:labs.importIntro')}</Text>
 
         <Select
-          label={t(k('forWhom') || 'family:labs.forWhom')}
+          label={forVitals ? t('family:vitalsImport.forWhom') : t('family:labs.forWhom')}
           data={members.map(m => ({ value: String(m.id), label: memberName(m) }))}
           value={memberId ? String(memberId) : null}
           allowDeselect={false}
@@ -494,9 +493,9 @@ export default function LabImport({ forVitals = false }) {
               <IconFileText size={36} />
             </Dropzone.Idle>
             <div>
-              <Text fw={600}>{t(k('dropTitle') || 'family:labs.dropTitle')}</Text>
+              <Text fw={600}>{forVitals ? t('family:vitalsImport.dropTitle') : t('family:labs.dropTitle')}</Text>
               <Text size="sm" c="dimmed">
-                {t(k('dropHint') || 'family:labs.dropHint')}
+                {forVitals ? t('family:vitalsImport.dropHint') : t('family:labs.dropHint')}
               </Text>
             </div>
           </Group>

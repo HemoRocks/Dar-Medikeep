@@ -53,6 +53,8 @@ vi.mock('react-i18next', () => ({
     t: mockT,
     i18n: {
       language: 'en',
+      // FAMILY: the app shell reads direction before rendering routes.
+      dir: (language = 'en') => language.startsWith('ar') ? 'rtl' : 'ltr',
       changeLanguage: () => Promise.resolve(),
     },
   }),

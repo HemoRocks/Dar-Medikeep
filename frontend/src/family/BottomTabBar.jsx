@@ -44,7 +44,7 @@ const TABS = [
   },
 ];
 
-const HIDDEN_ON = ['/login', '/user-creation', '/change-password', '/auth/'];
+const HIDDEN_ON = ['/admin', '/app-sign-in', '/test/', '/login', '/user-creation', '/change-password', '/auth/'];
 
 // The on-screen keyboard shrinks the visual viewport; more than this and we
 // treat the keyboard as open.

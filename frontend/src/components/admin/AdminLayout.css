@@ -99,7 +99,8 @@
   }
 
   /* Smaller buttons but keep functionality */
-  .admin-layout button,
+  /* FAMILY: preserve Mantine icon, tab and button sizing. */
+  .admin-layout button:not([class*="mantine-"]),
   .admin-layout .btn,
   .admin-layout .action-btn {
     padding: 6px 10px !important;
@@ -216,7 +217,8 @@
   }
 
   /* Very compact buttons */
-  .admin-layout button,
+  /* FAMILY: preserve Mantine icon, tab and button sizing. */
+  .admin-layout button:not([class*="mantine-"]),
   .admin-layout .btn,
   .admin-layout .action-btn {
     min-width: 65px !important;
@@ -229,11 +231,12 @@
 @media (max-width: 600px) {
   /* Aggressive protection for very narrow screens */
   .admin-content {
-    padding: 6px 2px !important;
+    padding: 12px !important; /* FAMILY: leave room at both screen edges. */
   }
 
   /* Minimal button sizes */
-  .admin-layout button,
+  /* FAMILY: preserve Mantine icon, tab and button sizing. */
+  .admin-layout button:not([class*="mantine-"]),
   .admin-layout .btn,
   .admin-layout .action-btn {
     min-width: 60px !important;

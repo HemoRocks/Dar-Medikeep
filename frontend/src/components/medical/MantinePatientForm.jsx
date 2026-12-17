@@ -262,7 +262,13 @@ const MantinePatientForm = ({
             value={formData.relationship_to_self}
             onChange={handleSelectChange('relationship_to_self')}
             disabled={saving}
-            data={RELATIONSHIP_OPTIONS}
+            // FAMILY: use the existing localized options in the profile editor.
+            data={RELATIONSHIP_OPTIONS.map(({ value, label }) => ({
+              value,
+              label: value === 'other'
+                ? t('shared:fields.other', label)
+                : t(`patients.form.relationship.options.${value === 'other_family' ? 'otherFamily' : value || 'select'}`, label),
+            }))}
             clearable
             searchable
             radius="md"

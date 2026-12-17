@@ -45,6 +45,9 @@ class EventBus:
         if event_type not in self._handlers:
             self._handlers[event_type] = []
 
+        # FAMILY: startup can run more than once on this process-wide bus.
+        if any(existing is handler for existing in self._handlers[event_type]):
+            return
         self._handlers[event_type].append(handler)
 
         logger.info(

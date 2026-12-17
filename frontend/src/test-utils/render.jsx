@@ -43,6 +43,8 @@ function render(
     skipRouter = false,
     // Mantine theme overrides
     mantineTheme = {},
+    // FAMILY: allow interaction tests to opt out of animation timing in jsdom.
+    mantineEnv = undefined,
     // RTL render options
     ...renderOptions
   } = {}
@@ -55,7 +57,7 @@ function render(
 
   function Wrapper({ children }) {
     const content = (
-      <MantineProvider theme={mantineTheme}>
+      <MantineProvider theme={mantineTheme} env={mantineEnv}>
         <MantineIntegratedThemeProvider>
           <AuthContext.Provider value={mergedAuthContext}>
             <UserPreferencesProvider>

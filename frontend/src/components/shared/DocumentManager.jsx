@@ -33,7 +33,7 @@ import {
   IconDatabase,
   IconWifi,
   IconLink,
-  IconChevronDown,
+  IconChevronDown, // FAMILY: reuse static icon imports during sync
 } from '@tabler/icons-react';
 import { useTranslation } from 'react-i18next';
 import { apiService } from '../../services/api';
@@ -273,8 +273,6 @@ const DocumentManager = ({
         // Show notification for manual sync with results
         if (isManualSync) {
           const { notifications } = await import('@mantine/notifications');
-          const { IconCheck, IconAlertTriangle } =
-            await import('@tabler/icons-react');
 
           if (missingCount > 0 || errorCount > 0) {
             const message = [];
@@ -318,7 +316,6 @@ const DocumentManager = ({
         // Show error notification for manual sync
         if (isManualSync) {
           const { notifications } = await import('@mantine/notifications');
-          const { IconX } = await import('@tabler/icons-react');
 
           notifications.show({
             title: 'Sync Check Failed',

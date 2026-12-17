@@ -1,3 +1,5 @@
+// FAMILY: date inputs use local calendar days, including east of UTC.
+import dayjs from 'dayjs';
 import { vi } from 'vitest';
 
 /**
@@ -37,12 +39,12 @@ vi.mock('../../adapters/DateInput', () => ({
           value={
             value
               ? value instanceof Date
-                ? value.toISOString().split('T')[0]
+                ? dayjs(value).format('YYYY-MM-DD')
                 : value
               : ''
           }
           onChange={e =>
-            onChange(e.target.value ? new Date(e.target.value) : null)
+            onChange(e.target.value ? dayjs(e.target.value).toDate() : null)
           }
           data-testid={`date-${label.toLowerCase().replace(/\s+/g, '-')}`}
           {...domProps}
@@ -183,7 +185,7 @@ describe('MantinePatientForm - Translations', () => {
       await userEvent.click(relationshipInput);
 
       await waitFor(() => {
-        // RELATIONSHIP_OPTIONS have plain labels (not i18n keys)
+        // FAMILY: the translation mock returns the English fallback label.
         expect(screen.getByText('Self')).toBeInTheDocument();
         expect(screen.getByText('Spouse')).toBeInTheDocument();
         expect(screen.getByText('Child')).toBeInTheDocument();

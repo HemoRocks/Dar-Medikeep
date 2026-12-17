@@ -1,3 +1,5 @@
+// FAMILY: date inputs use local calendar days, including east of UTC.
+import dayjs from 'dayjs';
 import { vi } from 'vitest';
 
 /**
@@ -25,12 +27,12 @@ vi.mock('../../adapters/DateInput', () => ({
         value={
           value
             ? value instanceof Date
-              ? value.toISOString().split('T')[0]
+              ? dayjs(value).format('YYYY-MM-DD')
               : value
             : ''
         }
         onChange={e =>
-          onChange(e.target.value ? new Date(e.target.value) : null)
+          onChange(e.target.value ? dayjs(e.target.value).toDate() : null)
         }
         data-testid={`date-${label.toLowerCase().replace(/\s+/g, '-')}`}
         {...props}
@@ -96,6 +98,9 @@ describe('MantineAllergyForm', () => {
     onSubmit: vi.fn(),
     editingAllergy: null,
   };
+
+  // RecordForm validates required fields before calling the submit handler.
+  const validData = { ...defaultProps.formData, allergen: 'Unknown medication', severity: 'severe' };
 
   beforeEach(() => {
     vi.clearAllMocks();
@@ -261,7 +266,7 @@ describe('MantineAllergyForm', () => {
 
   describe('Form Submission', () => {
     test('calls onSubmit when form is submitted', () => {
-      render(<MantineAllergyForm {...defaultProps} />);
+      render(<MantineAllergyForm {...defaultProps} formData={validData} />);
 
       // Submit via the form element directly
       const form = document.querySelector('form');
@@ -283,13 +288,13 @@ describe('MantineAllergyForm', () => {
     });
 
     test('prevents default form submission', async () => {
-      render(<MantineAllergyForm {...defaultProps} />);
+      render(<MantineAllergyForm {...defaultProps} formData={validData} />);
 
       // BaseMedicalForm renders a <form> element
       const form = document.querySelector('form');
       expect(form).not.toBeNull();
 
-      fireEvent.submit(form);
+      expect(fireEvent.submit(form)).toBe(false);
 
       await waitFor(() => {
         expect(defaultProps.onSubmit).toHaveBeenCalled();
@@ -646,7 +651,7 @@ describe('MantineAllergyForm', () => {
     });
 
     test('allows minimal data entry for urgent situations', () => {
-      render(<MantineAllergyForm {...defaultProps} />);
+      render(<MantineAllergyForm {...defaultProps} formData={validData} />);
 
       // Only fill required fields for urgent documentation
       fireEvent.change(

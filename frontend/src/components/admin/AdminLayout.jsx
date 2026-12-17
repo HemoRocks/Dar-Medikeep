@@ -12,7 +12,16 @@ import { currentInternalPath } from '../../utils/safeInternalPath';
 import './AdminLayout.css';
 
 const AdminLayout = ({ children }) => {
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  // FAMILY: the sidebar overlays the entire workspace on phones.
+  const [sidebarOpen, setSidebarOpen] = useState(
+    () => !window.matchMedia('(max-width: 768px)').matches
+  );
+  useEffect(() => {
+    const mobile = window.matchMedia('(max-width: 768px)');
+    const resetSidebar = event => setSidebarOpen(!event.matches);
+    mobile.addEventListener('change', resetSidebar);
+    return () => mobile.removeEventListener('change', resetSidebar);
+  }, []);
   const navigate = useNavigate();
   const location = useLocation();
   const {

@@ -6,7 +6,7 @@
  * holds the visit notes and the links to lab results, treatments, procedures,
  * medications and more. No new tables: appointments are ordinary visits.
  */
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import dayjs from 'dayjs';
@@ -72,7 +72,10 @@ const FamilyCalendar = () => {
   const [members, setMembers] = useState([]);
   const [visits, setVisits] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const request = useRef(null);
+  const [failed, setFailed] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [actionFailed, setActionFailed] = useState(false);
   const [filter, setFilter] = useState('all');
   const [month, setMonth] = useState(dayjs().format('YYYY-MM-DD'));
   const [selectedDay, setSelectedDay] = useState(null);
@@ -89,39 +92,51 @@ const FamilyCalendar = () => {
   );
 
   const load = useCallback(async () => {
+    request.current?.abort();
+    const controller = new AbortController();
+    request.current = controller;
+    const { signal } = controller;
     setLoading(true);
-    setError(null);
+    setFailed(false);
+    setVisits([]);
     try {
       const res = await patientApi.getAccessiblePatients('view');
-      const list = res?.patients || [];
-      setMembers(list);
-      const perMember = await Promise.all(
-        list.map(p =>
-          apiService
-            .getPatientEncounters(p.id)
-            .then(rows => (Array.isArray(rows) ? rows : []))
-            .catch(() => [])
-        )
+      if (signal.aborted) return;
+      const list = res?.patients;
+      if (!Array.isArray(list)) throw new Error('Invalid patient list');
+      const perMember = await Promise.allSettled(
+        list.map(p => apiService.getPatientEncounters(p.id, signal))
       );
+      if (signal.aborted) return;
+      setMembers(list);
+      setFilter(value => list.some(m => String(m.id) === value) ? value : 'all');
+      setFailed(perMember.some(result => !Array.isArray(result.value)));
       setVisits(
         perMember
-          .flatMap((rows, i) => rows.map(v => ({ ...v, patient_id: v.patient_id ?? list[i].id })))
+          .flatMap(({ value }, i) =>
+            Array.isArray(value)
+              ? value.map(v => ({ ...v, patient_id: v.patient_id ?? list[i].id }))
+              : []
+          )
           .sort(sortByDateTime)
       );
     } catch (err) {
+      if (signal.aborted) return;
+      setMembers([]);
       logger.error('family_calendar_load_failed', {
         message: 'Failed to load family calendar',
         error: err?.message,
         component: 'FamilyCalendar',
       });
-      setError(t('family:calendar.loadFailed'));
+      setFailed(true);
     } finally {
-      setLoading(false);
+      if (!signal.aborted) setLoading(false);
     }
-  }, [t]);
+  }, []);
 
   useEffect(() => {
     load();
+    return () => request.current?.abort();
   }, [load]);
 
   const shown = useMemo(
@@ -158,30 +173,44 @@ const FamilyCalendar = () => {
     [currentPatient?.id, setCurrentPatient, invalidateAll, refreshPatient]
   );
 
-  const openVisit = async visit => {
+  const withPatient = async (patientId, action) => {
+    if (busy) return;
+    setBusy(true);
+    setActionFailed(false);
     try {
-      await ensureActive(visit.patient_id);
-      const conds = await apiService
-        .getPatientConditions(visit.patient_id)
-        .catch(() => []);
-      setConditions(Array.isArray(conds) ? conds : []);
-      setViewing(visit);
+      await ensureActive(patientId);
+      await action();
     } catch (err) {
+      setActionFailed(true);
       logger.error('family_calendar_open_failed', {
         message: 'Failed to open appointment',
         error: err?.message,
         component: 'FamilyCalendar',
       });
+    } finally {
+      setBusy(false);
     }
   };
 
-  const startCreate = async patientId => {
-    await ensureActive(patientId);
-    setCreating({ patientId, date: selectedDay || today });
-  };
+  const openVisit = visit =>
+    withPatient(visit.patient_id, async () => {
+      const conds = await apiService
+        .getPatientConditions(visit.patient_id)
+        .catch(() => []);
+      setConditions(Array.isArray(conds) ? conds : []);
+      setViewing(visit);
+    });
 
-  const defaultCreateTarget =
-    filter !== 'all' ? Number(filter) : currentPatient?.id || members[0]?.id;
+  const startCreate = patientId =>
+    withPatient(patientId, () => {
+      setCreating({ patientId, date: selectedDay || today });
+    });
+
+  const editable = members.filter(m =>
+    ['edit', 'full'].includes(m.permission_level) &&
+    (filter === 'all' || String(m.id) === filter)
+  );
+  const defaultCreateTarget = editable[0]?.id;
 
   const renderDay = date => {
     const day = dayjs(date).date();
@@ -223,11 +252,14 @@ const FamilyCalendar = () => {
 
         <Paper p="sm" className="fh-cal-month">
           <Calendar
-            static
             date={month}
-            onDateChange={setMonth}
+            onDateChange={date => {
+              setMonth(date);
+              setSelectedDay(null);
+            }}
             size="md"
             getDayProps={date => ({
+              'aria-pressed': selectedDay === toDay(date),
               selected: selectedDay === toDay(date),
               onClick: () => setSelectedDay(selectedDay === toDay(date) ? null : toDay(date)),
             })}
@@ -249,16 +281,16 @@ const FamilyCalendar = () => {
                 {t('family:calendar.showUpcoming')}
               </Button>
             )}
-            {filter === 'all' && members.length > 1 ? (
+            {!editable.length ? null : filter === 'all' && members.length > 1 ? (
               <Menu position="bottom-end">
                 <Menu.Target>
-                  <Button leftSection={<IconCalendarPlus size={18} />} size="sm">
+                  <Button disabled={busy || loading} leftSection={<IconCalendarPlus size={18} />} size="sm">
                     {t('family:calendar.addAppointment')}
                   </Button>
                 </Menu.Target>
                 <Menu.Dropdown>
                   <Menu.Label>{t('family:calendar.pickMember')}</Menu.Label>
-                  {members.map(m => (
+                  {editable.map(m => (
                     <Menu.Item
                       key={m.id}
                       leftSection={<Box className="fh-dot" bg={`var(--mantine-color-${colorFor(m.id)}-6)`} />}
@@ -273,7 +305,7 @@ const FamilyCalendar = () => {
               <Button
                 leftSection={<IconCalendarPlus size={18} />}
                 size="sm"
-                disabled={!defaultCreateTarget}
+                disabled={busy || loading}
                 onClick={() => startCreate(defaultCreateTarget)}
               >
                 {t('family:calendar.addAppointment')}
@@ -282,16 +314,23 @@ const FamilyCalendar = () => {
           </Group>
         </Group>
 
+        {actionFailed && <Text role="alert" c="red">{t('family:calendar.openFailed')}</Text>}
+        {failed && (
+          <Group role="alert">
+            <Text c="red">{t('family:calendar.incomplete')}</Text>
+            <Button variant="light" onClick={load}>{t('family:calendar.retry')}</Button>
+          </Group>
+        )}
         {loading ? (
           <Group justify="center" py="xl">
             <Loader />
           </Group>
-        ) : error ? (
-          <Text c="red">{error}</Text>
         ) : listForPanel.length === 0 ? (
-          <Text c="dimmed">
-            {selectedDay ? t('family:calendar.noneOnDay') : t('family:calendar.noUpcoming')}
-          </Text>
+          !failed && (
+            <Text c="dimmed">
+              {selectedDay ? t('family:calendar.noneOnDay') : t('family:calendar.noUpcoming')}
+            </Text>
+          )
         ) : (
           <Stack gap="sm">
             {listForPanel.map(v => {
@@ -299,7 +338,7 @@ const FamilyCalendar = () => {
               const color = colorFor(v.patient_id);
               const doctor = practitioners?.find(p => p.id === v.practitioner_id);
               return (
-                <UnstyledButton key={`${v.patient_id}-${v.id}`} onClick={() => openVisit(v)}>
+                <UnstyledButton disabled={busy} key={`${v.patient_id}-${v.id}`} onClick={() => openVisit(v)}>
                   <Paper p="md" className="fh-appt" style={{ '--fh-appt-color': `var(--mantine-color-${color}-6)` }}>
                     <Group justify="space-between" wrap="nowrap" align="flex-start">
                       <Stack gap={4} style={{ minWidth: 0 }}>

@@ -5,7 +5,24 @@
 import i18n from 'i18next';
 
 const en = {
+  choosePhoto: 'Choose photo',
+  crumbs: {
+    createUser: 'Create User',
+    create: 'Create',
+    users: 'Users',
+    record: 'Record {{id}}',
+  },
+  profile: {
+    loadFailed: 'Could not load the patient profile. Please try again.',
+    changed: 'The active patient changed. Reopen the profile before saving.',
+    created: 'Patient profile created.',
+    updated: 'Patient profile updated.',
+  },
+  treatmentTitle: { add: 'Add New Treatment', edit: 'Edit Treatment' },
   nav: {
+    menu: 'Navigation',
+    toggle: 'Toggle navigation menu',
+    close: 'Close navigation',
     calendar: 'Calendar',
     activity: 'Activity and sleep',
     sync: 'Sync',
@@ -236,6 +253,9 @@ const en = {
     today: 'Today',
     allDay: 'Any time',
     showUpcoming: 'Show upcoming',
+    incomplete: 'Some appointments may be missing.',
+    openFailed: 'Could not open the appointment. Try again.',
+    retry: 'Retry',
     loadFailed: 'Could not load appointments.',
     openVisits: 'Open in Visits',
     pickMember: 'Who is this appointment for?',
@@ -568,7 +588,24 @@ const en = {
 };
 
 const ar: typeof en = {
+  choosePhoto: 'اختيار صورة',
+  crumbs: {
+    createUser: 'إنشاء مستخدم',
+    create: 'إنشاء',
+    users: 'المستخدمون',
+    record: 'السجل {{id}}',
+  },
+  profile: {
+    loadFailed: 'تعذّر تحميل ملف المريض. حاول مجدداً.',
+    changed: 'تغيّر المريض الحالي. افتح الملف مجدداً قبل الحفظ.',
+    created: 'تم إنشاء ملف المريض.',
+    updated: 'تم تحديث ملف المريض.',
+  },
+  treatmentTitle: { add: 'إضافة علاج جديد', edit: 'تعديل العلاج' },
   nav: {
+    menu: 'التنقل',
+    toggle: 'فتح قائمة التنقل أو إغلاقها',
+    close: 'إغلاق قائمة التنقل',
     calendar: 'التقويم',
     activity: 'النشاط والنوم',
     sync: 'المزامنة',
@@ -796,6 +833,9 @@ const ar: typeof en = {
     today: 'اليوم',
     allDay: 'أي وقت',
     showUpcoming: 'عرض القادمة',
+    incomplete: 'قد لا تظهر بعض المواعيد.',
+    openFailed: 'تعذّر فتح الموعد. حاول مجددًا.',
+    retry: 'إعادة المحاولة',
     loadFailed: 'تعذّر تحميل المواعيد.',
     openVisits: 'فتح في الزيارات',
     pickMember: 'لمن هذا الموعد؟',

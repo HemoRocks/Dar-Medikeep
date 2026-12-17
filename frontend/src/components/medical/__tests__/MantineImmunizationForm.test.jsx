@@ -1,3 +1,5 @@
+// FAMILY: date inputs use local calendar days, including east of UTC.
+import dayjs from 'dayjs';
 import { vi } from 'vitest';
 
 /**
@@ -22,12 +24,12 @@ vi.mock('../../adapters/DateInput', () => ({
         value={
           value
             ? value instanceof Date
-              ? value.toISOString().split('T')[0]
+              ? dayjs(value).format('YYYY-MM-DD')
               : value
             : ''
         }
         onChange={e =>
-          onChange(e.target.value ? new Date(e.target.value) : null)
+          onChange(e.target.value ? dayjs(e.target.value).toDate() : null)
         }
         data-testid={`date-${label.toLowerCase().replace(/\s+/g, '-')}`}
         {...props}
@@ -59,6 +61,9 @@ describe('MantineImmunizationForm', () => {
     onSubmit: vi.fn(),
     editingImmunization: null,
   };
+
+  // RecordForm validates required fields before calling the submit handler.
+  const validData = { ...defaultProps.formData, vaccine_name: 'Flu', date_administered: '2024-01-15' };
 
   beforeEach(() => {
     vi.clearAllMocks();
@@ -262,7 +267,7 @@ describe('MantineImmunizationForm', () => {
 
   describe('Form Submission', () => {
     test('calls onSubmit when form is submitted', () => {
-      render(<MantineImmunizationForm {...defaultProps} />);
+      render(<MantineImmunizationForm {...defaultProps} formData={validData} />);
 
       const form = document.querySelector('form');
       fireEvent.submit(form);
@@ -280,10 +285,10 @@ describe('MantineImmunizationForm', () => {
     });
 
     test('prevents default form submission', () => {
-      render(<MantineImmunizationForm {...defaultProps} />);
+      render(<MantineImmunizationForm {...defaultProps} formData={validData} />);
 
       const form = document.querySelector('form');
-      fireEvent.submit(form);
+      expect(fireEvent.submit(form)).toBe(false);
 
       expect(defaultProps.onSubmit).toHaveBeenCalled();
     });

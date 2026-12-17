@@ -68,9 +68,13 @@ class FakeRemote:
 def source_locales(monkeypatch):
     """Read the translations from frontend/public/locales, not a stale local build."""
     monkeypatch.setattr(
-        report_translations, "_LOCALES_DIR", Path("frontend/public/locales").resolve()
+        report_translations,
+        "_LOCALES_DIR",
+        Path(__file__).resolve().parents[2] / "frontend/public/locales",
     )
     monkeypatch.setattr(report_translations, "_cache", {})
+    # FAMILY: these fixtures expect US dates unless the user selects another format.
+    monkeypatch.setattr("app.family.regional_defaults.DEFAULT_DATE_FORMAT", "mdy")
 
 
 @pytest.fixture

@@ -43,15 +43,9 @@ import 'dayjs/locale/ar';
 import 'dayjs/locale/zh';
 
 import { theme, cssVariablesResolver } from './family/theme'; // FAMILY
-import FamilyCalendar from './family/calendar/FamilyCalendar'; // FAMILY
-import LabImport from './family/labs/LabImport'; // FAMILY
-import LabInsights from './family/labs/LabInsights'; // FAMILY
 import BottomTabBar from './family/BottomTabBar'; // FAMILY
 import InstallPrompt from './family/InstallPrompt'; // FAMILY
 import NativeShell from './family/native/NativeShell'; // FAMILY: Android app
-import SyncPage from './family/native/SyncPage'; // FAMILY: Android app
-import ActivityPage from './family/activity/ActivityPage'; // FAMILY: Health Connect activity and sleep
-import AppSignInPage from './family/AppSignInPage'; // FAMILY: Android app sign-in
 
 // Responsive System
 import { ResponsiveProvider } from './providers/ResponsiveProvider';
@@ -72,51 +66,6 @@ import Login from './pages/auth/Login';
 import UserCreation from './pages/auth/UserCreation';
 import SSOCallback from './components/auth/SSOCallback';
 import ForceChangePassword from './pages/auth/ForceChangePassword';
-import Dashboard from './pages/Dashboard';
-import ExportPage from './pages/ExportPage';
-import PatientInfo from './pages/medical/Patient-Info';
-import Medication from './pages/medical/Medication';
-import LabResults from './pages/medical/LabResults';
-import Immunization from './pages/medical/Immunization';
-import Insurance from './pages/medical/Insurance';
-import Allergies from './pages/medical/Allergies';
-import Treatments from './pages/medical/Treatments';
-import Procedures from './pages/medical/Procedures';
-import Conditions from './pages/medical/Conditions';
-import Visits from './pages/medical/Visits';
-import Vitals from './pages/medical/Vitals';
-import Symptoms from './pages/medical/Symptoms';
-import Injuries from './pages/medical/Injuries';
-import BloodDonations from './pages/medical/BloodDonations';
-import ImagingStudies from './pages/medical/ImagingStudies';
-import MedicalEquipment from './pages/medical/MedicalEquipment';
-import Practitioners from './pages/medical/Practitioners';
-import Pharmacies from './pages/medical/Pharmacies';
-import EmergencyContacts from './pages/medical/EmergencyContacts';
-import FamilyHistory from './pages/medical/FamilyHistory';
-import PlaceholderPage from './pages/PlaceholderPage';
-import Settings from './pages/Settings';
-import AdminDashboard from './pages/admin/AdminDashboard';
-import ModelManagement from './pages/admin/ModelManagement';
-import ModelView from './pages/admin/ModelView';
-import ModelEdit from './pages/admin/ModelEdit';
-import ModelCreate from './pages/admin/ModelCreate';
-import AdminUserCreate from './pages/admin/AdminUserCreate';
-import SystemHealth from './pages/admin/SystemHealth';
-import BackupManagement from './pages/admin/BackupManagement';
-import AdminSettingsPage from './pages/admin/settings/AdminSettingsPage';
-import AuditLog from './pages/admin/AuditLog';
-import TrashManagement from './pages/admin/TrashManagement';
-import DataModels from './pages/admin/DataModels';
-import PracticesAdmin from './pages/admin/PracticesAdmin';
-import UserManagement from './pages/admin/UserManagement';
-import ToolsMaintenance from './pages/admin/ToolsMaintenance';
-import Analytics from './pages/admin/Analytics';
-import ReportBuilder from './pages/reports/ReportBuilder';
-import TagManagement from './pages/tools/TagManagement';
-import SearchResults from './pages/SearchResults';
-import TestMedicationForm from './pages/TestMedicationForm';
-import ResponsiveNavigationTest from './pages/test/ResponsiveNavigationTest';
 
 // Components
 import { ErrorBoundary } from './components';
@@ -134,6 +83,67 @@ import { apiClient } from './services/apiClient';
 import { useReleaseNotes } from './hooks/useReleaseNotes';
 import WhatsNewModal from './components/settings/WhatsNewModal';
 import './App.css';
+
+// FAMILY: keep route code out of startup and navigation available while it loads.
+const FamilyCalendar = React.lazy(() => import('./family/calendar/FamilyCalendar'));
+const LabImport = React.lazy(() => import('./family/labs/LabImport'));
+const LabInsights = React.lazy(() => import('./family/labs/LabInsights'));
+const SyncPage = React.lazy(() => import('./family/native/SyncPage'));
+const ActivityPage = React.lazy(() => import('./family/activity/ActivityPage'));
+const AppSignInPage = React.lazy(() => import('./family/AppSignInPage'));
+const Dashboard = React.lazy(() => import('./pages/Dashboard'));
+const ExportPage = React.lazy(() => import('./pages/ExportPage'));
+const PatientInfo = React.lazy(() => import('./pages/medical/Patient-Info'));
+const Medication = React.lazy(() => import('./pages/medical/Medication'));
+const LabResults = React.lazy(() => import('./pages/medical/LabResults'));
+const Immunization = React.lazy(() => import('./pages/medical/Immunization'));
+const Insurance = React.lazy(() => import('./pages/medical/Insurance'));
+const Allergies = React.lazy(() => import('./pages/medical/Allergies'));
+const Treatments = React.lazy(() => import('./pages/medical/Treatments'));
+const Procedures = React.lazy(() => import('./pages/medical/Procedures'));
+const Conditions = React.lazy(() => import('./pages/medical/Conditions'));
+const Visits = React.lazy(() => import('./pages/medical/Visits'));
+const Vitals = React.lazy(() => import('./pages/medical/Vitals'));
+const Symptoms = React.lazy(() => import('./pages/medical/Symptoms'));
+const Injuries = React.lazy(() => import('./pages/medical/Injuries'));
+const BloodDonations = React.lazy(() => import('./pages/medical/BloodDonations'));
+const ImagingStudies = React.lazy(() => import('./pages/medical/ImagingStudies'));
+const MedicalEquipment = React.lazy(() => import('./pages/medical/MedicalEquipment'));
+const Practitioners = React.lazy(() => import('./pages/medical/Practitioners'));
+const Pharmacies = React.lazy(() => import('./pages/medical/Pharmacies'));
+const EmergencyContacts = React.lazy(() => import('./pages/medical/EmergencyContacts'));
+const FamilyHistory = React.lazy(() => import('./pages/medical/FamilyHistory'));
+const Settings = React.lazy(() => import('./pages/Settings'));
+const AdminDashboard = React.lazy(() => import('./pages/admin/AdminDashboard'));
+const ModelManagement = React.lazy(() => import('./pages/admin/ModelManagement'));
+const ModelView = React.lazy(() => import('./pages/admin/ModelView'));
+const ModelEdit = React.lazy(() => import('./pages/admin/ModelEdit'));
+const ModelCreate = React.lazy(() => import('./pages/admin/ModelCreate'));
+const AdminUserCreate = React.lazy(() => import('./pages/admin/AdminUserCreate'));
+const SystemHealth = React.lazy(() => import('./pages/admin/SystemHealth'));
+const BackupManagement = React.lazy(() => import('./pages/admin/BackupManagement'));
+const AdminSettingsPage = React.lazy(() => import('./pages/admin/settings/AdminSettingsPage'));
+const AuditLog = React.lazy(() => import('./pages/admin/AuditLog'));
+const TrashManagement = React.lazy(() => import('./pages/admin/TrashManagement'));
+const DataModels = React.lazy(() => import('./pages/admin/DataModels'));
+const PracticesAdmin = React.lazy(() => import('./pages/admin/PracticesAdmin'));
+const UserManagement = React.lazy(() => import('./pages/admin/UserManagement'));
+const ToolsMaintenance = React.lazy(() => import('./pages/admin/ToolsMaintenance'));
+const Analytics = React.lazy(() => import('./pages/admin/Analytics'));
+const ReportBuilder = React.lazy(() => import('./pages/reports/ReportBuilder'));
+const TagManagement = React.lazy(() => import('./pages/tools/TagManagement'));
+const SearchResults = React.lazy(() => import('./pages/SearchResults'));
+const TestMedicationForm = React.lazy(() => import('./pages/TestMedicationForm'));
+const ResponsiveNavigationTest = React.lazy(() => import('./pages/test/ResponsiveNavigationTest'));
+
+function PageLoading() {
+  const { t } = useTranslation('common', { useSuspense: false });
+  return (
+    <div role="status" style={{ textAlign: 'center', paddingBlock: '25vh' }}>
+      {t('labels.loading', 'Loading...')}
+    </div>
+  );
+}
 
 // Entity to component mapping for dynamic route generation
 const ENTITY_COMPONENT_MAP = {
@@ -431,20 +441,7 @@ function App() {
                         variables remain applied to the fallback and stay mounted during
                         language-change suspensions — otherwise the fallback renders
                         un-themed and causes a dark/light flash on switch. */}
-                  <Suspense
-                    fallback={
-                      <div
-                        style={{
-                          display: 'flex',
-                          justifyContent: 'center',
-                          alignItems: 'center',
-                          height: '100vh',
-                        }}
-                      >
-                        Loading...
-                      </div>
-                    }
-                  >
+                  <Suspense fallback={<PageLoading />}>
                     <NavigationTracker />
                     <WhatsNewTrigger />
                     <BottomTabBar /> {/* FAMILY */}
@@ -453,6 +450,7 @@ function App() {
                     {/* <ActivityTracker /> */}
                     <div className="App">
                       <div style={{ flex: 1 }}>
+                        <Suspense fallback={<PageLoading />}>
                         <Routes>
                           {/* Public Routes */}
                           <Route
@@ -510,7 +508,7 @@ function App() {
                             path="/patients/:section?"
                             element={
                               <ProtectedRoute>
-                                <PlaceholderPage />
+                                <Navigate to="/patients/me" replace />
                               </ProtectedRoute>
                             }
                           />
@@ -821,7 +819,10 @@ function App() {
                             path="/"
                             element={<Navigate to="/dashboard" />}
                           />
+                          {/* FAMILY: recover from outdated bookmarks instead of a blank page. */}
+                          <Route path="*" element={<Navigate to="/dashboard" replace />} />
                         </Routes>
+                        </Suspense>
                       </div>
 
                       {/* FAMILY: footer removed */}

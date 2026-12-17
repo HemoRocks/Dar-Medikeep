@@ -12,13 +12,13 @@ DestinationPin = Tuple[str, List[_IpAddress]]
 def notify_pinned(
     apprise_url: str, pin: Optional[DestinationPin], title: str, body: str
 ) -> bool:
-    """Send through Apprise in this thread, connecting only to the pinned addresses.
+    """Send through Apprise in this context, connecting only to the pinned addresses.
 
     A None pin is for fixed-host channels and sends without pinning.
     """
     import apprise
 
-    # Sequential mode keeps the send in this thread, where the pin applies
+    # FAMILY: keep sequential dispatch and propagate the pin to coordinator workers.
     apobj = apprise.Apprise(asset=apprise.AppriseAsset(async_mode=False))
     apobj.add(apprise_url)
     if pin is None:

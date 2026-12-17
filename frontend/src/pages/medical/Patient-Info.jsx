@@ -191,6 +191,8 @@ const PatientInfo = () => {
     const urlParams = new URLSearchParams(location.search);
     const hasEditParam = urlParams.get('edit') === 'true';
 
+    // FAMILY: a pending lookup must never open a create form for an existing patient.
+    if (hasEditParam && (patientLoading || (!patientData && patientExists))) return;
     if (hasEditParam && !processedEditParamRef.current) {
       processedEditParamRef.current = true;
       handleEditPatient();
@@ -205,12 +207,17 @@ const PatientInfo = () => {
       // Reset the ref when edit param is not present
       processedEditParamRef.current = false;
     }
-  }, [location.search, location.pathname, navigate, handleEditPatient]);
+  }, [location.search, location.pathname, navigate, handleEditPatient, patientLoading, patientData, patientExists]);
 
-  // Initialize form data when patient data becomes available or changes
+  // FAMILY: preserve unsaved edits during a refresh and close on a patient switch.
   useEffect(() => {
     if (patientData) {
       setPatientExists(true);
+      if (showModal && editingItem?.id === patientData.id) return;
+      if (showModal) {
+        setShowModal(false);
+        setEditingItem(null);
+      }
       populateFormData(patientData);
     } else if (
       patientError &&
@@ -219,17 +226,16 @@ const PatientInfo = () => {
       setPatientExists(false);
       resetFormData();
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [patientData, patientError]);
+  }, [patientData, patientError, showModal, editingItem, populateFormData, resetFormData]);
 
   // Handle global error state
   useEffect(() => {
     if (patientError && !patientError.includes('Patient record not found')) {
-      setError('Failed to load patient information. Please try again.');
+      setError(t('family:profile.loadFailed'));
     } else {
       setError('');
     }
-  }, [patientError]);
+  }, [patientError, t]);
 
   // Load patient photo when patient data changes
   useEffect(() => {
@@ -297,7 +303,12 @@ const PatientInfo = () => {
 
   const handleSubmit = async () => {
     try {
-      if (!canSubmit) return;
+      if (!canSubmit || patientLoading) return;
+      if (editingItem ? editingItem.id !== patientData?.id : patientExists || patientData) {
+        setShowModal(false);
+        setError(t('family:profile.changed'));
+        return;
+      }
 
       startSubmission();
 
@@ -328,8 +339,8 @@ const PatientInfo = () => {
       const submitSuccess = completeFormSubmission(
         true,
         isCreating
-          ? 'Patient created successfully!'
-          : 'Patient updated successfully!'
+          ? t('family:profile.created')
+          : t('family:profile.updated')
       );
 
       // For forms without file uploads, we need to manually complete the upload process

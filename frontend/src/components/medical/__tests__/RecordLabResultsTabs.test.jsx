@@ -2,11 +2,14 @@ import { vi } from 'vitest';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import '@testing-library/jest-dom';
-import render from '../../../test-utils/render';
+import renderWithProviders from '../../../test-utils/render';
 import MantineMedicationForm from '../MantineMedicationForm';
 import MedicationViewModal from '../medications/MedicationViewModal';
 import ProcedureFormWrapper from '../procedures/ProcedureFormWrapper';
 import ProcedureViewModal from '../procedures/ProcedureViewModal';
+
+// FAMILY: test the finished menu state without racing its fade-in under load.
+const render = ui => renderWithProviders(ui, { mantineEnv: 'test' });
 
 // The full forms are slow to render when the whole suite runs in parallel
 vi.setConfig({ testTimeout: 20000 });
@@ -221,7 +224,6 @@ describe.each(FORMS)(
       await user.click(
         screen.getByRole('button', { name: 'common:buttons.link' })
       );
-      // The dropdown is still fading in under jsdom, so it is not yet "visible"
       expect(
         (await screen.findAllByRole('menuitem', { hidden: true })).map(
           item => item.textContent

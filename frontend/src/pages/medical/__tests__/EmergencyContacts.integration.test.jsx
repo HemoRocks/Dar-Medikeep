@@ -755,13 +755,13 @@ describe('Emergency Contacts Page Integration Tests', () => {
 
       renderWithPatient(<EmergencyContacts />);
 
+      // FAMILY: wait for the filtered list, not just the contact present in both lists.
       await waitFor(() => {
         expect(screen.getByText('Sarah Johnson')).toBeInTheDocument();
+        expect(screen.getByText('Michael Johnson')).toBeInTheDocument();
+        expect(screen.queryByText('Dr. Emily Chen')).not.toBeInTheDocument();
+        expect(screen.queryByText('Robert Smith')).not.toBeInTheDocument();
       });
-
-      expect(screen.getByText('Michael Johnson')).toBeInTheDocument();
-      expect(screen.queryByText('Dr. Emily Chen')).not.toBeInTheDocument();
-      expect(screen.queryByText('Robert Smith')).not.toBeInTheDocument();
     });
 
     test('filters contacts by active status', async () => {

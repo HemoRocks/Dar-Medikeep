@@ -141,10 +141,27 @@ class TestLocaleFileLoading:
     def test_all_categories_present(self, lang):
         data = _load_locale(lang)
         cats = data.get("categories", {})
-        assert len(cats) == 17
-        assert "vitals" in cats
-        assert "medications" in cats
-        assert "lab_results" in cats
+        # FAMILY: Check every category, including medical equipment.
+        assert set(cats) == {
+            "blood_donations",
+            "medications",
+            "conditions",
+            "procedures",
+            "lab_results",
+            "immunizations",
+            "allergies",
+            "treatments",
+            "encounters",
+            "vitals",
+            "practitioners",
+            "pharmacies",
+            "emergency_contacts",
+            "family_history",
+            "symptoms",
+            "injuries",
+            "insurance",
+            "medical_equipment",
+        }
 
     @pytest.mark.parametrize("lang", list(SUPPORTED_LANGUAGES))
     def test_vital_fields_present(self, lang):

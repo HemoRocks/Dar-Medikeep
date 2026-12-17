@@ -28,13 +28,13 @@ const ResponsiveNavigationTest = () => {
   // Mock navigation items for testing
   const navigationItems = [
     { to: '/dashboard', label: 'Dashboard', icon: 'dashboard' },
-    { to: '/patients', label: 'Patients', icon: 'users' },
+    { to: '/patients/me', label: 'Patients', icon: 'users' },
     { to: '/medications', label: 'Medications', icon: 'pill' },
     { to: '/lab-results', label: 'Lab Results', icon: 'flask' },
-    { to: '/appointments', label: 'Appointments', icon: 'calendar' },
+    { to: '/calendar', label: 'Appointments', icon: 'calendar' },
     { to: '/practitioners', label: 'Practitioners', icon: 'user-md' },
     { to: '/settings', label: 'Settings', icon: 'cog' },
-    { to: '/help', label: 'Help', icon: 'question-circle' },
+    { to: '/tools/tags', label: 'Tags', icon: 'question-circle' },
   ];
 
   const handleNavigationToggle = () => {
@@ -46,7 +46,11 @@ const ResponsiveNavigationTest = () => {
       {/* Navigation Component */}
       <ResponsiveNavigation
         user={mockUser}
-        navigationItems={navigationItems}
+        // FAMILY: the drawer expects sections containing path-based links.
+        menuItems={[{
+          section: 'Navigation',
+          items: navigationItems.map(({ to, label }) => ({ path: to, label })),
+        }]}
         isOpen={isNavigationOpen}
         onToggle={handleNavigationToggle}
         currentPath="/test"

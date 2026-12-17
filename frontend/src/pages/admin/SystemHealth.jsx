@@ -249,7 +249,8 @@ const SystemHealth = () => {
               variant="light"
               color={getHealthColor(healthData?.database_status)}
             >
-              {healthData?.database_status || 'Unknown'}
+              {/* FAMILY: localize missing status values. */}
+              {healthData?.database_status || t('shared:labels.unknown', 'Unknown')}
             </Badge>
           </Group>
           <SimpleGrid cols={{ base: 1, sm: 3 }}>
@@ -276,7 +277,7 @@ const SystemHealth = () => {
                 </Text>
               </Group>
               <Text size="xl" fw={700}>
-                {healthData?.system_uptime || 'Unknown'}
+                {healthData?.system_uptime || t('shared:labels.unknown', 'Unknown')}
               </Text>
             </Paper>
             <Paper p="md" withBorder>
@@ -354,7 +355,7 @@ const SystemHealth = () => {
               variant="light"
               color={getHealthColor(healthData?.database_status)}
             >
-              {healthData?.database_status || 'Unknown'}
+              {healthData?.database_status || t('shared:labels.unknown', 'Unknown')}
             </Badge>
           </Group>
           {healthError ? (

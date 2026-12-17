@@ -122,7 +122,8 @@ const SSOCallback = () => {
         hasState: !!state,
         category: 'sso_callback_component',
       });
-      setError('Invalid callback parameters');
+      // FAMILY: use the localized sign-in recovery message.
+      setError(t('errors.sso_invalid_return_url'));
       setProcessing(false);
       return;
     }

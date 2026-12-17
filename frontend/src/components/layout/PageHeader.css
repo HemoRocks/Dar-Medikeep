@@ -355,14 +355,8 @@
 /* Mobile Navigation */
 /* ============================= */
 
-.mobile-nav-header {
-  display: none;
-  position: fixed;
-  bottom: 20px;
-  inset-inline-end: 20px;
-  z-index: 1000;
-}
-
+/* FAMILY: the drawer header belongs to NavigationWrapper. The old floating
+   button rule hid its close button and prevented focus on open. */
 .mobile-nav-toggle {
   width: 56px;
   height: 56px;
