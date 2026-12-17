@@ -80,7 +80,9 @@ const openAddLabResultDialog = async user => {
         patientId={7}
         navigate={vi.fn()}
       />
-    </InlineCreateProvider>
+    </InlineCreateProvider>,
+    // FAMILY: test the Link menu without jsdom animation timing.
+    { mantineEnv: 'test' }
   );
   await user.click(screen.getByRole('button', { name: 'common:buttons.link' }));
   await user.click(

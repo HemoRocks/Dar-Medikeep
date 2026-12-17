@@ -135,6 +135,10 @@ const formProps = (extra = {}, formData = {}) => ({
 
 const link = [{ entityId: 3, relevanceNote: 'n', purpose: null }];
 
+// FAMILY: the Link menu must be visible without waiting for a CSS transition in jsdom.
+const renderAddForm = () =>
+  render(<ConditionFormWrapper {...formProps()} />, { mantineEnv: 'test' });
+
 const openMenu = async user =>
   user.click(screen.getByRole('button', { name: 'common:buttons.link' }));
 
@@ -146,7 +150,7 @@ beforeEach(() => {
 
 describe('Condition Add form - link tabs (#1128)', () => {
   it('shows no link tabs until a link is added, with a Link menu for all four', async () => {
-    render(<ConditionFormWrapper {...formProps()} />);
+    renderAddForm();
     for (const name of [MEDS_TAB, LABS_TAB, VISITS_TAB]) {
       expect(screen.queryByRole('tab', { name })).toBeNull();
     }
@@ -158,7 +162,7 @@ describe('Condition Add form - link tabs (#1128)', () => {
   });
 
   it('picking Medications from the Link menu shows its tab and opens the card', async () => {
-    render(<ConditionFormWrapper {...formProps()} />);
+    renderAddForm();
     const user = userEvent.setup();
     await openMenu(user);
     await user.click(await screen.findByRole('menuitem', { name: MEDS }));
@@ -173,7 +177,7 @@ describe('Condition Add form - link tabs (#1128)', () => {
   });
 
   it('a type picked from the menu goes back into it if it is left with no links', async () => {
-    render(<ConditionFormWrapper {...formProps()} />);
+    renderAddForm();
     const user = userEvent.setup();
     await openMenu(user);
     await user.click(await screen.findByRole('menuitem', { name: LABS }));
