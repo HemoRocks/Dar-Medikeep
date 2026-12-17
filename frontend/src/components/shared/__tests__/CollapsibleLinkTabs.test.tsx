@@ -56,7 +56,8 @@ const renderTabs = (
       </Tabs.List>
     </Tabs>
   );
-  const result = render(tree(counts));
+  // FAMILY: Keep menu visibility independent of animation timing in jsdom.
+  const result = render(tree(counts), { mantineEnv: 'test' });
   return {
     ...result,
     rerenderWith: (c: TestCount[], active = activeTab) =>
