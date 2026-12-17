@@ -1,4 +1,5 @@
 # Git
+.codex-attachments/
 .git/
 .gitignore
 .gitattributes

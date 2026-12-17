@@ -268,14 +268,24 @@ const en = {
       'Exports from Apple Health (export.zip), Samsung Health (the folder, zipped) or Beurer HealthManager Pro (CSV). Dar shows what it found, then saves the readings to Vital signs.',
     forWhom: 'Whose readings?',
     dropTitle: 'Drop the export here or tap to choose',
-    dropHint: 'ZIP, XML or CSV files.',
+    dropHint: 'ZIP, XML, CSV or an ambulatory blood pressure PDF (ABPM).',
   },
   labs: {
     importTitle: 'Add lab reports',
     importButton: 'Add many reports',
     trendsButton: 'Trends and summary',
     importIntro:
-      'Pick as many lab PDFs as you like. Dar reads each one, finds the test date, and shows you everything before saving.',
+      'Choose lab reports, blood smears or ambulatory blood pressure reports (ABPM) in PDF format. Review the person, date and results before saving.',
+    countSelected: '{{count}} results selected',
+    abpmTitle: 'Ambulatory blood pressure (ABPM)',
+    abpm: {
+      All: 'Overall', 'Active period': 'Active', 'Passive period': 'Rest',
+      Mean: 'Mean', Min: 'Minimum', Max: 'Maximum', SD: 'Standard deviation',
+      systolic: 'Systolic', diastolic: 'Diastolic', MAP: 'Mean arterial pressure',
+      'pulse pressure': 'Pulse pressure', pulse: 'Pulse', 'double product': 'Double product',
+    },
+    abpmSummary: 'These summary statistics are saved as a cardiology report. Individual readings are not inferred from the chart. Hiding rows does not deselect them.',
+    showAllStats: 'Show minimum, maximum and standard deviation alongside the averages',
     forWhom: 'Whose reports?',
     dropTitle: 'Drop PDFs here or tap to choose',
     dropHint:
@@ -310,9 +320,9 @@ const en = {
       'This looks already saved as "{{name}}", so it is unticked.',
     duplicateBatch: 'Same results as {{name}}, so it is unticked.',
     otherPerson:
-      'The name or birth date on this report does not match. Check whose it is.',
+      'The name or birth date does not match. Check the person, then tick the report to include it.',
     otherPersonNamed:
-      'This report looks like it belongs to {{name}}, so it is set to them.',
+      'Suggested person: {{name}}. Check the person, then tick the report to include it.',
     saveCount_one: 'Save 1 report',
     saveCount_other: 'Save {{count}} reports',
     saved: 'Saved',
@@ -1011,14 +1021,24 @@ const ar: typeof en = {
       'ملفات التصدير من Apple Health (export.zip) أو Samsung Health (المجلد مضغوطاً) أو Beurer HealthManager Pro (CSV). يعرض دار ما وجده ثم يحفظ القراءات في العلامات الحيوية.',
     forWhom: 'قراءات من؟',
     dropTitle: 'أفلت ملف التصدير هنا أو اضغط للاختيار',
-    dropHint: 'ملفات ZIP أو XML أو CSV.',
+    dropHint: 'ملفات ZIP أو XML أو CSV أو تقرير مراقبة ضغط الدم المتنقل (ABPM) بصيغة PDF.',
   },
   labs: {
     importTitle: 'إضافة تقارير المختبر',
     importButton: 'إضافة عدة تقارير',
     trendsButton: 'الاتجاهات والملخص',
     importIntro:
-      'اختر ما تشاء من ملفات PDF للتحاليل. يقرأ دار كل ملف ويجد تاريخ التحليل، ويعرض عليك كل شيء قبل الحفظ.',
+      'اختر ملفات PDF للتحاليل أو مسحات الدم أو مراقبة ضغط الدم المتنقل (ABPM). راجع اسم الشخص والتاريخ والنتائج قبل الحفظ.',
+    countSelected: 'عدد النتائج المحددة {{count}}',
+    abpmTitle: 'مراقبة ضغط الدم المتنقل (ABPM)',
+    abpm: {
+      All: 'الفترة الكاملة', 'Active period': 'النشاط', 'Passive period': 'الراحة',
+      Mean: 'المتوسط', Min: 'الأدنى', Max: 'الأقصى', SD: 'الانحراف المعياري',
+      systolic: 'الضغط الانقباضي', diastolic: 'الضغط الانبساطي', MAP: 'متوسط الضغط الشرياني',
+      'pulse pressure': 'ضغط النبض', pulse: 'النبض', 'double product': 'حاصل ضرب النبض في الضغط الانقباضي',
+    },
+    abpmSummary: 'تُحفظ الإحصاءات الواردة في التقرير ضمن فحوصات القلب. لا تُستنتج قراءات فردية من الرسم البياني. إخفاء الصفوف لا يلغي تحديدها.',
+    showAllStats: 'عرض الحد الأدنى والأقصى والانحراف المعياري مع المتوسطات',
     forWhom: 'تقارير من؟',
     dropTitle: 'أفلت ملفات PDF هنا أو اضغط للاختيار',
     dropHint:
@@ -1052,8 +1072,8 @@ const ar: typeof en = {
     duplicateSaved: 'يبدو أنه محفوظ مسبقاً باسم "{{name}}"، لذا أُلغي تحديده.',
     duplicateBatch: 'نفس نتائج {{name}}، لذا أُلغي تحديده.',
     otherPerson:
-      'الاسم أو تاريخ الميلاد في هذا التقرير غير مطابق. تحقق لمن هو.',
-    otherPersonNamed: 'يبدو أن هذا التقرير يخص {{name}}، لذا تم تعيينه له.',
+      'الاسم أو تاريخ الميلاد غير مطابق. تأكد من صاحب التقرير ثم حدّد التقرير لإدراجه.',
+    otherPersonNamed: 'الشخص المقترح هو {{name}}. تأكد من صاحب التقرير ثم حدّد التقرير لإدراجه.',
     saveCount_one: 'حفظ تقرير واحد',
     saveCount_other: 'حفظ {{count}} تقارير',
     saved: 'تم الحفظ',

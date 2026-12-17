@@ -20,6 +20,7 @@ from typing import Dict, List, Optional
 import pdfplumber
 
 from app.core.logging.config import get_logger
+from app.family.clinical_tables import abpm_report, gmc_page
 from app.family.generic_lab_parser import (
     GenericTableLabParser,
     find_date,
@@ -121,6 +122,7 @@ def read_pages(pdf_bytes: bytes, use_ocr: Optional[bool] = None) -> Dict:
     if use_ocr is None:
         use_ocr = _ocr_available()
     pages: List[str] = []
+    tables = {}
     ocr_pages = 0
     needs_ocr = 0
     with pdfplumber.open(io.BytesIO(pdf_bytes)) as pdf:
@@ -129,6 +131,11 @@ def read_pages(pdf_bytes: bytes, use_ocr: Optional[bool] = None) -> Dict:
                 text = page.extract_text(layout=True, x_tolerance=1.5) or ""
             except Exception:
                 text = page.extract_text() or ""
+            table = gmc_page(page, text)
+            if table:
+                tables[len(pages)] = table
+                pages.append(text)
+                continue
             regions = _picture_regions(page)
             scanned = _text_lines(page) < 3 and bool(page.images)
             if regions and not scanned and _page_has_rows(text):
@@ -157,7 +164,7 @@ def read_pages(pdf_bytes: bytes, use_ocr: Optional[bool] = None) -> Dict:
                             extra={"page_number": number, "error": str(e)[:200]},
                         )
             pages.append(text)
-    return {"pages": pages, "ocr_pages": ocr_pages, "needs_ocr": needs_ocr}
+    return {"pages": pages, "tables": tables, "ocr_pages": ocr_pages, "needs_ocr": needs_ocr}
 
 
 # Lines of a report's notes that look like a result row ("Note:- levels
@@ -176,6 +183,9 @@ def looks_like_note(result: LabTestResult) -> bool:
 
 
 def parse_pages(pages: List[str]) -> Dict:
+    abpm = abpm_report(pages)
+    if abpm is not None:
+        return abpm
     joined = "\n".join(pages)
     medcare = UaeHospitalLabParser()
     if medcare.can_parse(joined):
@@ -197,7 +207,23 @@ def read_report(pdf_bytes: bytes, use_ocr: Optional[bool] = None) -> Dict:
     """{results: [LabTestResult], lab_name, report_date, ocr_pages,
     needs_ocr}"""
     read = read_pages(pdf_bytes, use_ocr=use_ocr)
-    parsed = parse_pages(read["pages"])
+    tables = read.get("tables", {})
+    if tables:
+        results = []
+        for index, page in enumerate(read["pages"]):
+            if index in tables:
+                results.extend(tables[index])
+            else:
+                results.extend(parse_pages([page])["results"])
+        # A missing collection date must never inherit a different page's date.
+        dates = {result.test_date for result in results}
+        parsed = {
+            "results": results,
+            "lab_name": "GMCClinics",
+            "report_date": dates.pop() if len(dates) == 1 else None,
+        }
+    else:
+        parsed = parse_pages(read["pages"])
     parsed["ocr_pages"] = read["ocr_pages"]
     parsed["needs_ocr"] = read["needs_ocr"]
     parsed["page_count"] = len(read["pages"])

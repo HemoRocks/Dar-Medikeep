@@ -67,10 +67,24 @@ const memberName = p =>
 const isPdf = file =>
   file?.type === 'application/pdf' || /\.pdf$/i.test(file?.name || '');
 
+function statisticLabel(name, t) {
+  const parts =
+    /^ABPM (All|Active period|Passive period) (Mean|Min|Max|SD) (.+)$/.exec(
+      name
+    );
+  if (!parts) return name;
+  const label = word => t(`family:labs.abpm.${word}`, word);
+  return [label(parts[1]), label(parts[2]), label(parts[3])].join(' · ');
+}
+
 function ReportCard({ report, members, onChange, saveState }) {
   const { t } = useTranslation(['family', 'common']);
   const kept = report.rows.filter(r => r.keep);
   const out = kept.filter(r => isOut(r.status));
+  const isAbpm =
+    report.rows.length > 0 &&
+    report.rows.every(r => r.test_name.startsWith('ABPM '));
+  const [showAll, setShowAll] = useState(true);
   const locked = saveState === 'saving' || saveState === 'saved';
 
   const setRow = (index, keep) =>
@@ -87,7 +101,7 @@ function ReportCard({ report, members, onChange, saveState }) {
             disabled={locked}
             onChange={e => onChange({ include: e.currentTarget.checked })}
             label={
-              <Text fw={600} size="md">
+              <Text fw={600} size="md" style={{ overflowWrap: 'anywhere' }}>
                 {report.fileName}
               </Text>
             }
@@ -154,11 +168,25 @@ function ReportCard({ report, members, onChange, saveState }) {
           />
         </div>
 
+        {isAbpm && (
+          <Alert color="blue" p="xs">
+            {t('family:labs.abpmSummary')}
+          </Alert>
+        )}
         <Text size="sm" c={out.length ? 'orange.7' : 'dimmed'}>
           {out.length
             ? t('family:labs.countOut', { count: kept.length, out: out.length })
-            : t('family:labs.countAllNormal', { count: kept.length })}
+            : kept.length && kept.every(r => r.status === 'normal')
+              ? t('family:labs.countAllNormal', { count: kept.length })
+              : t('family:labs.countSelected', { count: kept.length })}
         </Text>
+        {isAbpm && (
+          <Checkbox
+            checked={showAll}
+            onChange={event => setShowAll(event.currentTarget.checked)}
+            label={t('family:labs.showAllStats')}
+          />
+        )}
 
         <div className="fh-lab-table">
           <Table verticalSpacing={6} horizontalSpacing="xs" striped={false}>
@@ -173,70 +201,80 @@ function ReportCard({ report, members, onChange, saveState }) {
               </Table.Tr>
             </Table.Thead>
             <Table.Tbody>
-              {report.rows.map((row, i) => (
-                <Table.Tr
-                  key={`${row.test_name}-${i}`}
-                  className={[
-                    row.keep ? '' : 'fh-lab-removed',
-                    isOut(row.status) ? 'fh-lab-out' : '',
-                  ].join(' ')}
-                >
-                  <Table.Td>
-                    <Text size="sm" fw={500}>
-                      {testName(row)}
-                    </Text>
-                    {row.canonical_test_name &&
-                      row.canonical_test_name !== row.test_name && (
-                        <Text size="xs" c="dimmed">
-                          {row.test_name}
-                        </Text>
-                      )}
-                  </Table.Td>
-                  <Table.Td>
-                    <Group gap={6} wrap="nowrap">
-                      <Text size="sm" dir="ltr">
-                        {showValue(row)}
+              {report.rows.map((row, i) => {
+                if (isAbpm && !showAll && !row.test_name.includes(' Mean '))
+                  return null;
+                return (
+                  <Table.Tr
+                    key={`${row.test_name}-${i}`}
+                    className={[
+                      row.keep ? '' : 'fh-lab-removed',
+                      isOut(row.status) ? 'fh-lab-out' : '',
+                    ].join(' ')}
+                  >
+                    <Table.Td>
+                      <Text size="sm" fw={500}>
+                        {isAbpm
+                          ? statisticLabel(row.test_name, t)
+                          : testName(row)}
                       </Text>
-                      {isOut(row.status) && (
-                        <Badge
-                          size="xs"
-                          color={row.status === 'low' ? 'blue' : 'orange'}
-                        >
-                          {t(`family:labs.status.${row.status}`)}
-                        </Badge>
-                      )}
-                    </Group>
-                    <Text
-                      size="xs"
-                      c="dimmed"
-                      dir="ltr"
-                      className="fh-show-phone"
-                    >
-                      {showRange(row)}
-                    </Text>
-                  </Table.Td>
-                  <Table.Td className="fh-hide-phone">
-                    <Text size="sm" c="dimmed" dir="ltr">
-                      {showRange(row)}
-                    </Text>
-                  </Table.Td>
-                  <Table.Td>
-                    <ActionIcon
-                      variant="subtle"
-                      color={row.keep ? 'gray' : 'blue'}
-                      disabled={locked}
-                      aria-label={
-                        row.keep
-                          ? t('family:labs.remove')
-                          : t('family:labs.putBack')
-                      }
-                      onClick={() => setRow(i, !row.keep)}
-                    >
-                      {row.keep ? <IconX size={16} /> : <IconCheck size={16} />}
-                    </ActionIcon>
-                  </Table.Td>
-                </Table.Tr>
-              ))}
+                      {row.canonical_test_name &&
+                        row.canonical_test_name !== row.test_name && (
+                          <Text size="xs" c="dimmed">
+                            {row.test_name}
+                          </Text>
+                        )}
+                    </Table.Td>
+                    <Table.Td>
+                      <Group gap={6} wrap="nowrap">
+                        <Text size="sm" dir="ltr">
+                          {showValue(row)}
+                        </Text>
+                        {isOut(row.status) && (
+                          <Badge
+                            size="xs"
+                            color={row.status === 'low' ? 'blue' : 'orange'}
+                          >
+                            {t(`family:labs.status.${row.status}`)}
+                          </Badge>
+                        )}
+                      </Group>
+                      <Text
+                        size="xs"
+                        c="dimmed"
+                        dir="ltr"
+                        className="fh-show-phone"
+                      >
+                        {showRange(row)}
+                      </Text>
+                    </Table.Td>
+                    <Table.Td className="fh-hide-phone">
+                      <Text size="sm" c="dimmed" dir="ltr">
+                        {showRange(row)}
+                      </Text>
+                    </Table.Td>
+                    <Table.Td>
+                      <ActionIcon
+                        variant="subtle"
+                        color={row.keep ? 'gray' : 'blue'}
+                        disabled={locked}
+                        aria-label={
+                          row.keep
+                            ? t('family:labs.remove')
+                            : t('family:labs.putBack')
+                        }
+                        onClick={() => setRow(i, !row.keep)}
+                      >
+                        {row.keep ? (
+                          <IconX size={16} />
+                        ) : (
+                          <IconCheck size={16} />
+                        )}
+                      </ActionIcon>
+                    </Table.Td>
+                  </Table.Tr>
+                );
+              })}
             </Table.Tbody>
           </Table>
         </div>
@@ -302,7 +340,9 @@ export default function LabImport({ forVitals = false }) {
             data.reports.length > 1
               ? `${entry.file.name} (${i + 1}/${data.reports.length})`
               : entry.file.name,
-          title: r.title || entry.file.name.replace(/\.pdf$/i, ''),
+          title: r.components?.[0]?.test_name.startsWith('ABPM ')
+            ? t('family:labs.abpmTitle')
+            : r.title || entry.file.name.replace(/\.pdf$/i, ''),
           date: r.date || '',
           lab_name: r.lab_name,
           fingerprint: r.fingerprint,
@@ -310,7 +350,8 @@ export default function LabImport({ forVitals = false }) {
           person: r.person,
           suggested_patient_id: r.suggested_patient_id,
           patientId: r.suggested_patient_id || patientId,
-          include: !r.duplicate_of,
+          // A mixed family batch needs explicit review before saving a different person's file.
+          include: !r.duplicate_of && r.person !== 'mismatch',
           rows: (r.components || []).map(c => ({ ...c, keep: true })),
         }));
         setReports(list => {
@@ -492,12 +533,18 @@ export default function LabImport({ forVitals = false }) {
   return (
     <Container size="lg" py="sm" className="fh-labs">
       <PageHeader
-        title={forVitals ? t('family:vitalsImport.title') : t('family:labs.importTitle')}
+        title={
+          forVitals
+            ? t('family:vitalsImport.title')
+            : t('family:labs.importTitle')
+        }
         icon={forVitals ? '❤️' : '🧪'}
       />
       <Stack gap="md" mt="md">
         <Text c="dimmed">
-          {forVitals ? t('family:vitalsImport.intro') : t('family:labs.importIntro')}
+          {forVitals
+            ? t('family:vitalsImport.intro')
+            : t('family:labs.importIntro')}
         </Text>
 
         {!forVitals && (
@@ -507,7 +554,11 @@ export default function LabImport({ forVitals = false }) {
         )}
 
         <Select
-          label={forVitals ? t('family:vitalsImport.forWhom') : t('family:labs.forWhom')}
+          label={
+            forVitals
+              ? t('family:vitalsImport.forWhom')
+              : t('family:labs.forWhom')
+          }
           data={members.map(m => ({
             value: String(m.id),
             label: memberName(m),
@@ -544,10 +595,14 @@ export default function LabImport({ forVitals = false }) {
             </Dropzone.Idle>
             <div>
               <Text fw={600}>
-                {forVitals ? t('family:vitalsImport.dropTitle') : t('family:labs.dropTitle')}
+                {forVitals
+                  ? t('family:vitalsImport.dropTitle')
+                  : t('family:labs.dropTitle')}
               </Text>
               <Text size="sm" c="dimmed">
-                {forVitals ? t('family:vitalsImport.dropHint') : t('family:labs.dropHint')}
+                {forVitals
+                  ? t('family:vitalsImport.dropHint')
+                  : t('family:labs.dropHint')}
               </Text>
             </div>
           </Group>

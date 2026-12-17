@@ -57,10 +57,13 @@ def report_summary(points: Iterable[Dict]) -> Dict:
     ref_text, status."""
     points = list(points)
     flagged = []
+    normal_count = 0
     for p in points:
         status = status_of(
             p.get("value"), p.get("ref_min"), p.get("ref_max"), p.get("status"), p.get("text")
         )
+        if status == "normal":
+            normal_count += 1
         if _out(status):
             flagged.append(
                 {
@@ -77,7 +80,8 @@ def report_summary(points: Iterable[Dict]) -> Dict:
     return {
         "test_count": len(points),
         "out_of_range_count": len(flagged),
-        "normal_count": len(points) - len(flagged),
+        "normal_count": normal_count,
+        "unclassified_count": len(points) - len(flagged) - normal_count,
         "out_of_range": flagged,
     }
 

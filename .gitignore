@@ -156,3 +156,5 @@ docs/research/
 
 # Android APKs copied out of the Gradle build
 dist-android/
+# FAMILY: private reports supplied for local importer validation
+.codex-attachments/

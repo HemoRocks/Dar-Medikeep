@@ -16,6 +16,7 @@
 
 .fh-lab-table {
   overflow-x: auto;
+  overflow-wrap: anywhere;
 }
 
 .fh-lab-table tr.fh-lab-out td {

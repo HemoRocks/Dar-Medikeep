@@ -93,7 +93,16 @@ def normalize(result) -> Dict:
 
     unit_text = (result.unit or "").upper()
     urine = result_type != "quantitative" or "HPF" in unit_text or "LPF" in unit_text
-    name, category = canonical(result.test_name, result.unit or "", urine=urine)
+    # Preserve period/statistic names and microscopy narratives. In particular,
+    # a platelet description is not a platelet count or a urine test.
+    if result.test_name.startswith("ABPM ") or (
+        result_type == "textual"
+        and result.test_name.lower() in {"red cell morphology", "wbc", "wbcs", "platelets", "impression"}
+        and not result.unit
+    ):
+        name, category = None, None
+    else:
+        name, category = canonical(result.test_name, result.unit or "", urine=urine)
     status = lab_analysis.status_of(value, ref_min, ref_max, None, qualitative_value)
     if status is None and result.flag:
         flag = result.flag.lower()
@@ -116,6 +125,10 @@ def normalize(result) -> Dict:
 
 
 def _title(components: List[Dict], lab_name: Optional[str]) -> str:
+    if components and all(c["test_name"].startswith("ABPM ") for c in components):
+        return "Ambulatory blood pressure (ABPM)"
+    if any(c["test_name"].lower() == "red cell morphology" for c in components):
+        return "Blood smear"
     cats = []
     for c in components:
         label = _CATEGORY_TITLES.get(c.get("category") or "")
@@ -246,7 +259,7 @@ async def read_file(
                 "components": rows,
                 "summary": lab_analysis.report_summary(_summary_points(rows)),
                 "fingerprint": fingerprint(day, rows),
-                "duplicate_of": _existing_duplicate(db, patient_id, day, rows),
+                "duplicate_of": _existing_duplicate(db, suggested or patient_id, day, rows),
                 # who the report says it is for, against the chosen person
                 "person": person,
                 "suggested_patient_id": suggested if suggested != patient_id else None,
@@ -338,15 +351,17 @@ def save_report(
         raise _error("NOTHING_TO_SAVE", "None of these results could be saved.")
 
     any_out = any(c.status in ("high", "low", "abnormal", "critical") for c in checked)
+    all_normal = all(c.status == "normal" for c in checked)
+    is_abpm = all(c.test_name.startswith("ABPM ") for c in checked)
     lab = lab_result_crud.create(
         db,
         obj_in=LabResultCreate(
             patient_id=body.patient_id,
             test_name=body.test_name,
-            test_category="blood work",
+            test_category="cardiology" if is_abpm else "blood work",
             facility=body.facility,
             status="completed",
-            labs_result="abnormal" if any_out else "normal",
+            labs_result="abnormal" if any_out else ("normal" if all_normal else None),
             completed_date=body.completed_date,
             notes=body.notes,
             is_panel=len(checked) > 1,
