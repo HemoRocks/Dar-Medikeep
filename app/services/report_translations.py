@@ -41,6 +41,8 @@ def _resolve_locales_dir() -> Path:
     # FAMILY: Prefer live sources in checkouts where a previous build may be stale.
     candidates.append(project_root / "frontend" / "public" / "locales")
     candidates.append(project_root / "frontend" / "build" / "locales")
+    # FAMILY: The production Docker image serves the Vite build from /app/static.
+    candidates.append(project_root / "static" / "locales")
 
     for candidate in candidates:
         if candidate.is_dir() and (candidate / "en" / "reportPdf.json").exists():
