@@ -1,10 +1,15 @@
+import asyncio
 from contextlib import asynccontextmanager
+from threading import BoundedSemaphore
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from sqlalchemy.exc import SQLAlchemyError
 
 from app.api.v1.api import api_router
 from app.core.config import settings
+from app.core.database.database import engine
 from app.core.http.error_handling import setup_error_handling
 from app.core.http.middleware import TrailingSlashMiddleware
 from app.core.http.static_files import setup_static_files
@@ -148,14 +153,38 @@ from app.family.share_target import router as _family_share_router  # noqa: E402
 app.include_router(_family_share_router)  # FAMILY: share sheet fallback
 
 
+# A timed-out driver call can outlive its request. Bound outstanding probes
+# so a stalled database cannot consume the entire application pool.
+_probe_slots = BoundedSemaphore(2)
+_probe_timeout = 3.0
+
+
+def _database_ready() -> bool:
+    if not _probe_slots.acquire(blocking=False):
+        return False
+    try:
+        with engine.connect() as connection:
+            return connection.exec_driver_sql("SELECT 1").scalar_one() == 1
+    except SQLAlchemyError:
+        return False
+    finally:
+        _probe_slots.release()
+
+
 # Must be registered before setup_static_files(), whose catch-all matches every GET
-@app.get("/health")
-def health():
-    """Health check endpoint"""
-    logger.debug(
-        "Health check requested", extra={"category": "app", "event": "health_check"}
-    )
-    return {"status": "ok", "app": settings.APP_NAME, "version": settings.VERSION}
+@app.get("/health", responses={503: {"description": "Database unavailable"}})
+async def health():
+    """Check database readiness within the Docker health check deadline."""
+    try:
+        ready = await asyncio.wait_for(asyncio.to_thread(_database_ready), _probe_timeout)
+    except asyncio.TimeoutError:
+        ready = False
+    payload = {"app": settings.APP_NAME, "version": settings.VERSION}
+    if not ready:
+        payload.update(status="unhealthy", database="unavailable")
+    else:
+        payload.update(status="ok")
+    return JSONResponse(payload, status_code=200 if ready else 503, headers={"Cache-Control": "no-store"})
 
 
 register_mcp_routes(app)

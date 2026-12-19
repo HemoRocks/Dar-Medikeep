@@ -26,6 +26,33 @@ def test_app_health(client: TestClient):
     assert response.json()["status"] == "ok"
 
 
+def test_health_database_outage(client, monkeypatch):
+    from sqlalchemy.exc import OperationalError
+    from app.main import engine
+
+    def unavailable():
+        raise OperationalError(None, None, Exception("private connection details"))
+
+    with monkeypatch.context() as patch:
+        patch.setattr(engine, "connect", unavailable)
+        response = client.get("/health")
+        assert response.status_code == 503
+        assert response.json()["database"] == "unavailable"
+        assert "private connection details" not in response.text
+    assert client.get("/health").status_code == 200
+
+
+def test_health_database_timeout(client, monkeypatch):
+    import time
+    from app import main
+
+    monkeypatch.setattr(main, "_probe_timeout", 0.01)
+    monkeypatch.setattr(main, "_database_ready", lambda: time.sleep(0.1) or True)
+    response = client.get("/health")
+    assert response.status_code == 503
+    assert response.json()["status"] == "unhealthy"
+
+
 class TestBasicFunctionality:
     """Basic functionality tests."""
 
