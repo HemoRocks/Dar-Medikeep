@@ -1,10 +1,8 @@
 # Multi-stage build for React + FastAPI MediKeep System
 
 # Stage 1: Build React frontend
-FROM node:20-alpine AS frontend-build
+FROM --platform=$BUILDPLATFORM node:24-alpine AS frontend-build
 
-# DON'T set NODE_ENV=production yet - we need devDependencies (vite, rollup, esbuild) to build!
-# We'll set it after npm install but before the final image
 ENV VITE_API_URL=/api/v1
 ENV CI=true
 ENV GENERATE_SOURCEMAP=false
@@ -12,12 +10,12 @@ ENV GENERATE_SOURCEMAP=false
 WORKDIR /frontend
 
 # Copy package files first for better layer caching
-COPY frontend/package.json frontend/package-lock.json* ./
+COPY frontend/package.json frontend/package-lock.json ./
 
 # Install ALL dependencies (including devDependencies - we need vite/rollup/esbuild to build!)
 # Use npm ci for reproducible builds
 RUN --mount=type=cache,target=/root/.npm \
-    npm ci --include=optional --silent --no-audit --no-fund
+    npm ci --include=optional --no-audit --no-fund
 
 # Copy frontend source (node_modules is already ignored by .dockerignore)
 COPY frontend/ ./
@@ -25,18 +23,8 @@ COPY frontend/ ./
 # Copy shared data directory (test library JSON, etc.) - needed for relative imports
 COPY shared/ ../shared/
 
-# Clean up test files
-RUN find . -name "*.test.js" -o -name "*.test.jsx" -o -name "*.spec.js" -o -name "*.spec.jsx" | xargs rm -f && \
-    rm -rf src/__tests__ src/**/__tests__
-
-# Build the React app with optimizations and ignore ESLint warnings
-RUN --mount=type=cache,target=/frontend/.cache \
-    cp .eslintrc.production.js .eslintrc.js 2>/dev/null || true && \
-    CI=false ESLINT_NO_DEV_ERRORS=true DISABLE_ESLINT_PLUGIN=true NODE_OPTIONS=--max-old-space-size=4096 npm run build && \
-    # Remove source maps and unnecessary files for production
-    find build -name "*.map" -delete && \
-    # Remove development dependencies after build to reduce layer size
-    npm prune --production
+# Only static assets cross into the runtime stage.
+RUN NODE_OPTIONS=--max-old-space-size=4096 npm run build && find build -name "*.map" -delete
 
 # Stage 2: Python backend with built React app
 FROM python:3.12-slim-bookworm AS backend
@@ -45,7 +33,6 @@ FROM python:3.12-slim-bookworm AS backend
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PYTHONHASHSEED=random \
-    PIP_NO_CACHE_DIR=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1 \
     LOG_ROTATION_METHOD=logrotate \
     OCR_LANGUAGES=eng+ara \
@@ -101,24 +88,24 @@ RUN --mount=type=cache,target=/root/.cache/pip \
     pip install --require-hashes -r requirements-import.txt
 
 # Copy backend source files
-COPY app/ ./app/
-COPY run.py .
+COPY --chown=appuser:appuser app/ ./app/
+COPY --chown=appuser:appuser run.py .
 
 # Copy shared data directory (test library JSON, etc.)
-COPY shared/ ./shared/
+COPY --chown=appuser:appuser shared/ ./shared/
 
 # Copy Alembic migrations and configuration
-COPY alembic/ ./alembic/
+COPY --chown=appuser:appuser alembic/ ./alembic/
 
 # Copy and setup logrotate configuration
 COPY config/logrotate.conf /etc/logrotate.d/medikeep
 RUN chmod 644 /etc/logrotate.d/medikeep
 
 # Copy built React app from frontend stage
-COPY --from=frontend-build /frontend/build ./static
+COPY --chown=appuser:appuser --from=frontend-build /frontend/build ./static
 
 # Copy entrypoint script and set proper permissions
-COPY docker/entrypoint.sh /app/entrypoint.sh
+COPY --chown=appuser:appuser docker/entrypoint.sh /app/entrypoint.sh
 
 # Fix line endings for all script files (Windows to Unix conversion)
 RUN find /app/app/scripts -type f \( -name "*.py" -o -name "backup_*" -o -name "restore*" \) -exec sed -i 's/\r$//' {} \; && \
@@ -139,7 +126,8 @@ RUN mkdir -p logs uploads/labwork uploads/photos/patients backups certs /usr/loc
     ln -sf /app/app/scripts/backup_files /usr/local/bin/backup_files && \
     ln -sf /app/app/scripts/backup_full /usr/local/bin/backup_full && \
     ln -sf /app/app/scripts/restore /usr/local/bin/restore && \
-    chown -R appuser:appuser /app
+    chown -R appuser:appuser logs uploads backups certs && \
+    chown appuser:appuser /app requirements.txt requirements-import.txt
 
 # Note: We start as root and switch to appuser in entrypoint.sh to allow PUID/PGID configuration
 # USER appuser

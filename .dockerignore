@@ -80,6 +80,10 @@ backups/
 # Additional optimizations for smaller build context
 # Frontend build artifacts (will be built in container)
 frontend/build/
+frontend/android/
+frontend/vite.local-*.config.ts
+**/__pycache__/
+**/*.pyc
 frontend/coverage/
 frontend/.eslintcache
 
