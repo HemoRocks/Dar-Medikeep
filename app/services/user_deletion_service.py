@@ -12,6 +12,7 @@ from app.core.constants import get_admin_roles_filter, is_admin_role
 from app.core.logging.config import get_logger
 from app.crud.activity_log import activity_log
 from app.models.activity_log import ActivityLog
+from app.models.imaging import ImagingSeriesMeasurements
 from app.models.models import (
     FamilyHistoryShare,
     Invitation,
@@ -118,6 +119,11 @@ class UserDeletionService:
         deletion_stats["deleted_records"]["mcp_tokens"] = (
             db.query(McpToken)
             .filter(McpToken.user_id == user_id)
+            .delete(synchronize_session=False)
+        )
+        deletion_stats["deleted_records"]["imaging_measurements"] = (
+            db.query(ImagingSeriesMeasurements)
+            .filter(ImagingSeriesMeasurements.user_id == user_id)
             .delete(synchronize_session=False)
         )
         deletion_stats["deleted_records"]["mcp_access"] = (

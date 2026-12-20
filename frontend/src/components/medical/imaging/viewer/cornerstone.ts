@@ -211,7 +211,7 @@ export const releaseImageMemory = () => {
   });
 };
 
-/** Remove every measurement; they last only while the viewer is open. */
+/** Release in-memory annotations when leaving the viewer. */
 export const clearAllMeasurements = () => {
   annotation.state.removeAllAnnotations();
 };

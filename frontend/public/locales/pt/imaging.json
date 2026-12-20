@@ -48,7 +48,7 @@
     "position": "Imagem {{current}} de {{total}}",
     "slider": "Imagem",
     "controls": "Arraste para ajustar brilho e contraste, arraste com o botão direito para ampliar, com o do meio para mover; role ou use as setas para percorrer as imagens.",
-    "measureControls": "Arraste para medir; para um ângulo, clique mais uma vez para colocar o segundo lado. Clique numa medição para a selecionar e prima Delete para a remover. Arraste com o botão direito para ampliar, com o do meio para mover; role ou use as setas para percorrer as imagens. As medições não são guardadas.",
+    "measureControls": "Arraste para medir; para um ângulo, clique mais uma vez para colocar o segundo lado. Clique numa medição para a selecionar e prima Delete para a remover. Arraste com o botão direito para ampliar, com o do meio para mover; role ou use as setas para percorrer as imagens.",
     "presets": {
       "file": "Do arquivo",
       "softTissue": "Tecidos moles",

@@ -48,7 +48,7 @@
     "position": "Obraz {{current}} z {{total}}",
     "slider": "Obraz",
     "controls": "Przeciągnij, aby zmienić jasność i kontrast, przeciągnij prawym przyciskiem, aby powiększyć, środkowym, aby przesunąć; przewijaj lub używaj strzałek, aby przechodzić między obrazami.",
-    "measureControls": "Przeciągnij, aby zmierzyć; w przypadku kąta kliknij jeszcze raz, aby umieścić drugie ramię. Kliknij pomiar, aby go zaznaczyć, i naciśnij Delete, aby go usunąć. Przeciągnij prawym przyciskiem, aby powiększyć, środkowym, aby przesunąć; przewijaj lub używaj strzałek, aby przechodzić między obrazami. Pomiary nie są zapisywane.",
+    "measureControls": "Przeciągnij, aby zmierzyć; w przypadku kąta kliknij jeszcze raz, aby umieścić drugie ramię. Kliknij pomiar, aby go zaznaczyć, i naciśnij Delete, aby go usunąć. Przeciągnij prawym przyciskiem, aby powiększyć, środkowym, aby przesunąć; przewijaj lub używaj strzałek, aby przechodzić między obrazami.",
     "presets": {
       "file": "Z pliku",
       "softTissue": "Tkanki miękkie",

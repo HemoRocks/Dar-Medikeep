@@ -49,6 +49,7 @@ from .files import (
 from .imaging import (
     ImagingInstance,
     ImagingSeries,
+    ImagingSeriesMeasurements,
     ImagingStudy,
 )
 from .import_provenance import ImportProvenance
@@ -162,6 +163,7 @@ __all__ = [
     "ImagingStudy",
     "ImagingSeries",
     "ImagingInstance",
+    "ImagingSeriesMeasurements",
     "ReportTemplate",
     "ReportGenerationAudit",
     "NotificationChannel",

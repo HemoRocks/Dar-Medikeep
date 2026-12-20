@@ -1,9 +1,16 @@
 """Schemas for Imaging Studies."""
 
 from datetime import date, datetime
-from typing import List, Optional
+from typing import Annotated, List, Literal, Optional, Tuple
 
-from pydantic import BaseModel, ConfigDict, Field, PositiveInt, field_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    PositiveInt,
+    field_validator,
+    model_validator,
+)
 
 from app.schemas.base_tags import TaggedEntityResponseMixin, TaggedEntityUpdateMixin
 from app.schemas.validators import (
@@ -296,3 +303,47 @@ class ImagingAttachmentRunCreate(BaseModel):
 
 class ImagingAttachmentRunResponse(BaseModel):
     run_id: str
+
+
+# Saved viewer measurements: world coordinates (patient space, mm) per image
+MAX_MEASUREMENTS_PER_SERIES = 500
+MAX_IMAGE_INDEX = 100_000
+MAX_WORLD_COORDINATE = 1_000_000.0
+MEASUREMENT_POINT_COUNTS = {"Length": 2, "Angle": 3, "RectangleROI": 4}
+
+WorldCoordinate = Annotated[
+    float,
+    Field(
+        strict=True,
+        allow_inf_nan=False,
+        ge=-MAX_WORLD_COORDINATE,
+        le=MAX_WORLD_COORDINATE,
+    ),
+]
+WorldPoint = Tuple[WorldCoordinate, WorldCoordinate, WorldCoordinate]
+
+
+class ViewerMeasurement(BaseModel):
+    imageIndex: int = Field(strict=True, ge=0, le=MAX_IMAGE_INDEX)
+    tool: Literal["Length", "Angle", "RectangleROI"]
+    points: List[WorldPoint] = Field(min_length=2, max_length=4)
+
+    model_config = ConfigDict(extra="forbid")
+
+    @model_validator(mode="after")
+    def check_point_count(self):
+        expected = MEASUREMENT_POINT_COUNTS[self.tool]
+        if len(self.points) != expected:
+            raise ValueError(f"{self.tool} needs exactly {expected} points")
+        return self
+
+
+class ViewerMeasurements(BaseModel):
+    """A series' saved measurements; on save, revision is the one last read."""
+
+    revision: int = Field(strict=True, ge=0)
+    measurements: List[ViewerMeasurement] = Field(
+        max_length=MAX_MEASUREMENTS_PER_SERIES
+    )
+
+    model_config = ConfigDict(extra="forbid")

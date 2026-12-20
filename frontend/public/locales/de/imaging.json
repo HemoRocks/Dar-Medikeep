@@ -48,7 +48,7 @@
     "position": "Bild {{current}} von {{total}}",
     "slider": "Bild",
     "controls": "Ziehen, um Helligkeit und Kontrast anzupassen, mit rechter Maustaste ziehen zum Zoomen, mit mittlerer zum Verschieben; scrollen oder Pfeiltasten verwenden, um durch die Bilder zu blättern.",
-    "measureControls": "Zum Messen ziehen; bei einem Winkel noch einmal klicken, um den zweiten Schenkel zu setzen. Eine Messung anklicken, um sie auszuwählen, und mit Entf entfernen. Mit rechter Maustaste ziehen zum Zoomen, mit mittlerer zum Verschieben; scrollen oder Pfeiltasten verwenden, um durch die Bilder zu blättern. Messungen werden nicht gespeichert.",
+    "measureControls": "Zum Messen ziehen; bei einem Winkel noch einmal klicken, um den zweiten Schenkel zu setzen. Eine Messung anklicken, um sie auszuwählen, und mit Entf entfernen. Mit rechter Maustaste ziehen zum Zoomen, mit mittlerer zum Verschieben; scrollen oder Pfeiltasten verwenden, um durch die Bilder zu blättern.",
     "presets": {
       "file": "Aus Datei",
       "softTissue": "Weichteile",

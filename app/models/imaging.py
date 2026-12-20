@@ -138,7 +138,14 @@ class ImagingSeries(Base):
         back_populates="series",
         cascade="all, delete-orphan",
         passive_deletes=True,
-        order_by="ImagingInstance.instance_number",
+        # Saved frame indexes must stay stable even for duplicate or absent numbers.
+        order_by=lambda: (ImagingInstance.instance_number, ImagingInstance.id),
+    )
+    measurement_sets = orm_relationship(
+        "ImagingSeriesMeasurements",
+        back_populates="series",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
     )
 
     __table_args__ = (
@@ -181,4 +188,37 @@ class ImagingInstance(Base):
             "sop_instance_uid",
             name="uq_imaging_instances_series_sop_uid",
         ),
+    )
+
+
+class ImagingSeriesMeasurements(Base):
+    """One user's saved viewer measurements on a series, versioned by revision."""
+
+    __tablename__ = "imaging_series_measurements"
+
+    id = Column(Integer, primary_key=True)
+    user_id = Column(
+        Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    series_id = Column(
+        Integer, ForeignKey("imaging_series.id", ondelete="CASCADE"), nullable=False
+    )
+    # Bumped on every save; a save naming an older revision is rejected
+    revision = Column(Integer, nullable=False, default=0)
+    measurements = Column(JSON, nullable=False, default=list)
+
+    created_at = Column(DateTime, default=get_utc_now, nullable=False)
+    updated_at = Column(
+        DateTime, default=get_utc_now, onupdate=get_utc_now, nullable=False
+    )
+
+    series = orm_relationship("ImagingSeries", back_populates="measurement_sets")
+
+    __table_args__ = (
+        UniqueConstraint(
+            "user_id",
+            "series_id",
+            name="uq_imaging_series_measurements_user_series",
+        ),
+        Index("idx_imaging_series_measurements_series_id", "series_id"),
     )

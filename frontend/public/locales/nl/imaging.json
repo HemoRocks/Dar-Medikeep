@@ -48,7 +48,7 @@
     "position": "Beeld {{current}} van {{total}}",
     "slider": "Beeld",
     "controls": "Sleep om helderheid en contrast aan te passen, sleep met rechts om te zoomen, met de middelste knop om te verschuiven; scroll of gebruik de pijltjestoetsen om door de beelden te gaan.",
-    "measureControls": "Sleep om te meten; klik bij een hoek nog een keer om het tweede been te plaatsen. Klik op een meting om deze te selecteren en druk op Delete om deze te verwijderen. Sleep met rechts om te zoomen, met de middelste knop om te verschuiven; scroll of gebruik de pijltjestoetsen om door de beelden te gaan. Metingen worden niet opgeslagen.",
+    "measureControls": "Sleep om te meten; klik bij een hoek nog een keer om het tweede been te plaatsen. Klik op een meting om deze te selecteren en druk op Delete om deze te verwijderen. Sleep met rechts om te zoomen, met de middelste knop om te verschuiven; scroll of gebruik de pijltjestoetsen om door de beelden te gaan.",
     "presets": {
       "file": "Uit bestand",
       "softTissue": "Weke delen",

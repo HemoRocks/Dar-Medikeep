@@ -1,3 +1,7 @@
+import type {
+  SaveState,
+  MeasurementStore,
+} from '../../components/medical/imaging/viewer/measurements';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ComponentType, KeyboardEvent, ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
@@ -116,6 +120,26 @@ const ImagingViewer = () => {
   const validId = Number.isInteger(studyId) && studyId > 0;
   const [load, setLoad] = useState<LoadState>({ status: 'loading' });
   const [seriesId, setSeriesId] = useState<number | null>(null);
+  const [save, setSave] = useState<SaveState | null>(null);
+  const store = useMemo<MeasurementStore>(() => {
+    const path = `/imaging-studies/${studyId}/series/${seriesId}/measurements`;
+    return {
+      read: signal => apiService.get(path, { signal }),
+      write: data => apiService.put(path, data, { singleAttempt: true }),
+      report: setSave,
+    };
+  }, [studyId, seriesId]);
+  const pending =
+    save && ['saving', 'saveError', 'conflict'].includes(save.status);
+  useEffect(() => {
+    if (!pending) return;
+    const warn = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = true;
+    };
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, [pending]);
   const [index, setIndex] = useState(0);
   const [failed, setFailed] = useState<ReadonlySet<number>>(new Set());
   const [preset, setPreset] = useState<string>(FROM_FILE);
@@ -139,7 +163,7 @@ const ImagingViewer = () => {
 
   // Decoded images can take hundreds of MB and nothing else frees them in this SPA
   useEffect(() => releaseImageMemory, []);
-  // Measurements are not saved, so they go when the viewer closes
+  // Drop the in-memory copies on exit.
   useEffect(() => clearAllMeasurements, []);
 
   useEffect(() => {
@@ -204,8 +228,14 @@ const ImagingViewer = () => {
         })
       : t('fields.series', 'Series'));
 
+  const canLeave = () =>
+    !pending ||
+    window.confirm(
+      t('viewer.unsaved', 'Changes may be lost. Leave this series?')
+    );
   const selectSeries = (id: number) => {
-    if (id === seriesId) return;
+    if (id === seriesId || !canLeave()) return;
+    setSave(null);
     setSeriesId(id);
     setIndex(0);
     setFailed(new Set());
@@ -255,8 +285,11 @@ const ImagingViewer = () => {
     fullscreen: toggleFullscreen,
     tags: () => setTagsOpen(value => !value),
   };
-  const runTool = (tool: ViewerTool) =>
-    isPointerTool(tool) ? setPointerTool(tool) : toolActions[tool]();
+  const runTool = (tool: ViewerTool) => {
+    if (!isPointerTool(tool)) return toolActions[tool]();
+    setPlaying(false);
+    setPointerTool(tool);
+  };
 
   const resetView = () => {
     viewportRef.current?.reset();
@@ -292,6 +325,9 @@ const ImagingViewer = () => {
     <Button
       component={Link}
       to={backPath}
+      onClick={event => {
+        if (!canLeave()) event.preventDefault();
+      }}
       variant="light"
       leftSection={<IconArrowLeft size={16} aria-hidden="true" />}
       style={{ alignSelf: 'flex-start' }}
@@ -439,9 +475,19 @@ const ImagingViewer = () => {
                   disabled={!hasImage}
                   onTool={runTool}
                   onReset={resetView}
-                  onClearMeasurements={() =>
-                    viewportRef.current?.clearMeasurements()
-                  }
+                  onClearMeasurements={() => {
+                    if (
+                      !save?.count ||
+                      window.confirm(
+                        t(
+                          'viewer.confirmClear',
+                          'Delete all your measurements in this series?'
+                        )
+                      )
+                    ) {
+                      viewportRef.current?.clearMeasurements();
+                    }
+                  }}
                   pointerTool={pointerTool}
                   tagsOpen={tagsOpen}
                   tools={tools}
@@ -487,7 +533,8 @@ const ImagingViewer = () => {
                   <>
                     <DicomViewport
                       // A fresh viewport per series, so a late image from the last one cannot draw
-                      key={seriesId}
+                      key={`${studyId}-${seriesId}`}
+                      measurementStore={store}
                       ref={viewportRef}
                       imageIds={imageIds}
                       index={index}
@@ -510,7 +557,12 @@ const ImagingViewer = () => {
                       playing={playing}
                       framesPerSecond={framesPerSecond}
                       onPlaybackStopped={() => setPlaying(false)}
-                      pointerTool={pointerTool}
+                      pointerTool={
+                        save?.status === 'loading' ||
+                        save?.status === 'loadError'
+                          ? 'windowLevel'
+                          : pointerTool
+                      }
                       label={`${current ? seriesName(current) : ''}, ${position}`}
                     />
                     {failed.has(index) && (
@@ -543,6 +595,48 @@ const ImagingViewer = () => {
               )}
               <Group justify="space-between" gap="xs">
                 <Text size="sm">{position}</Text>
+                {save && (
+                  <Group gap="xs">
+                    <Text
+                      size="xs"
+                      role="status"
+                      c={
+                        ['loadError', 'saveError', 'conflict'].includes(
+                          save.status
+                        )
+                          ? 'red'
+                          : 'dimmed'
+                      }
+                    >
+                      {t(`viewer.storage.${save.status}`, {
+                        total: save.count,
+                      })}
+                    </Text>
+                    {['loadError', 'saveError'].includes(save.status) && (
+                      <Button
+                        size="compact-xs"
+                        variant="light"
+                        onClick={() => viewportRef.current?.retryMeasurements()}
+                      >
+                        {t('viewer.retry', 'Retry')}
+                      </Button>
+                    )}
+                    {save.frames.some(frame => frame !== index) && (
+                      <Button
+                        size="compact-xs"
+                        variant="subtle"
+                        onClick={() =>
+                          goTo(
+                            save.frames.find(frame => frame > index) ??
+                              save.frames[0]
+                          )
+                        }
+                      >
+                        {t('viewer.nextMeasured', 'Next measured image')}
+                      </Button>
+                    )}
+                  </Group>
+                )}
                 <Text size="xs" c="dimmed">
                   {pointerTool === 'windowLevel'
                     ? t(
@@ -551,7 +645,7 @@ const ImagingViewer = () => {
                       )
                     : t(
                         'viewer.measureControls',
-                        'Drag to measure; for an angle, click once more to place its second arm. Click a measurement to select it and press Delete to remove it. Right-drag to zoom, middle-drag to pan, scroll or use the arrow keys to move through images. Measurements are not saved.'
+                        'Drag to measure; for an angle, click once more to place its second arm. Click a measurement to select it and press Delete to remove it. Right-drag to zoom, middle-drag to pan, scroll or use the arrow keys to move through images.'
                       )}
                 </Text>
               </Group>

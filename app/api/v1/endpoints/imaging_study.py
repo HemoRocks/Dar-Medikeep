@@ -12,6 +12,7 @@ import aiofiles
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response, status
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse
+from sqlalchemy import case, func
 from sqlalchemy.orm import Session
 
 from app.api import deps
@@ -40,13 +41,14 @@ from app.core.logging.helpers import log_data_access, log_endpoint_access
 from app.core.utils.rate_limit import SlidingWindowRateLimiter
 from app.core.utils.stored_files import resolve_stored_file
 from app.crud.encounter import encounter_imaging_study
+from app.crud.imaging_measurements import get_measurements, save_measurements
 from app.crud.imaging_study import (
     imaging_study,
     imaging_study_condition,
     imaging_study_procedure,
 )
 from app.models.activity_log import EntityType
-from app.models.imaging import ImagingStudy
+from app.models.imaging import ImagingInstance, ImagingSeries, ImagingStudy
 from app.models.models import EntityFile, User
 from app.schemas.imaging_study import (
     ImagingAttachmentCandidate,
@@ -59,6 +61,7 @@ from app.schemas.imaging_study import (
     ImagingStudyMove,
     ImagingStudyResponse,
     ImagingStudyUpdate,
+    ViewerMeasurements,
 )
 from app.services.attachment_cleanup import cleanup_attachments, find_record_attachments
 from app.services.generic_entity_file_service import GenericEntityFileService
@@ -647,6 +650,121 @@ def read_imaging_study_series(
             count=len(series),
         )
         return series
+
+
+def _get_accessible_series(
+    db: Session,
+    request: Request,
+    current_user: User,
+    current_user_patient_id: int,
+    study_id: int,
+    series_id: int,
+) -> Tuple[ImagingStudy, ImagingSeries]:
+    """A series of a study the user can view; 404 when it belongs to another study."""
+    study = _get_accessible_study(
+        db, study_id, current_user_patient_id, current_user, request
+    )
+    series = (
+        db.query(ImagingSeries)
+        .filter(ImagingSeries.id == series_id, ImagingSeries.study_id == study.id)
+        .one_or_none()
+    )
+    handle_not_found(series, "ImagingSeries", request)
+    return study, series
+
+
+@router.get(
+    "/{study_id}/series/{series_id}/measurements",
+    response_model=ViewerMeasurements,
+)
+def read_series_measurements(
+    *,
+    study_id: int,
+    series_id: int,
+    request: Request,
+    db: Session = Depends(deps.get_db),
+    current_user_patient_id: int = Depends(deps.get_current_user_patient_id),
+    current_user: User = Depends(deps.get_current_user),
+) -> Any:
+    """The current user's saved viewer measurements on a series."""
+    with handle_database_errors(request=request):
+        study, series = _get_accessible_series(
+            db, request, current_user, current_user_patient_id, study_id, series_id
+        )
+        revision, measurements = get_measurements(
+            db, user_id=current_user.id, series_id=series.id
+        )
+        log_data_access(
+            logger,
+            request,
+            current_user.id,
+            "read",
+            "ImagingSeriesMeasurements",
+            record_id=series.id,
+            patient_id=study.patient_id,
+            count=len(measurements),
+        )
+        return {"revision": revision, "measurements": measurements}
+
+
+@router.put(
+    "/{study_id}/series/{series_id}/measurements",
+    response_model=ViewerMeasurements,
+)
+def update_series_measurements(
+    *,
+    study_id: int,
+    series_id: int,
+    body: ViewerMeasurements,
+    request: Request,
+    db: Session = Depends(deps.get_db),
+    current_user_patient_id: int = Depends(deps.get_current_user_patient_id),
+    current_user: User = Depends(deps.get_current_user),
+) -> Any:
+    """Replace the current user's measurements on a series; 409 if revision is stale.
+
+    Measurements are personal annotations, so view access to the study is enough.
+    """
+    with handle_database_errors(request=request):
+        study, series = _get_accessible_series(
+            db, request, current_user, current_user_patient_id, study_id, series_id
+        )
+        if body.measurements:
+            # Match the viewer's flattened stack, counting a single-frame file as one.
+            frames = ImagingInstance.number_of_frames
+            frame_count = (
+                db.query(func.sum(case((frames > 1, frames), else_=1)))
+                .filter(ImagingInstance.series_id == series.id)
+                .scalar()
+                or 0
+            )
+            if any(m.imageIndex >= frame_count for m in body.measurements):
+                raise HTTPException(status_code=422, detail="Image outside this series")
+        measurements = [m.model_dump() for m in body.measurements]
+        new_revision = save_measurements(
+            db,
+            user_id=current_user.id,
+            series_id=series.id,
+            revision=body.revision,
+            measurements=measurements,
+        )
+        if new_revision is None:
+            raise ConflictException(
+                message="These measurements were changed elsewhere. Reload them and try again.",
+                error_code="MEASUREMENTS_REVISION_CONFLICT",
+                request=request,
+            )
+        log_data_access(
+            logger,
+            request,
+            current_user.id,
+            "update",
+            "ImagingSeriesMeasurements",
+            record_id=series.id,
+            patient_id=study.patient_id,
+            count=len(measurements),
+        )
+        return {"revision": new_revision, "measurements": measurements}
 
 
 def _read_instance_path(

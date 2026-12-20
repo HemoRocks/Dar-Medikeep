@@ -1,8 +1,10 @@
+import { connectMeasurements, type MeasurementStore } from './measurements';
 import {
   forwardRef,
   type ForwardedRef,
   useEffect,
   useImperativeHandle,
+  useLayoutEffect,
   useRef,
   useState,
 } from 'react';
@@ -44,6 +46,7 @@ export interface VoiRange {
 }
 
 interface DicomViewportProps {
+  measurementStore?: MeasurementStore;
   imageIds: string[];
   /** Image to show; the viewport reports its own moves through onIndexChange. */
   index: number;
@@ -71,6 +74,7 @@ interface DicomViewportProps {
 /** Commands that act on the view once; each does nothing until an image is shown. */
 export interface DicomViewportHandle {
   /** Clears zoom, pan, rotation, flips, the window and invert; set `inverted` to false with it. */
+  retryMeasurements: () => void;
   reset: () => void;
   rotate: () => void;
   flipHorizontal: () => void;
@@ -155,6 +159,7 @@ const applyInvert = (viewport: Types.IStackViewport, inverted: boolean) => {
 const DicomViewport = (
   {
     imageIds,
+    measurementStore,
     index,
     onIndexChange,
     onImageFailed,
@@ -170,6 +175,23 @@ const DicomViewport = (
   }: DicomViewportProps,
   ref: ForwardedRef<DicomViewportHandle>
 ) => {
+  const measurements = useRef<ReturnType<typeof connectMeasurements> | null>(
+    null
+  );
+  useLayoutEffect(() => {
+    if (!measurementStore) return;
+    const connection = connectMeasurements(
+      measurementStore,
+      imageIds,
+      VIEWPORT_ID
+    );
+    measurements.current = connection;
+    return () => {
+      connection.dispose();
+      measurements.current = null;
+    };
+  }, [measurementStore, imageIds]);
+
   const elementRef = useRef<HTMLDivElement>(null);
   const engineRef = useRef<RenderingEngine | null>(null);
   const viewportRef = useRef<Types.IStackViewport | null>(null);
@@ -219,7 +241,9 @@ const DicomViewport = (
       viewportRef.current?.render();
     };
     return {
+      retryMeasurements: () => void measurements.current?.retry(),
       clearMeasurements: () => {
+        measurements.current?.clear();
         const ids = new Set(imageIdsRef.current);
         removeMeasurements(
           annotation.state
@@ -259,6 +283,7 @@ const DicomViewport = (
         (event as IndexEvent).detail.imageIdIndex
       );
     const handleShown = (event: Event) => {
+      measurements.current?.show((event as IndexEvent).detail.imageIdIndex);
       setShown(true);
       // Cornerstone restores the file's invert when an image of another size or format replaces the last
       const keepInvert = () => {
