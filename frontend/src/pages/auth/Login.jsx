@@ -21,6 +21,7 @@ import {
   PasskeySignIn,
   savePassword,
 } from '../../family/LoginExtras';
+import TextSizeButton from '../../family/TextSizeButton'; // FAMILY: text size before sign-in
 
 /**
  * Copy for each `reason` the redirect helper can attach.
@@ -404,6 +405,7 @@ const Login = () => {
   };
   return (
     <div className={styles.loginContainer}>
+      <TextSizeButton floating /> {/* FAMILY: reachable without signing in */}
       <div className={styles.loginForm}>
         <div className={styles.loginHeader}>
           <h1>

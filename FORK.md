@@ -263,6 +263,16 @@ install button needs HTTPS; over plain http it explains the browser menu steps.
   inactivity sign-out applies.
 - Password fields carry `autocomplete` hints so password managers fill them.
 
+## Text size
+
+`frontend/src/family/textSize.js` sets the root font size (100, 115, 130, 150%,
+or "Match my phone" = iOS Dynamic Type) before React mounts; Settings has a
+Text size card and an "Aa" button (login page, More menu, sidebar) opens the
+same choices. Font sizes are rem so everything follows. After each upstream
+merge run `node scripts/family/rem-fonts.mjs` (idempotent; `--check` lists
+files it would change) to convert new px font sizes. Heights of things that
+hold text use the `--dar-h-N` tokens in `dar.css`.
+
 ## App-styled dialogs and dropdowns
 
 No native `window.confirm`, `<select>` or date inputs: use

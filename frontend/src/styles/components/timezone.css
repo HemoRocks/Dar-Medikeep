@@ -25,14 +25,14 @@
 }
 
 .timezone-name {
-  font-size: 0.75rem;
+  font-size: max(var(--dar-fs-floor, 0rem), 0.75rem);
   opacity: 0.8;
   color: #6b7280;
 }
 
 /* Form Timezone Info */
 .timezone-info {
-  font-size: 0.75rem;
+  font-size: max(var(--dar-fs-floor, 0rem), 0.75rem);
   color: #6b7280;
   font-weight: normal;
   margin-inline-start: 0.5rem;
@@ -49,7 +49,7 @@
   inset-inline-end: 0.5rem;
   top: 50%;
   transform: translateY(-50%);
-  font-size: 0.75rem;
+  font-size: max(var(--dar-fs-floor, 0rem), 0.75rem);
   color: #6b7280;
   pointer-events: none;
 }

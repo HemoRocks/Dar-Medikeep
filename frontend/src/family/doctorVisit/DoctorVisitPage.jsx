@@ -13,6 +13,7 @@ import {
   IconActivityHeartbeat,
   IconAlertTriangle,
   IconDownload,
+  IconExternalLink,
   IconFlask,
   IconPill,
   IconShare,
@@ -24,6 +25,7 @@ import { apiService } from '../../services/api';
 import logger from '../../services/logger';
 import { isNativeApp } from '../native/platform';
 import { saveFile, sendFile } from '../native/outgoing';
+import { downloadFile, isIOS, isStandalone, openFile } from '../ios';
 import './doctorVisit.css';
 
 export const PERIODS = [3, 6, 12];
@@ -132,15 +134,14 @@ export default function DoctorVisitPage() {
         setMessage({ tone: 'ok', text: t(`family:doctorVisit.${key}`, { file: name }) });
         return;
       }
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = name;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 10000);
-      setMessage({ tone: 'ok', text: t('family:doctorVisit.saved', { file: name }) });
+      // The browser does not say whether a download was kept (Safari asks
+      // first, the home-screen web app has no Downloads), so the PDF stays
+      // here with Open / Share / Save buttons. Computers still get the
+      // usual download straight away.
+      if (!isIOS() && typeof File === 'function') {
+        downloadFile(new File([blob], name, { type: 'application/pdf' }));
+      }
+      setMessage({ tone: 'ok', text: t('family:doctorVisit.ready', { file: name }) });
     } catch (err) {
       logger.error('family_doctor_visit_report_failed', {
         message: 'Could not make doctor visit PDF',
@@ -159,9 +160,21 @@ export default function DoctorVisitPage() {
     // closing the share sheet rejects too; only a real failure is worth a word
     return done.catch(err => {
       if (err?.name === 'AbortError') return;
-      if (native) setMessage({ tone: 'alert', text: t('family:doctorVisit.shareFailed') });
+      setMessage({
+        tone: 'alert',
+        text: t(native ? 'family:doctorVisit.shareFailed' : 'family:doctorVisit.shareFailedWeb'),
+      });
     });
   };
+
+  const open = () => {
+    if (!openFile(file)) {
+      setMessage({ tone: 'alert', text: t('family:doctorVisit.openFailed') });
+    }
+  };
+
+  // In a browser on the web (not the Android app): keep the PDF's actions.
+  const webFile = !native && file;
 
   return (
     <div className="dar-dv">
@@ -213,10 +226,27 @@ export default function DoctorVisitPage() {
         <IconDownload size={22} stroke={1.6} aria-hidden="true" />
         {busy ? t('family:doctorVisit.making') : t('family:doctorVisit.make')}
       </button>
+      {webFile && (
+        <button type="button" className="dar-dv-btn" data-variant="secondary" onClick={open}>
+          <IconExternalLink size={22} stroke={1.6} aria-hidden="true" />
+          {t('family:doctorVisit.open')}
+        </button>
+      )}
       {canShare && (
         <button type="button" className="dar-dv-btn" data-variant="secondary" onClick={share}>
           <IconShare size={22} stroke={1.6} aria-hidden="true" />
           {t('family:doctorVisit.share')}
+        </button>
+      )}
+      {webFile && !(isIOS() && isStandalone()) && (
+        <button
+          type="button"
+          className="dar-dv-btn"
+          data-variant="secondary"
+          onClick={() => downloadFile(file)}
+        >
+          <IconDownload size={22} stroke={1.6} aria-hidden="true" />
+          {t('family:doctorVisit.download')}
         </button>
       )}
       {message ? (

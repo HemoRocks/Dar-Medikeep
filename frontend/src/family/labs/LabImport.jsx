@@ -107,13 +107,19 @@ function ReportCard({ report, members, onChange, saveState }) {
             }
           />
           {saveState === 'saved' && (
-            <Badge color="green" leftSection={<IconCheck size={12} />}>
+            <Badge
+              variant="light"
+              className="dar-status dar-status-ok"
+              leftSection={<IconCheck size={12} />}
+            >
               {t('family:labs.saved')}
             </Badge>
           )}
           {saveState === 'saving' && <Loader size="sm" />}
           {saveState === 'failed' && (
-            <Badge color="red">{t('family:labs.saveFailed')}</Badge>
+            <Badge variant="light" className="dar-status dar-status-alert">
+              {t('family:labs.saveFailed')}
+            </Badge>
           )}
         </Group>
 
@@ -233,7 +239,8 @@ function ReportCard({ report, members, onChange, saveState }) {
                         {isOut(row.status) && (
                           <Badge
                             size="xs"
-                            color={row.status === 'low' ? 'blue' : 'orange'}
+                            variant="light"
+                            className={`dar-status dar-status-${row.status === 'low' ? 'due' : 'alert'}`}
                           >
                             {t(`family:labs.status.${row.status}`)}
                           </Badge>

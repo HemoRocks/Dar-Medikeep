@@ -121,8 +121,10 @@ function TrendCard({ trend, formatDate, onOpen }) {
           {latest.status && (
             <Badge
               size="sm"
-              color={out ? (latest.status === 'low' ? 'blue' : 'orange') : 'green'}
               variant="light"
+              className={`dar-status dar-status-${
+                out ? (latest.status === 'low' ? 'due' : 'alert') : 'ok'
+              }`}
             >
               {t(`family:labs.status.${latest.status}`)}
             </Badge>

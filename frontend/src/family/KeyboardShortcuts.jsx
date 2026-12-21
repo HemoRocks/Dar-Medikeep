@@ -95,6 +95,7 @@ export default function KeyboardShortcuts() {
       opened={helpOpen}
       onClose={() => setHelpOpen(false)}
       title={t('shortcuts.title')}
+      closeButtonProps={{ 'aria-label': t('dialog.close') }}
       size="md"
       zIndex={3000}
     >

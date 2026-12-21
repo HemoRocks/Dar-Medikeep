@@ -17,3 +17,7 @@ import '@fontsource/noto-sans-arabic/arabic-700.css';
 import '@fontsource/noto-naskh-arabic/arabic-500.css';
 import '@fontsource/noto-naskh-arabic/arabic-600.css';
 import './dar.css';
+import './dar-ios.css';
+// Text size (and "Match my phone") is applied before React mounts: no flash
+import { installTextSize } from './textSize';
+installTextSize();

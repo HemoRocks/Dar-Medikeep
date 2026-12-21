@@ -172,9 +172,9 @@ export function createResponsivePropsHook(propsConfig) {
  *
  * @example
  * const ResponsiveCard = withResponsiveStyles(Card, {
- *   xs: { padding: '8px', fontSize: '14px' },
- *   md: { padding: '16px', fontSize: '16px' },
- *   lg: { padding: '24px', fontSize: '18px' }
+ *   xs: { padding: '8px', fontSize: '0.875rem' },
+ *   md: { padding: '16px', fontSize: '1rem' },
+ *   lg: { padding: '24px', fontSize: '1.125rem' }
  * });
  */
 export function withResponsiveStyles(WrappedComponent, stylesConfig) {

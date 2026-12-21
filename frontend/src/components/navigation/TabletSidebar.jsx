@@ -187,7 +187,7 @@ const TabletSidebar = ({
                           transition: 'all 0.2s ease',
                         }}
                       >
-                        <span style={{ fontSize: '16px' }}>{item.icon}</span>
+                        <span style={{ fontSize: '1rem' }}>{item.icon}</span>
                         <Text size="sm" fw={500}>
                           {item.label}
                         </Text>

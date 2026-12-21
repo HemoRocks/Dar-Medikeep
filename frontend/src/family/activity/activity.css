@@ -41,7 +41,7 @@
 
 .dar-act-kicker,
 .dar-act-sub {
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: var(--dar-ink-2);
   line-height: 1.4;
 }
@@ -60,7 +60,7 @@
   border-radius: var(--dar-r-pill);
   background: transparent;
   font: inherit;
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 600;
   color: var(--dar-ink-2);
   cursor: pointer;
@@ -103,11 +103,11 @@
 
 .dar-act-strong {
   font-weight: 600;
-  font-size: 17px;
+  font-size: 1.0625rem;
 }
 
 .dar-act-big {
-  font-size: 32px;
+  font-size: 2rem;
   font-weight: 600;
   line-height: 1.1;
   white-space: nowrap;
@@ -142,7 +142,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px 14px;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--dar-ink-2);
 }
 
@@ -174,7 +174,7 @@
   align-items: center;
   justify-content: flex-end;
   gap: 4px;
-  font-size: 12px;
+  font-size: max(var(--dar-fs-floor, 0rem), 0.75rem);
   color: var(--dar-ink-2);
   height: 100%;
 }
@@ -198,7 +198,7 @@
 
 .dar-act-label {
   margin: 4px 0 0;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -230,7 +230,7 @@
 }
 
 .dar-act-k {
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--dar-ink-2);
 }
 
@@ -251,14 +251,14 @@
 .dar-act-k i[data-kind='hydration'] { background: var(--act-light); }
 
 .dar-act-v {
-  font-size: 24px;
+  font-size: 1.5rem;
   font-weight: 600;
   line-height: 1.2;
 }
 
 .dar-act-note {
   margin: 0;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--dar-ink-2);
 }
 

@@ -142,7 +142,7 @@ const DesktopSidebar = ({
                       }}
                       title={!isOpen ? item.label : undefined}
                     >
-                      <span style={{ fontSize: '16px' }}>{item.icon}</span>
+                      <span style={{ fontSize: '1rem' }}>{item.icon}</span>
                       {isOpen && (
                         <Text size="sm" fw={500}>
                           {item.label}

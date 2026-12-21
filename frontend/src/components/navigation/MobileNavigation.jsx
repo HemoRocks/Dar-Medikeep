@@ -6,6 +6,7 @@ import { getNavigationSections } from '../../config/navigation.config';
 import { useViewport } from '../../hooks/useViewport';
 import ThemeToggle from '../ui/ThemeToggle';
 import LanguageSwitcher from '../shared/LanguageSwitcher';
+import TextSizeButton from '../../family/TextSizeButton'; // FAMILY
 
 const MobileNavigation = ({
   isOpen,
@@ -116,6 +117,11 @@ const MobileNavigation = ({
             <div className="mobile-theme-toggle">
               <span>{t('sidebarNav.items.theme', 'Theme')}</span>
               <ThemeToggle />
+            </div>
+            {/* FAMILY: text size, one tap from the More menu */}
+            <div className="mobile-theme-toggle">
+              <span>{t('family:textSize.title', 'Text size')}</span>
+              <TextSizeButton />
             </div>
             <button className="mobile-nav-item logout" onClick={onLogout}>
               🚪 {t('menu.logout', 'Logout')}

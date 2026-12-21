@@ -225,7 +225,6 @@
 
 .loginContainer .formGroup .inputWrapper input::placeholder {
   color: var(--color-text-muted);
-  opacity: 0.6;
 }
 
 .submitBtn {

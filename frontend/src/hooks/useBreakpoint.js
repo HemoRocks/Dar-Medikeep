@@ -42,8 +42,8 @@ export function useBreakpointValue(values, fallback = null) {
  *
  * @example
  * const styles = useBreakpointStyles({
- *   xs: { fontSize: '14px', padding: '8px' },
- *   lg: { fontSize: '16px', padding: '16px' }
+ *   xs: { fontSize: '0.875rem', padding: '8px' },
+ *   lg: { fontSize: '1rem', padding: '16px' }
  * });
  */
 export function useBreakpointStyles(stylesMap) {

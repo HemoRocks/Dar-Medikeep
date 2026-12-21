@@ -50,10 +50,11 @@ const resolve = (keyOrLiteral, interpolation) => {
  * @param {Object} [options] - Additional options
  * @param {string} [options.title] - Translation key or literal for title (default: shared:labels.success)
  * @param {Object} [options.interpolation] - Values for {{placeholder}} interpolation
- * @param {number} [options.autoClose] - Auto close time in ms (default: 5000)
+ * @param {number} [options.autoClose] - Auto close time in ms (default: 7000)
  */
 export const notifySuccess = (messageKey, options = {}) => {
-  const { title, interpolation, autoClose = 5000, ...rest } = options;
+  // FAMILY: 7s, long enough to read
+  const { title, interpolation, autoClose = 7000, ...rest } = options;
   notifications.show({
     title: resolve(title || 'shared:labels.success', interpolation),
     message: resolve(messageKey, interpolation),
@@ -70,13 +71,14 @@ export const notifySuccess = (messageKey, options = {}) => {
  * @param {Object} [options] - Additional options
  * @param {string} [options.title] - Translation key or literal for title (default: common:labels.error)
  * @param {Object} [options.interpolation] - Values for {{placeholder}} interpolation
- * @param {number} [options.autoClose] - Auto close time in ms (default: 7000)
+ * @param {number} [options.autoClose] - Auto close time in ms (default: stays until closed)
  */
 export const notifyError = (messageKey, options = {}) => {
   const {
     title,
     interpolation,
-    autoClose = 7000,
+    // FAMILY: an error stays until it is dismissed (nobody should miss a failed save)
+    autoClose = false,
     withCloseButton = true,
     ...rest
   } = options;

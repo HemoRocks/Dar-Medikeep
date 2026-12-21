@@ -14,6 +14,9 @@ import './i18n';
 import { installFamilyBrand } from './family/brand';
 import './family/dar';
 installFamilyBrand();
+// FAMILY: iPhone / iPad: theme colour, files in the home-screen app, keyboard
+import { installIOS } from './family/ios';
+installIOS();
 
 // FAMILY: Android app: requests go to the family server, and work offline
 import { installOffline } from './family/native/offline';

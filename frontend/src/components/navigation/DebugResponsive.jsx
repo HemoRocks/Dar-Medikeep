@@ -24,7 +24,7 @@ const DebugResponsive = ({ currentPath: _currentPath, userInfo: _userInfo }) => 
         color: 'white',
         padding: '20px',
         zIndex: 99999,
-        fontSize: '14px',
+        fontSize: '0.875rem',
         fontFamily: 'monospace',
         border: '3px solid yellow',
       }}

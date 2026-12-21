@@ -1,0 +1,198 @@
+/* FAMILY: text size picker (TextSizePicker.jsx), the "Aa" button and sheet. */
+
+.dar-textsize {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  color: var(--dar-ink);
+}
+
+/* The card or sheet title already says it; the legend is for screen readers */
+.dar-textsize-legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Native radio, kept for assistive tech and the keyboard, drawn by its label */
+.dar-textsize-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.dar-textsize-intro {
+  margin: 0 0 0.75rem;
+  color: var(--dar-ink-2);
+}
+
+/* Four sizes; two across on a phone, so each stays wide enough to read */
+.dar-textsize-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+  gap: 0.75rem;
+}
+
+.dar-textsize-choice,
+.dar-textsize-auto {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: max(56px, 3.5rem);
+  padding: 0.5rem 1rem;
+  border: 1.5px solid var(--dar-border-input);
+  border-radius: var(--dar-r-sm);
+  background: var(--dar-surface);
+  color: var(--dar-ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dar-textsize-choice:hover,
+.dar-textsize-auto:hover {
+  background: var(--dar-chip);
+}
+
+.dar-textsize-choice[data-selected],
+.dar-textsize-auto[data-selected] {
+  border-color: var(--dar-accent);
+  background: var(--dar-accent-soft);
+  box-shadow: 0 0 0 2px var(--dar-accent);
+}
+
+.dar-textsize-choice:has(:focus-visible),
+.dar-textsize-auto:has(:focus-visible),
+.dar-textsize-open:focus-visible {
+  outline: 3px solid var(--dar-accent);
+  outline-offset: 2px;
+}
+
+/* The letter is always drawn at its own size, whatever the current setting:
+   fixed px (a multiple of 20px) on purpose. */
+.dar-textsize-letter {
+  flex: none;
+  min-width: 2.25rem;
+  text-align: center;
+  font-family: var(--dar-font-display);
+  font-weight: 500;
+  line-height: 1;
+  font-size: calc(var(--dar-sample, 1) * 20px);
+  color: var(--dar-accent);
+}
+
+.dar-textsize-name {
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.dar-textsize-auto-text {
+  display: grid;
+  gap: 0.125rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.dar-textsize-hint {
+  color: var(--dar-ink-2);
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.dar-textsize-check {
+  position: absolute;
+  inset-block-start: 0.375rem;
+  inset-inline-end: 0.5rem;
+  color: var(--dar-accent);
+}
+
+.dar-textsize-auto .dar-textsize-check {
+  position: static;
+  flex: none;
+}
+
+.dar-textsize-sample {
+  margin: 0.25rem 0 0;
+  padding: 0.875rem 1rem;
+  border-radius: var(--dar-r-sm);
+  background: var(--dar-bg);
+  border: 1px dashed var(--dar-line);
+  line-height: 1.5;
+}
+
+.dar-textsize-now {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--dar-ink-2);
+  font-size: 0.875rem;
+}
+
+/* ---------- "Aa" button ---------- */
+.dar-textsize-open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid var(--dar-line);
+  border-radius: var(--dar-r-sm);
+  background: var(--dar-surface);
+  color: var(--dar-ink);
+  font: 600 1.25rem/1 var(--dar-font-display);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dar-textsize-open:hover {
+  background: var(--dar-chip);
+}
+
+.dar-textsize-open small {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.dar-textsize-open.is-floating {
+  position: fixed;
+  inset-block-start: calc(12px + env(safe-area-inset-top, 0px));
+  inset-inline-end: 12px;
+  z-index: 50;
+  width: 56px;
+  height: 56px;
+  box-shadow: var(--dar-shadow);
+}
+
+/* ---------- Bottom sheet ---------- */
+.dar-textsize-sheet {
+  border-radius: var(--dar-radius-sheet) var(--dar-radius-sheet) 0 0 !important;
+  max-height: 92dvh;
+}
+
+.dar-textsize-sheet .mantine-Drawer-body {
+  padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+}
+
+.dar-textsize-sheet .mantine-Drawer-close {
+  width: 48px;
+  height: 48px;
+}
+
+@media (max-width: 768px) {
+  .dar-textsize-choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

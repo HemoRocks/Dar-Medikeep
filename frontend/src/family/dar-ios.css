@@ -1,0 +1,414 @@
+/*
+ * FAMILY: iPhone and iPad (Safari and the home-screen web app).
+ * Loaded right after dar.css (family/dar.js). Font sizes of the app live in
+ * dar.css; this file only adds iOS safety nets, safe areas and the iOS parts
+ * of the install prompt and file sheet (family/ios.js, InstallPrompt.jsx).
+ *
+ * Pinch zoom stays on: the viewport tag never gets maximum-scale or
+ * user-scalable=no.
+ */
+
+/* ---------- Text and taps ---------- */
+html {
+  /* No automatic text enlarging when the phone is turned sideways; the
+     Text size setting (family/textSize.js) is the one place sizes change. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Fast taps on controls: no double-tap zoom on buttons (pinch zoom still
+   works everywhere). */
+a,
+button,
+input,
+select,
+textarea,
+label,
+summary,
+[role='button'],
+[role='tab'],
+[role='option'],
+[role='menuitem'],
+[role='switch'],
+[role='checkbox'] {
+  touch-action: manipulation;
+}
+
+@supports (-webkit-touch-callout: none) {
+  /* A soft press colour instead of iOS's grey flash. */
+  a,
+  button,
+  [role='button'] {
+    -webkit-tap-highlight-color: rgba(43, 58, 103, 0.14);
+  }
+
+  /* Holding a finger on a button should not select its words or open the
+     copy/look-up bubble. Text in the page stays selectable. */
+  button,
+  [role='button'],
+  [role='tab'],
+  .mantine-Button-root,
+  .mantine-ActionIcon-root,
+  .mantine-SegmentedControl-label,
+  .mantine-Chip-label,
+  .dar-tab {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  /* ---------- No zoom when a field gets the keyboard ----------
+     iOS zooms into any field whose text is under 16px and stays zoomed.
+     Phones (768px and narrower) already get 17px fields with !important in
+     dar.css; this covers the rest: iPhones held sideways, iPads, small
+     ("xs") Mantine fields and the typing part of pill fields. */
+  @media (min-width: 769px) {
+    input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']):not([type='file']),
+    textarea,
+    select,
+    .mantine-Input-input,
+    .mantine-InputBase-input,
+    .mantine-PillsInputField-field,
+    .mantine-MultiSelect-inputField,
+    .mantine-TagsInput-inputField,
+    .mantine-DatePickerInput-input,
+    .mantine-DateTimePicker-input,
+    .mantine-TimeInput-input {
+      font-size: max(1rem, 16px) !important;
+    }
+
+    /* dar.css's 17px fields (all widths) keep their size. */
+    .mantine-Input-input:not(textarea):not(.mantine-PillsInput-input):not(.mantine-MultiSelect-input):not(.mantine-TagsInput-input):not([data-size='xs']) {
+      font-size: max(1.0625rem, 16px) !important;
+    }
+  }
+
+  /* Hover colours stick after a tap on touch screens: drop the commonest. */
+  @media (hover: none) {
+    .mantine-Button-root:hover:not(:active),
+    .mantine-ActionIcon-root:hover:not(:active),
+    .mantine-NavLink-root:hover:not(:active) {
+      filter: none;
+    }
+  }
+}
+
+/* ---------- Safari's moving toolbar: dynamic viewport units ----------
+   100vh is the height with Safari's bars hidden, so anything that tall
+   ends under the bottom toolbar when the bars show. */
+@supports (height: 100dvh) {
+  .dar-whose-sheet {
+    max-height: 88dvh;
+  }
+
+  /* Upstream dialogs cap their body inline at "100vh - 200px". */
+  [style*='100vh - 200px'] {
+    max-height: calc(100dvh - 200px) !important;
+  }
+
+  [style*='100vh - 150px'] {
+    max-height: calc(100dvh - 150px) !important;
+  }
+
+  [class*='loginContainer'] {
+    min-height: 100dvh;
+  }
+}
+
+/* ---------- Safe areas (notch, rounded corners, home bar) ---------- */
+/* Sideways iPhones and iPads: dialogs and toasts clear the notch. */
+@media (min-width: 769px) {
+  .mantine-Modal-inner,
+  .mantine-Drawer-inner {
+    padding-left: max(var(--mantine-spacing-md, 16px), env(safe-area-inset-left, 0px));
+    padding-right: max(var(--mantine-spacing-md, 16px), env(safe-area-inset-right, 0px));
+    padding-bottom: max(var(--mantine-spacing-md, 16px), env(safe-area-inset-bottom, 0px));
+  }
+
+  .mantine-Notifications-root[data-position^='bottom'] {
+    margin-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+.mantine-Notifications-root[data-position^='top'] {
+  margin-top: env(safe-area-inset-top, 0px);
+}
+
+.mantine-Notifications-root {
+  margin-left: env(safe-area-inset-left, 0px);
+  margin-right: env(safe-area-inset-right, 0px);
+}
+
+/* ---------- Install prompt on iPhone / iPad (InstallPrompt.jsx) ---------- */
+.dar-install {
+  left: max(12px, env(safe-area-inset-left, 0px));
+  right: max(12px, env(safe-area-inset-right, 0px));
+  inset-inline: auto;
+  max-height: calc(100dvh - var(--dar-tabbar-space, 0px) - 24px - env(safe-area-inset-top, 0px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@supports not (height: 100dvh) {
+  .dar-install {
+    max-height: calc(100vh - var(--dar-tabbar-space, 0px) - 120px);
+  }
+}
+
+.dar-install-ios .dar-install-title {
+  font-size: 1.25rem;
+  color: var(--dar-ink);
+}
+
+.dar-install-ios .dar-install-how {
+  margin-top: 8px;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: var(--dar-ink);
+}
+
+.dar-install-steps {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 1.125rem;
+  line-height: 1.45;
+  color: var(--dar-ink);
+}
+
+.dar-install-steps li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.dar-install-step-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--dar-r-md, 12px);
+  background: var(--dar-accent-soft, #e3e7f2);
+  color: var(--dar-accent);
+}
+
+.dar-install-step-text {
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+
+.dar-install-note {
+  display: block;
+  margin-top: 2px;
+  color: var(--dar-ink-2);
+}
+
+.dar-install-ios .dar-install-primary,
+.dar-install-ios .dar-install-later {
+  min-height: 52px;
+  font-size: 1.125rem !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dar-install-copied,
+.dar-install-url {
+  flex: 1 0 100%;
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.45;
+  color: var(--dar-ink);
+}
+
+.dar-install-url {
+  padding: 8px 12px;
+  border: 1px solid var(--dar-line);
+  border-radius: var(--dar-r-sm, 8px);
+  background: var(--dar-bg);
+  overflow-wrap: anywhere;
+  -webkit-user-select: all;
+  user-select: all;
+}
+
+.dar-install-close {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  margin: -10px;
+}
+
+/* ---------- File sheet in the home-screen web app (ios.js) ---------- */
+.dar-file-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 6000;
+  display: flex;
+  flex-direction: column;
+  background: var(--dar-bg);
+  color: var(--dar-ink);
+  font-family: var(--dar-font-ui);
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+.dar-file-sheet-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--dar-line);
+  background: var(--dar-surface);
+}
+
+.dar-file-sheet-name {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 1rem;
+  color: var(--dar-ink-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dar-file-back,
+.dar-file-share-small,
+.dar-file-primary,
+.dar-file-secondary {
+  min-height: 48px;
+  padding: 0 18px;
+  border: none;
+  border-radius: var(--dar-r-pill, 999px);
+  font: 600 1.125rem var(--dar-font-ui);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.dar-file-back {
+  flex: none;
+  background: var(--dar-accent);
+  color: var(--dar-on-accent, #fff);
+}
+
+.dar-file-back::before {
+  content: '‹';
+  margin-inline-end: 6px;
+  font-size: 1.4em;
+  line-height: 0;
+  vertical-align: -0.05em;
+}
+
+[dir='rtl'] .dar-file-back::before,
+.dar-file-sheet[dir='rtl'] .dar-file-back::before {
+  content: '›';
+}
+
+.dar-file-share-small,
+.dar-file-secondary {
+  background: transparent;
+  color: var(--dar-accent);
+  box-shadow: inset 0 0 0 1.5px var(--dar-accent);
+}
+
+.dar-file-sheet-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 24px 20px;
+}
+
+.dar-file-sheet-viewing .dar-file-sheet-body {
+  padding: 0;
+  display: flex;
+}
+
+.dar-file-sheet-title {
+  margin: 0 0 16px;
+  font-size: 1.5rem;
+  line-height: 1.3;
+  color: var(--dar-ink);
+}
+
+.dar-file-sheet-status,
+.dar-file-sheet-hint {
+  margin: 16px 0 0;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: var(--dar-ink);
+}
+
+.dar-file-sheet-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dar-file-primary {
+  min-height: 56px;
+  background: var(--dar-accent);
+  color: var(--dar-on-accent, #fff);
+}
+
+.dar-file-secondary {
+  min-height: 56px;
+}
+
+.dar-file-viewer {
+  flex: 1;
+  width: 100%;
+  min-height: 100%;
+  border: 0;
+  background: #fff;
+  object-fit: contain;
+}
+
+img.dar-file-viewer {
+  background: var(--dar-bg);
+}
+
+.dar-file-back:focus-visible,
+.dar-file-share-small:focus-visible,
+.dar-file-primary:focus-visible,
+.dar-file-secondary:focus-visible {
+  outline: 2px solid var(--dar-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Passkey / Face ID did not sign in (LoginExtras.jsx) ---------- */
+.dar-passkey-problem {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--dar-line);
+  border-radius: var(--dar-r-md, 12px);
+  background: var(--dar-surface);
+  color: var(--dar-ink);
+}
+
+.dar-passkey-problem p {
+  margin: 0 0 8px;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.dar-passkey-use-password {
+  min-height: 48px;
+  padding: 0 16px;
+  border: none;
+  border-radius: var(--dar-r-pill, 999px);
+  background: transparent;
+  color: var(--dar-accent);
+  box-shadow: inset 0 0 0 1.5px var(--dar-accent);
+  font: 600 1rem var(--dar-font-ui);
+  cursor: pointer;
+}

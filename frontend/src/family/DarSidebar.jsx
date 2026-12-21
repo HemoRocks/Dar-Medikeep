@@ -56,6 +56,7 @@ import LanguageSwitcher from '../components/shared/LanguageSwitcher';
 import ThemeToggle from '../components/ui/ThemeToggle';
 import AppName from './AppName';
 import { SidebarSwitcher } from './WhoseRecords';
+import TextSizeButton from './TextSizeButton';
 
 const ICONS = {
   'patient-info': IconUser,
@@ -267,6 +268,7 @@ export default function DarSidebar({ isAdmin, onLogout }) {
         <div className="dar-side-row">
           <LanguageSwitcher size="xs" />
           <ThemeToggle />
+          <TextSizeButton />
         </div>
         <button type="button" className="dar-side-item" onClick={onLogout}>
           <IconLogout size={22} stroke={1.6} aria-hidden="true" />

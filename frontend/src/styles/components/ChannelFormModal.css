@@ -68,12 +68,12 @@
 }
 
 .channel-form .field-help {
-  font-size: 0.75rem;
+  font-size: max(var(--dar-fs-floor, 0rem), 0.75rem);
   color: var(--color-text-muted);
 }
 
 .channel-form .field-error {
-  font-size: 0.75rem;
+  font-size: max(var(--dar-fs-floor, 0rem), 0.75rem);
   color: var(--color-danger);
 }
 

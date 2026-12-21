@@ -175,6 +175,7 @@ function Strip() {
           position="bottom"
           size="auto"
           title={t('whose.title')}
+          closeButtonProps={{ 'aria-label': t('dialog.close') }}
           classNames={{ content: 'dar-whose-sheet' }}
         >
           <div className="dar-whose-list">

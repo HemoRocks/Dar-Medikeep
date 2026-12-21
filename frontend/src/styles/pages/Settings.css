@@ -161,7 +161,7 @@
 
 .settings-radio-example {
   color: var(--color-text-muted, #999);
-  font-size: 0.85rem;
+  font-size: max(var(--dar-fs-floor, 0rem), 0.85rem);
   font-style: italic;
 }
 
@@ -178,7 +178,7 @@
 
 .settings-update-indicator {
   color: var(--color-primary-text, #007bff);
-  font-size: 0.85rem;
+  font-size: max(var(--dar-fs-floor, 0rem), 0.85rem);
   font-style: italic;
   margin-top: 0.5rem;
 }
@@ -226,7 +226,7 @@
 
 .form-help {
   color: var(--color-text-muted);
-  font-size: 0.85rem;
+  font-size: max(var(--dar-fs-floor, 0rem), 0.85rem);
   margin-top: 0.25rem;
 }
 
@@ -273,7 +273,7 @@
   color: white;
   padding: 0.25rem 0.75rem;
   border-radius: 12px;
-  font-size: 0.85rem;
+  font-size: max(var(--dar-fs-floor, 0rem), 0.85rem);
   font-weight: 600;
 }
 
@@ -304,7 +304,7 @@
 
 .missing-info {
   color: var(--color-text-muted);
-  font-size: 0.85rem;
+  font-size: max(var(--dar-fs-floor, 0rem), 0.85rem);
   margin-bottom: 1rem;
 }
 
@@ -356,7 +356,7 @@
   color: var(--color-text-primary);
   padding: 0.25rem 0.75rem;
   border-radius: 12px;
-  font-size: 0.85rem;
+  font-size: max(var(--dar-fs-floor, 0rem), 0.85rem);
   font-weight: 500;
   text-transform: capitalize;
 }

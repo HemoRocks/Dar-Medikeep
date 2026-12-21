@@ -77,6 +77,7 @@ export function AlertSettings({ patientId, name, opened, onClose, onSaved }) {
       opened={opened}
       onClose={onClose}
       title={t('doses.alertsTitle')}
+      closeButtonProps={{ 'aria-label': t('dialog.close') }}
       classNames={{ title: 'dar-doses-modal-title' }}
     >
       <div className="dar-doses-settings">

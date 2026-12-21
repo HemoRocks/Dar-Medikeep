@@ -18,7 +18,7 @@ const DebugNavigation = ({ currentPath, userInfo, className: _className = '' }) 
         color: 'white',
         padding: '20px',
         zIndex: 9999,
-        fontSize: '16px',
+        fontSize: '1rem',
         fontFamily: 'Arial, sans-serif',
       }}
     >

@@ -128,14 +128,14 @@
 .paperless-form-error {
   margin-top: 0.5rem;
   color: var(--color-danger);
-  font-size: 0.75rem;
+  font-size: max(var(--dar-fs-floor, 0rem), 0.75rem);
   font-weight: 500;
 }
 
 .paperless-form-help {
   margin-top: 0.5rem;
   color: var(--color-text-muted);
-  font-size: 0.75rem;
+  font-size: max(var(--dar-fs-floor, 0rem), 0.75rem);
   line-height: 1.4;
 }
 
@@ -241,7 +241,7 @@
 }
 
 .server-info-item {
-  font-size: 0.8125rem;
+  font-size: max(var(--dar-fs-floor, 0rem), 0.8125rem);
   margin-bottom: 0.25rem;
 }
 
@@ -327,7 +327,7 @@
   color: var(--color-text-muted);
   padding: 0.25rem 0.5rem;
   border-radius: 0.25rem;
-  font-size: 0.75rem;
+  font-size: max(var(--dar-fs-floor, 0rem), 0.75rem);
   font-weight: 500;
 }
 
@@ -375,7 +375,7 @@
 .paperless-checkbox-description {
   margin-top: 0.25rem;
   color: var(--color-text-muted);
-  font-size: 0.75rem;
+  font-size: max(var(--dar-fs-floor, 0rem), 0.75rem);
   line-height: 1.4;
 }
 
@@ -411,7 +411,7 @@
 
 .storage-stat-value {
   color: var(--color-text-muted);
-  font-size: 0.8125rem;
+  font-size: max(var(--dar-fs-floor, 0rem), 0.8125rem);
 }
 
 .paperless-storage-stats-loading,

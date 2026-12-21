@@ -208,12 +208,19 @@ function Prompt() {
       position="bottom"
       size="auto"
       title={t('aboutYou.title')}
+      closeButtonProps={{ 'aria-label': t('dialog.close') }}
       classNames={{ content: 'dar-whose-sheet' }}
     >
       {form}
     </Drawer>
   ) : (
-    <Modal opened={open} onClose={later} title={t('aboutYou.title')} centered>
+    <Modal
+      opened={open}
+      onClose={later}
+      title={t('aboutYou.title')}
+      closeButtonProps={{ 'aria-label': t('dialog.close') }}
+      centered
+    >
       {form}
     </Modal>
   );

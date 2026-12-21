@@ -18,7 +18,8 @@
   --dar-accent-rgb: 43, 58, 103;
   --dar-accent-soft: #e3e7f2;
   --dar-on-accent: #ffffff;
-  --dar-border-input: #b9b3a7;
+  /* 3:1 or better against the page and card colours (non-text contrast) */
+  --dar-border-input: #857f73;
   --dar-chip: #e7e2d8;
   --dar-glass: rgba(255, 255, 255, 0.7);
   --dar-warm: #c27c0e;
@@ -54,8 +55,27 @@
   --dar-radius-card: var(--dar-r-md);
   --dar-radius-input: var(--dar-r-sm);
   --dar-radius-sheet: var(--dar-r-lg);
-  --dar-tap: 56px;
-  --dar-tabbar-height: 68px;
+  /* Text size (family/textSize.js) sets --dar-text-scale (1 to 1.6) on <html>.
+     Minimum heights of things that hold text grow by half that scale, so
+     buttons, fields and rows never clip larger text but stay thumb-sized
+     rather than doubling. Their text itself is in rem and scales in full. */
+  --dar-h-30: calc(30px + (var(--dar-text-scale, 1) - 1) * 15px);
+  --dar-h-32: calc(32px + (var(--dar-text-scale, 1) - 1) * 16px);
+  --dar-h-34: calc(34px + (var(--dar-text-scale, 1) - 1) * 17px);
+  --dar-h-40: calc(40px + (var(--dar-text-scale, 1) - 1) * 20px);
+  --dar-h-44: calc(44px + (var(--dar-text-scale, 1) - 1) * 22px);
+  --dar-h-48: calc(48px + (var(--dar-text-scale, 1) - 1) * 24px);
+  --dar-h-52: calc(52px + (var(--dar-text-scale, 1) - 1) * 26px);
+  --dar-h-56: calc(56px + (var(--dar-text-scale, 1) - 1) * 28px);
+  --dar-h-60: calc(60px + (var(--dar-text-scale, 1) - 1) * 30px);
+  --dar-h-64: calc(64px + (var(--dar-text-scale, 1) - 1) * 32px);
+  --dar-h-72: calc(72px + (var(--dar-text-scale, 1) - 1) * 36px);
+  --dar-h-96: calc(96px + (var(--dar-text-scale, 1) - 1) * 48px);
+  --dar-tap: var(--dar-h-56);
+  /* the tab bar's labels grow with the text and may wrap to two lines */
+  --dar-tabbar-height: calc(68px + (var(--dar-text-scale, 1) - 1) * 40px);
+  /* Smallest text on phones (set in the phone block below); 0 elsewhere */
+  --dar-fs-floor: 0rem;
 
   --dar-font-ui: Figtree, 'Noto Sans Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --dar-font-display: Newsreader, 'Noto Naskh Arabic', Georgia, 'Times New Roman', serif;
@@ -110,7 +130,7 @@
   --dar-accent-rgb: 169, 185, 245;
   --dar-accent-soft: #232b45;
   --dar-on-accent: #14181f;
-  --dar-border-input: #5b625f;
+  --dar-border-input: #7a817d;
   --dar-chip: #272c30;
   --dar-glass: rgba(255, 255, 255, 0.12);
   --dar-warm: #f2b84b;
@@ -282,7 +302,7 @@ a {
 .mantine-Modal-title,
 .mantine-Drawer-title {
   font-family: var(--dar-font-display);
-  font-size: 26px !important;
+  font-size: 1.625rem !important;
   font-weight: 400 !important;
 }
 
@@ -410,7 +430,7 @@ a {
 
 .mobile-section-title {
   color: var(--dar-ink-2) !important;
-  font-size: 15px !important;
+  font-size: 0.9375rem !important;
   font-weight: 600 !important;
   text-transform: none !important;
   letter-spacing: 0 !important;
@@ -434,7 +454,7 @@ a {
   padding: 10px 14px !important;
   border-radius: var(--dar-r-sm) !important;
   color: var(--dar-ink) !important;
-  font-size: 18px !important;
+  font-size: 1.125rem !important;
 }
 
 .mobile-navigation .mobile-nav-item:hover {
@@ -514,8 +534,8 @@ a {
 
 /* Status tags (StatusBadge.jsx): pill, icon + word, Dar tones. */
 .mantine-Badge-root.dar-status {
-  --badge-height-md: 30px;
-  --badge-fz-md: 15px;
+  --badge-height-md: 1.875rem;
+  --badge-fz-md: 0.9375rem;
   --badge-padding-x-md: 12px;
   border: 0;
   border-radius: var(--dar-r-pill);
@@ -567,7 +587,7 @@ a {
   background: transparent;
   color: inherit;
   padding-inline: 2px;
-  font-size: 14px;
+  font-size: 0.875rem;
   opacity: 0.85;
 }
 
@@ -666,7 +686,7 @@ img[src$='medikeep.svg'] {
 [class*='loginContainer'] [class*='loginHeader'] h1 {
   color: var(--dar-accent) !important;
   font-family: var(--dar-font-display) !important;
-  font-size: 44px !important;
+  font-size: 2.75rem !important;
   font-weight: 400 !important;
 }
 
@@ -687,7 +707,7 @@ img[src$='medikeep.svg'] {
   border: 1.5px solid var(--dar-border-input) !important;
   background: var(--dar-surface) !important;
   color: var(--dar-ink) !important;
-  font-size: 18px !important;
+  font-size: 1.125rem !important;
 }
 
 [class*='loginContainer'] button[class*='submitBtn'],
@@ -696,7 +716,7 @@ img[src$='medikeep.svg'] {
   min-height: var(--dar-tap);
   border-radius: var(--dar-r-pill) !important;
   box-shadow: none !important;
-  font-size: 18px !important;
+  font-size: 1.125rem !important;
   font-weight: 600 !important;
 }
 
@@ -707,9 +727,14 @@ img[src$='medikeep.svg'] {
 
 /* ---------- Phones ---------- */
 @media (max-width: 768px) {
+  /* Nothing under 14px on a phone (see scripts/family/rem-fonts.mjs) */
+  :root {
+    --dar-fs-floor: 0.875rem;
+  }
+
   .page-header {
     padding: 0.75rem 1rem !important;
-    min-height: 64px !important;
+    min-height: var(--dar-h-64) !important;
   }
 
   .page-header .header-left:empty {
@@ -744,7 +769,7 @@ img[src$='medikeep.svg'] {
     content: '\2039';
     direction: ltr;
     unicode-bidi: isolate;
-    font-size: 30px;
+    font-size: 1.875rem;
     line-height: 1;
     margin-top: -3px;
   }
@@ -769,11 +794,23 @@ img[src$='medikeep.svg'] {
   .mantine-Button-root:not([data-size]) {
     --button-height: var(--dar-tap);
     min-height: var(--dar-tap);
-    font-size: 17px;
+    font-size: 1.0625rem;
   }
 
   .mantine-Button-root {
-    min-height: 48px;
+    min-height: var(--dar-h-48);
+  }
+
+  /* Buttons grow with larger text and wrap a long label instead of cutting it */
+  .mantine-Button-root {
+    height: auto;
+    padding-block: 0.25rem;
+  }
+
+  .mantine-Button-label {
+    white-space: normal;
+    text-align: center;
+    overflow-wrap: anywhere;
   }
 
   .mantine-TextInput-input,
@@ -782,9 +819,9 @@ img[src$='medikeep.svg'] {
   .mantine-NumberInput-input,
   .mantine-DateInput-input,
   .mantine-Autocomplete-input {
-    --input-height: 52px;
-    min-height: 52px;
-    font-size: 17px;
+    --input-height: var(--dar-h-52);
+    min-height: var(--dar-h-52);
+    font-size: 1.0625rem;
   }
 
   /* Forms in dialogs: one field per row, so labels and units fit */
@@ -838,12 +875,12 @@ img[src$='medikeep.svg'] {
 @media (max-width: 768px) {
   .dar-tabbar {
     position: fixed;
-    inset-inline: 12px;
+    inset-inline: 8px;
     bottom: calc(12px + env(safe-area-inset-bottom, 0px));
     z-index: 190;
     display: flex;
     align-items: stretch;
-    height: var(--dar-tabbar-height);
+    min-height: var(--dar-tabbar-height);
     padding: 6px;
     background: var(--dar-tabbar-bg);
     -webkit-backdrop-filter: blur(18px) saturate(1.4);
@@ -880,9 +917,13 @@ img[src$='medikeep.svg'] {
   }
 
   .dar-tab {
-    flex: 1 1 0;
-    min-width: 0;
-    min-height: 48px;
+    /* natural width first, so a long label (Medicines) is never cut while a
+       short one (Home) leaves room */
+    flex: 1 1 auto;
+    /* never narrower than its longest word: a label may wrap between words
+       but is not broken inside one */
+    min-width: min-content;
+    min-height: var(--dar-h-48);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -903,17 +944,21 @@ img[src$='medikeep.svg'] {
     justify-content: center;
     width: 58px;
     max-width: 100%;
-    height: 30px;
+    min-height: 30px;
     border-radius: var(--dar-r-pill);
     transition: background-color 0.2s ease;
   }
 
   .dar-tab-label {
     max-width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    font: 600 13px/1.2 var(--dar-font-ui);
+    /* Larger text wraps to a second line (the bar grows) instead of being cut */
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: normal;
+    hyphens: none;
+    /* Five tabs share a phone's width, so these labels grow with the text
+       size only up to about 115% (like iOS's own tab bar). */
+    font: 600 calc(0.875rem * min(1, 1.15 / var(--dar-text-scale, 1)))/1.15 var(--dar-font-ui);
   }
 
   .dar-tab[data-active] {
@@ -975,12 +1020,12 @@ img[src$='medikeep.svg'] {
 
 .dar-install-title {
   margin: 0;
-  font: 600 18px/1.35 var(--dar-font-ui);
+  font: 600 1.125rem/1.35 var(--dar-font-ui);
 }
 
 .dar-install-how {
   margin: 4px 0 0;
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--dar-ink-2);
 }
 
@@ -1002,10 +1047,10 @@ img[src$='medikeep.svg'] {
   height: auto;
   white-space: nowrap;
   line-height: 1;
-  min-height: 48px;
+  min-height: var(--dar-h-48);
   padding: 0 20px !important;
   border-radius: var(--dar-r-pill);
-  font: 600 16px var(--dar-font-ui) !important;
+  font: 600 1rem var(--dar-font-ui) !important;
   cursor: pointer;
 }
 
@@ -1053,7 +1098,7 @@ img[src$='medikeep.svg'] {
 
 .dar-pdf-password h2 {
   margin: 0 0 8px;
-  font-size: 28px !important;
+  font-size: 1.75rem !important;
   line-height: 1.2;
   color: var(--dar-ink);
 }
@@ -1061,14 +1106,14 @@ img[src$='medikeep.svg'] {
 .dar-pdf-password p {
   margin: 0 0 16px;
   color: var(--dar-ink-2);
-  font-size: 17px;
+  font-size: 1.0625rem;
   overflow-wrap: anywhere;
 }
 
 .dar-pdf-password label {
   display: block;
   font-weight: 600;
-  font-size: 16px;
+  font-size: 1rem;
 }
 
 .dar-pdf-password input {
@@ -1082,7 +1127,7 @@ img[src$='medikeep.svg'] {
   border-radius: var(--dar-radius-input);
   background: var(--dar-surface);
   color: var(--dar-ink);
-  font-size: 18px;
+  font-size: 1.125rem;
 }
 
 .dar-pdf-password input:focus {
@@ -1111,10 +1156,10 @@ img[src$='medikeep.svg'] {
   width: auto;
   height: auto;
   line-height: 1;
-  min-height: 48px;
+  min-height: var(--dar-h-48);
   padding: 0 22px !important;
   border-radius: var(--dar-r-pill);
-  font: 600 16px var(--dar-font-ui) !important;
+  font: 600 1rem var(--dar-font-ui) !important;
   cursor: pointer;
   white-space: nowrap;
 }
@@ -1178,16 +1223,16 @@ img[src$='medikeep.svg'] {
   .mantine-DatePickerInput-input,
   .mantine-DateTimePicker-input,
   .mantine-TimeInput-input {
-    font-size: 17px !important;
+    font-size: 1.0625rem !important;
   }
 
   .mantine-Input-input:not(textarea):not(.mantine-PillsInput-input):not(.mantine-MultiSelect-input):not(.mantine-TagsInput-input) {
-    --input-height: 52px;
-    min-height: 52px;
+    --input-height: var(--dar-h-52);
+    min-height: var(--dar-h-52);
   }
 
   .mantine-Textarea-input {
-    min-height: 96px;
+    min-height: var(--dar-h-96);
     padding-top: 12px;
     padding-bottom: 12px;
     line-height: 1.45;
@@ -1196,21 +1241,21 @@ img[src$='medikeep.svg'] {
   .mantine-PillsInput-input,
   .mantine-MultiSelect-input,
   .mantine-TagsInput-input {
-    min-height: 52px;
+    min-height: var(--dar-h-52);
     padding-top: 8px;
     padding-bottom: 8px;
   }
 
   .mantine-InputWrapper-label {
-    font-size: 16px;
+    font-size: 1rem;
   }
 
   .mantine-InputWrapper-description {
-    font-size: 14px;
+    font-size: 0.875rem;
   }
 
   .mantine-InputWrapper-error {
-    font-size: 14px;
+    font-size: 0.875rem;
   }
 
   /* Dropdown choices big enough to tap. */
@@ -1218,8 +1263,8 @@ img[src$='medikeep.svg'] {
   .mantine-Select-option,
   .mantine-MultiSelect-option,
   .mantine-Autocomplete-option {
-    font-size: 17px !important;
-    min-height: 48px;
+    font-size: 1.0625rem !important;
+    min-height: var(--dar-h-48);
     display: flex;
     align-items: center;
   }
@@ -1261,8 +1306,8 @@ img[src$='medikeep.svg'] {
     flex: 0 1 auto;
     padding-inline: 8px;
     max-width: 100%;
-    min-height: 48px;
-    font-size: 15px !important;
+    min-height: var(--dar-h-48);
+    font-size: 0.9375rem !important;
     white-space: nowrap;
   }
 
@@ -1299,7 +1344,7 @@ img[src$='medikeep.svg'] {
   .mantine-Checkbox-label,
   .mantine-Radio-label,
   .mantine-Switch-label {
-    font-size: 16px;
+    font-size: 1rem;
   }
 
   /* Settings rows stack: the text above, the control under it. */
@@ -1320,7 +1365,7 @@ img[src$='medikeep.svg'] {
 
   .settings-radio-option {
     padding: 10px 8px;
-    min-height: 48px;
+    min-height: var(--dar-h-48);
   }
 
   .settings-radio-option input[type='radio'] {
@@ -1330,7 +1375,7 @@ img[src$='medikeep.svg'] {
   }
 
   .settings-radio-label {
-    font-size: 16px;
+    font-size: 1rem;
   }
 }
 
@@ -1381,7 +1426,7 @@ img[src$='medikeep.svg'] {
   align-items: center;
   gap: 10px;
   margin: 4px 0 16px;
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--dar-ink);
   cursor: pointer;
   user-select: none;
@@ -1401,7 +1446,7 @@ img[src$='medikeep.svg'] {
   justify-content: center;
   gap: 10px;
   width: 100%;
-  min-height: 52px;
+  min-height: var(--dar-h-52);
   margin-top: 12px;
   padding: 0 20px !important;
   border: none;
@@ -1409,12 +1454,13 @@ img[src$='medikeep.svg'] {
   background: transparent;
   color: var(--dar-accent);
   box-shadow: inset 0 0 0 1.5px var(--dar-accent);
-  font: 600 16px/1.2 var(--dar-font-ui) !important;
+  font: 600 1rem/1.2 var(--dar-font-ui) !important;
   cursor: pointer;
 }
 
 .dar-passkey-btn:disabled {
-  opacity: 0.6;
+  background: var(--dar-chip);
+  color: var(--dar-ink-2);
   cursor: progress;
 }
 
@@ -1433,7 +1479,7 @@ img[src$='medikeep.svg'] {
   }
   .dar-passkeys .mantine-Button-root {
     height: auto;
-    min-height: 48px;
+    min-height: var(--dar-h-48);
     white-space: normal;
   }
   .dar-passkeys .mantine-Button-label {
@@ -1476,9 +1522,9 @@ img[src$='medikeep.svg'] {
 .mantine-Modal-body
   .mantine-Group-root:last-child:has(> .mantine-Button-root + .mantine-Button-root)
   > .mantine-Button-root {
-  --button-height: 52px;
-  height: 52px;
-  min-height: 52px;
+  --button-height: var(--dar-h-52);
+  height: auto;
+  min-height: var(--dar-h-52);
   padding-inline: 22px;
   border-radius: var(--dar-r-pill);
 }
@@ -1524,7 +1570,7 @@ img[src$='medikeep.svg'] {
 
 /* The app's own confirm dialog (confirmDialog.js): same buttons. */
 .dar-confirm .dar-pdf-password-actions button {
-  min-height: 52px;
+  min-height: var(--dar-h-52);
 }
 
 @media (max-width: 480px) {
@@ -1552,7 +1598,7 @@ img[src$='medikeep.svg'] {
   margin: 0 !important;
   width: 48px;
   height: 48px;
-  min-height: 48px;
+  min-height: var(--dar-h-48);
   padding: 0 !important;
   font-size: 0 !important;
   display: inline-flex !important;
@@ -1563,7 +1609,7 @@ img[src$='medikeep.svg'] {
 
 .page-header .back-button::before {
   content: '\2039';
-  font-size: 30px;
+  font-size: 1.875rem;
   line-height: 1;
   margin-top: -3px;
 }
@@ -1594,7 +1640,7 @@ img[src$='medikeep.svg'] {
 
 @media (min-width: 769px) {
   .page-header.has-back .page-title {
-    font-size: 40px !important;
+    font-size: 2.5rem !important;
     line-height: 1.1;
   }
 }
@@ -1612,7 +1658,7 @@ img[src$='medikeep.svg'] {
 
 /* Radio choices (unit system, date format): 22px circles, 48px rows. */
 .settings-radio-option {
-  min-height: 48px;
+  min-height: var(--dar-h-48);
   padding: 8px 12px;
   border-radius: var(--dar-r-sm);
 }
@@ -1626,12 +1672,12 @@ img[src$='medikeep.svg'] {
 }
 
 .settings-radio-label {
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.35;
 }
 
 .settings-radio-example {
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 .settings-radio-group {
@@ -1646,7 +1692,7 @@ img[src$='medikeep.svg'] {
 
   .settings-option-control .mantine-Button-root {
     height: auto;
-    min-height: 52px;
+    min-height: var(--dar-h-52);
     white-space: normal;
   }
 }
@@ -1682,14 +1728,14 @@ img[src$='medikeep.svg'] {
 }
 
 .dar-greeting-date {
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 500;
   color: var(--dar-ink-2);
 }
 
 .dar-greeting-hello {
   margin: 6px 0 0;
-  font-size: clamp(40px, 6vw, 68px);
+  font-size: clamp(2.5rem, 6vw, 4.25rem);
   line-height: 1.05;
   color: var(--dar-ink);
 }
@@ -1717,7 +1763,7 @@ img[src$='medikeep.svg'] {
   background: transparent;
   box-shadow: inset 0 0 0 1.5px var(--dar-accent);
   color: var(--dar-accent);
-  font: 600 18px/1.2 var(--dar-font-ui);
+  font: 600 1.125rem/1.2 var(--dar-font-ui);
   cursor: pointer;
 }
 
@@ -1769,11 +1815,11 @@ img[src$='medikeep.svg'] {
 
 .mantine-Group-root:has(> p[role='link']) > p[role='link'] {
   margin: 0 !important;
-  min-height: 48px;
+  min-height: var(--dar-h-48);
   display: inline-flex;
   align-items: center;
   padding-inline: 4px;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 /* Phones: two tiles a row; an odd last tile takes the whole row instead of
@@ -1789,7 +1835,7 @@ img[src$='medikeep.svg'] {
 .mantine-Tabs-list .link-tab-menu-button {
   align-self: stretch !important;
   height: auto;
-  min-height: 34px;
+  min-height: var(--dar-h-34);
   padding-inline: 16px;
   font-weight: 400 !important;
   font-size: inherit;
@@ -1802,7 +1848,7 @@ img[src$='medikeep.svg'] {
   border: 1.5px solid var(--dar-border-input) !important;
   border-radius: var(--dar-radius-input) !important;
   box-shadow: none !important;
-  min-height: 48px;
+  min-height: var(--dar-h-48);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -1818,9 +1864,9 @@ img[src$='medikeep.svg'] {
   border: 0 !important;
   box-shadow: none !important;
   border-radius: 0;
-  min-height: 32px !important;
+  min-height: var(--dar-h-32) !important;
   padding-inline: 4px;
-  font-size: 16px;
+  font-size: 1rem;
 }
 
 /* Dropdown lists: the chosen option is marked with a check in the accent. */
@@ -1844,26 +1890,26 @@ img[src$='medikeep.svg'] {
 /* ---------- Sweep: small text and small targets ---------- */
 /* Badges (status, dose, family member): at least 12-13px text. */
 .mantine-Badge-root {
-  --badge-fz-xs: 12px;
-  --badge-fz-sm: 13px;
-  --badge-height-xs: 20px;
-  --badge-height-sm: 24px;
+  --badge-fz-xs: 0.75rem;
+  --badge-fz-sm: 0.8125rem;
+  --badge-height-xs: 1.25rem;
+  --badge-height-sm: 1.5rem;
 }
 
 /* Dashboard: tile names, banner text and resource links at a readable size. */
 .dashboard-module-card .mantine-Text-root,
 .dashboard-resource-item .mantine-Text-root {
-  font-size: 15px !important;
+  font-size: 0.9375rem !important;
 }
 
 .mantine-Paper-root[style*='primary-color-filled'] .mantine-Text-root,
 .mantine-Paper-root[style*='primary-color-filled'] .mantine-Badge-root {
-  font-size: 15px !important;
+  font-size: 0.9375rem !important;
 }
 
 .mantine-Paper-root[style*='primary-color-filled'] .mantine-Badge-root {
   height: auto;
-  min-height: 30px;
+  min-height: var(--dar-h-30);
   padding-block: 4px;
   text-transform: none;
 }
@@ -1929,27 +1975,32 @@ img[src$='medikeep.svg'] {
       .mantine-Pill-root *
     ):not(.mantine-Modal-close) {
     min-width: 48px;
-    min-height: 48px;
+    min-height: var(--dar-h-48);
   }
 
   .mantine-Pagination-control {
     min-width: 48px;
-    min-height: 48px;
+    min-height: var(--dar-h-48);
   }
 }
 
 .mantine-Badge-root {
-  font-size: max(12px, var(--badge-fz, 12px)) !important;
+  /* 12px at least, 14px on phones; grows with the text size */
+  font-size: max(0.75rem, var(--dar-fs-floor, 0rem), var(--badge-fz, 0.75rem)) !important;
+  /* a badge grows with its text instead of cutting it */
+  height: auto;
+  min-height: var(--badge-height);
+  padding-block: 0.125rem;
 }
 
 .dashboard-stat-card .mantine-Text-root {
-  font-size: max(14px, var(--text-fz, 14px)) !important;
+  font-size: max(0.875rem, var(--text-fz, 0.875rem)) !important;
   line-height: 1.3 !important;
 }
 
 @media (max-width: 768px) {
   .mantine-Tabs-tab {
-    min-height: 48px;
+    min-height: var(--dar-h-48);
   }
 }
 
@@ -2000,7 +2051,7 @@ img[src$='medikeep.svg'] {
 
   .settings-tab {
     flex: 1 0 auto;
-    min-height: 48px;
+    min-height: var(--dar-h-48);
     padding-inline: 0.375rem !important;
     white-space: nowrap;
   }
@@ -2008,7 +2059,7 @@ img[src$='medikeep.svg'] {
 
 /* ---------- Sign-in page ---------- */
 [class*='loginContainer'] [class*='loginDivider'] {
-  font-size: 14px !important;
+  font-size: 0.875rem !important;
 }
 
 [class*='loginContainer'] [class*='loginDivider'] * {
@@ -2018,7 +2069,7 @@ img[src$='medikeep.svg'] {
 /* Show-password eye: a 48px target. */
 [class*='loginContainer'] [class*='inputIconSuffix'] {
   min-width: 48px;
-  min-height: 48px;
+  min-height: var(--dar-h-48);
   display: inline-flex !important;
   align-items: center;
   justify-content: center;
@@ -2028,7 +2079,7 @@ img[src$='medikeep.svg'] {
 /* Passkey and "Create account": same height, same outline, spaced apart. */
 [class*='loginContainer'] .dar-passkey-btn {
   min-height: var(--dar-tap);
-  font-size: 17px !important;
+  font-size: 1.0625rem !important;
 }
 
 [class*='loginContainer'] [class*='loginActions'] {
@@ -2040,7 +2091,7 @@ img[src$='medikeep.svg'] {
   border: none !important;
   box-shadow: inset 0 0 0 1.5px var(--dar-line) !important;
   color: var(--dar-accent) !important;
-  font-size: 17px !important;
+  font-size: 1.0625rem !important;
 }
 
 /* ---------- Radius scale: upstream shapes ---------- */
@@ -2073,7 +2124,7 @@ img[src$='medikeep.svg'] {
 /* FAMILY: /app-sign-in, the browser page that hands a sign-in back to the app */
 .dar-passkey-note {
   margin: 8px 0 0;
-  font: 400 14px/1.45 var(--dar-font-ui);
+  font: 400 0.875rem/1.45 var(--dar-font-ui);
   color: var(--dar-ink-2);
   text-align: center;
 }
@@ -2112,19 +2163,19 @@ img[src$='medikeep.svg'] {
 
 .dar-app-handoff h1.dar-app-handoff-title {
   margin: 4px 0 0;
-  font-size: 28px;
+  font-size: 1.75rem;
   line-height: 1.2;
 }
 
 .dar-app-handoff-text {
   margin: 0;
-  font: 400 16px/1.5 var(--dar-font-ui);
+  font: 400 1rem/1.5 var(--dar-font-ui);
   color: var(--dar-ink-2);
 }
 
 .dar-app-handoff-btn {
   margin-top: 8px;
-  min-height: 52px;
+  min-height: var(--dar-h-52);
   width: 100%;
   display: inline-flex;
   align-items: center;
@@ -2132,7 +2183,7 @@ img[src$='medikeep.svg'] {
   border-radius: var(--dar-r-pill);
   background: var(--dar-accent);
   color: #fff;
-  font: 600 17px/1 var(--dar-font-ui);
+  font: 600 1.0625rem/1 var(--dar-font-ui);
   text-decoration: none;
 }
 
@@ -2174,7 +2225,7 @@ img[src$='medikeep.svg'] {
   align-items: center;
   gap: 12px;
   width: 100%;
-  min-height: 60px;
+  min-height: var(--dar-h-60);
   padding: 8px 10px 8px 8px;
   padding-inline: 8px 10px;
   border: 1px solid var(--dar-line);
@@ -2205,7 +2256,7 @@ img[src$='medikeep.svg'] {
   background: var(--dar-glass);
   color: var(--dar-ink);
   font-family: var(--dar-font-display);
-  font-size: 22px;
+  font-size: 1.375rem;
   line-height: 1;
 }
 
@@ -2218,12 +2269,12 @@ img[src$='medikeep.svg'] {
 }
 
 .dar-whose-sub {
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--dar-ink-2);
 }
 
 .dar-whose-name {
-  font-size: 18px;
+  font-size: 1.125rem;
   font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -2235,13 +2286,13 @@ img[src$='medikeep.svg'] {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 48px;
+  min-height: var(--dar-h-48);
   padding: 0 16px;
   border-radius: var(--dar-r-pill);
   background: var(--dar-surface);
   color: var(--dar-accent);
   font-weight: 600;
-  font-size: 16px;
+  font-size: 1rem;
 }
 
 .dar-whose:not(.is-other) .dar-whose-switch {
@@ -2256,7 +2307,7 @@ img[src$='medikeep.svg'] {
 }
 
 .dar-whose-menu .mantine-Menu-item {
-  min-height: 56px;
+  min-height: var(--dar-h-56);
   border-radius: var(--dar-r-sm);
 }
 
@@ -2267,7 +2318,7 @@ img[src$='medikeep.svg'] {
 .dar-whose-menu .dar-whose-avatar {
   width: 40px;
   height: 40px;
-  font-size: 20px;
+  font-size: 1.25rem;
 }
 
 .dar-whose-check {
@@ -2294,7 +2345,7 @@ img[src$='medikeep.svg'] {
   align-items: center;
   gap: 14px;
   width: 100%;
-  min-height: 72px;
+  min-height: var(--dar-h-72);
   padding-inline: 10px 16px;
   border: 0;
   border-radius: var(--dar-r-lg);
@@ -2312,13 +2363,13 @@ img[src$='medikeep.svg'] {
   width: 52px;
   height: 52px;
   background: var(--dar-glass) !important;
-  font-size: 26px;
+  font-size: 1.625rem;
 }
 
 .dar-whose-item .dar-whose-name {
   font-family: var(--dar-font-display);
   font-weight: 400;
-  font-size: 24px;
+  font-size: 1.5rem;
 }
 
 [dir='rtl'] .dar-whose-item .dar-whose-name {
@@ -2345,7 +2396,7 @@ img[src$='medikeep.svg'] {
 .dar-about-sub {
   margin: 0;
   color: var(--dar-ink-2);
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.5;
 }
 
@@ -2366,13 +2417,13 @@ img[src$='medikeep.svg'] {
 }
 
 .dar-about-label {
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 600;
 }
 
 .dar-about-error {
   color: var(--dar-alert-fg);
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 .dar-about-seg {
@@ -2384,14 +2435,14 @@ img[src$='medikeep.svg'] {
 
 .dar-about-seg button {
   flex: 1;
-  min-height: 48px;
+  min-height: var(--dar-h-48);
   border: 0;
   border-radius: var(--dar-r-pill);
   background: transparent;
   color: var(--dar-ink-2);
   font: inherit;
   font-weight: 600;
-  font-size: 17px;
+  font-size: 1.0625rem;
   cursor: pointer;
 }
 
@@ -2407,7 +2458,7 @@ img[src$='medikeep.svg'] {
   border-radius: var(--dar-r-pill);
   font: inherit;
   font-weight: 600;
-  font-size: 17px;
+  font-size: 1.0625rem;
   cursor: pointer;
 }
 
@@ -2419,7 +2470,8 @@ img[src$='medikeep.svg'] {
 }
 
 .dar-about-save:disabled {
-  opacity: 0.6;
+  background: var(--dar-chip);
+  color: var(--dar-ink-2);
 }
 
 .dar-about-later {
@@ -2451,7 +2503,7 @@ img[src$='medikeep.svg'] {
   .mantine-Calendar-calendarHeaderControl,
   .mantine-Calendar-calendarHeaderLevel,
   .header-mobile-nav-toggle {
-    min-height: 48px;
+    min-height: var(--dar-h-48);
   }
   .mantine-ActionIcon-root,
   .mantine-CloseButton-root,
@@ -2463,7 +2515,7 @@ img[src$='medikeep.svg'] {
   }
   .mantine-Input-input:not(textarea):not(.mantine-PillsInput-input *) {
     --input-height: max(var(--input-height, 0px), 48px);
-    min-height: 48px;
+    min-height: var(--dar-h-48);
   }
   /* Steppers are 17px tall and fiddly by finger; the number keyboard is easier. */
   .mantine-NumberInput-controls {
@@ -2473,7 +2525,7 @@ img[src$='medikeep.svg'] {
   a.mantine-focus-auto.mantine-Text-root {
     display: inline-flex;
     align-items: center;
-    min-height: 48px;
+    min-height: var(--dar-h-48);
   }
 }
 
@@ -2546,14 +2598,14 @@ tr.dar-row-opens:focus-visible {
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 40px;
+  min-height: var(--dar-h-40);
   padding: 0 12px;
   border: 0;
   border-radius: 10px;
   background: transparent;
   color: var(--dar-ink, #1e2321);
   font: inherit;
-  font-size: 16px;
+  font-size: 1rem;
   text-align: start;
   cursor: pointer;
 }
@@ -2565,12 +2617,12 @@ tr.dar-row-opens:focus-visible {
   color: var(--dar-alert-fg, #8a2f22);
 }
 .dar-row-menu button:disabled {
-  opacity: 0.5;
+  color: var(--dar-ink-2);
   cursor: not-allowed;
 }
 @media (pointer: coarse) {
   .dar-row-menu button {
-    min-height: 48px;
+    min-height: var(--dar-h-48);
   }
 }
 
@@ -2659,7 +2711,7 @@ html.dar-has-sidebar #root {
 
 .dar-side-word {
   font-family: var(--dar-font-display);
-  font-size: 40px;
+  font-size: 2.5rem;
   line-height: 1;
   letter-spacing: -0.015em;
   margin-top: -4px;
@@ -2675,13 +2727,13 @@ html.dar-has-sidebar #root {
   display: flex;
   align-items: center;
   gap: 14px;
-  min-height: 48px;
+  min-height: var(--dar-h-48);
   padding: 0 16px;
   border: 0;
   border-radius: 14px;
   background: transparent;
   color: var(--dar-ink-2);
-  font: 500 17px/1.3 var(--dar-font-ui);
+  font: 500 1.0625rem/1.3 var(--dar-font-ui);
   text-align: start;
   text-decoration: none;
   cursor: pointer;
@@ -2715,13 +2767,13 @@ html.dar-has-sidebar #root {
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  min-height: 44px;
+  min-height: var(--dar-h-44);
   padding: 0 16px;
   border: 0;
   border-radius: 12px;
   background: transparent;
   color: var(--dar-ink-2);
-  font: 600 13px/1.2 var(--dar-font-ui);
+  font: 600 max(var(--dar-fs-floor, 0rem), 0.8125rem)/1.2 var(--dar-font-ui);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
@@ -2729,7 +2781,7 @@ html.dar-has-sidebar #root {
 
 [dir='rtl'] .dar-side-group-head {
   letter-spacing: 0;
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 
 .dar-side-group-head[aria-expanded='true'] svg {
@@ -2753,6 +2805,7 @@ html.dar-has-sidebar #root {
 
 .dar-side-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
@@ -2791,7 +2844,7 @@ html.dar-has-sidebar .page-header.dar-home-header {
 
 .dar-profile-name {
   margin: 12px 0 0;
-  font-size: clamp(44px, 7vw, 72px);
+  font-size: clamp(2.75rem, 7vw, 4.5rem);
   line-height: 1.05;
 }
 
@@ -2804,7 +2857,7 @@ html.dar-has-sidebar .page-header.dar-home-header {
   padding: 3px 14px;
   border-radius: var(--dar-r-pill);
   background: var(--dar-glass);
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 600;
 }
 
@@ -2818,7 +2871,7 @@ html.dar-has-sidebar .page-header.dar-home-header {
 
 .patient-section-header .dar-section-title {
   font-family: var(--dar-font-display);
-  font-size: 30px;
+  font-size: 1.875rem;
   font-weight: 400;
   line-height: 1.2;
   color: var(--dar-ink);
@@ -2827,13 +2880,13 @@ html.dar-has-sidebar .page-header.dar-home-header {
 .detail-group label {
   text-transform: none !important;
   letter-spacing: 0 !important;
-  font-size: 15px !important;
+  font-size: 0.9375rem !important;
   font-weight: 500 !important;
   color: var(--dar-ink-2) !important;
 }
 
 .detail-group span {
-  font-size: 18px;
+  font-size: 1.125rem;
   color: var(--dar-ink);
 }
 
@@ -2854,11 +2907,11 @@ html.dar-has-sidebar .page-header.dar-home-header {
 }
 
 .settings-tab {
-  min-height: 48px;
+  min-height: var(--dar-h-48);
   padding: 0 22px !important;
   border-radius: var(--dar-r-pill);
   color: var(--dar-ink-2) !important;
-  font-size: 16px !important;
+  font-size: 1rem !important;
   font-weight: 600 !important;
 }
 
@@ -2882,7 +2935,7 @@ html.dar-has-sidebar .page-header.dar-home-header {
 .settings-content .mantine-Paper-root > .mantine-Stack-root > .mantine-Title-root {
   font-family: var(--dar-font-display) !important;
   font-weight: 400 !important;
-  font-size: 28px !important;
+  font-size: 1.75rem !important;
   letter-spacing: -0.01em;
 }
 
@@ -2891,17 +2944,17 @@ html.dar-has-sidebar .page-header.dar-home-header {
    already go to 52px (see "Phones" above). Tabs in forms use the accent. */
 .mantine-Input-input:not(textarea):not(.mantine-PillsInput-input):not(.mantine-MultiSelect-input):not(.mantine-TagsInput-input):not([data-size='xs']) {
   --input-height: max(var(--input-height, 0px), 48px);
-  min-height: 48px;
-  font-size: 17px;
+  min-height: var(--dar-h-48);
+  font-size: 1.0625rem;
 }
 
 .mantine-InputWrapper-label {
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--dar-ink);
 }
 
 .mantine-InputWrapper-description {
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--dar-ink-2);
 }
 
@@ -2914,7 +2967,7 @@ html.dar-has-sidebar .page-header.dar-home-header {
 }
 
 .mantine-Tabs-tab {
-  min-height: 48px;
+  min-height: var(--dar-h-48);
   font-weight: 600;
   color: var(--dar-ink-2);
 }
@@ -2925,13 +2978,12 @@ html.dar-has-sidebar .page-header.dar-home-header {
   background: var(--dar-chip) !important;
   color: var(--dar-ink-2) !important;
   box-shadow: none !important;
-  opacity: 0.8;
 }
 
 /* Dialogs: serif title, hairline header, sheet radius. */
 .mantine-Modal-title {
   font-family: var(--dar-font-display);
-  font-size: 30px;
+  font-size: 1.875rem;
   font-weight: 400;
   line-height: 1.2;
 }
@@ -2946,12 +2998,12 @@ html.dar-has-sidebar .page-header.dar-home-header {
   align-items: center;
   gap: 14px;
   width: 100%;
-  min-height: 72px;
+  min-height: var(--dar-h-72);
   padding: 12px 14px;
   border: 0;
   border-radius: 20px;
   color: var(--dar-ink);
-  font: 600 18px/1.3 var(--dar-font-ui);
+  font: 600 1.125rem/1.3 var(--dar-font-ui);
   text-align: start;
   box-sizing: border-box;
 }
@@ -2973,7 +3025,7 @@ button.dar-side-who:focus-visible {
   flex: none;
   border-radius: 50%;
   background: var(--dar-glass);
-  font: 400 26px/1 var(--dar-font-display);
+  font: 400 1.625rem/1 var(--dar-font-display);
 }
 
 .dar-side-who-text {
@@ -2984,7 +3036,7 @@ button.dar-side-who:focus-visible {
 }
 
 .dar-side-who-sub {
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--dar-ink-2);
 }
@@ -3019,13 +3071,13 @@ body {
   margin: 0;
   font-family: var(--dar-font-display);
   font-weight: 400;
-  font-size: 32px;
+  font-size: 2rem;
   line-height: 1.15;
   letter-spacing: -0.015em;
   color: var(--dar-ink);
 }
 [dir='rtl'] .dar-records-title { letter-spacing: 0; line-height: 1.5; font-weight: 500; }
-.dar-records-sub { margin-top: 4px; font-size: 16px; color: var(--dar-ink-2); }
+.dar-records-sub { margin-top: 4px; font-size: 1rem; color: var(--dar-ink-2); }
 .dar-records-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -3033,7 +3085,7 @@ body {
   align-items: start;
 }
 @media (min-width: 1100px) {
-  .dar-records-title { font-size: 40px; }
+  .dar-records-title { font-size: 2.5rem; }
   .dar-records-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 }
 .dar-link-group {
@@ -3049,7 +3101,7 @@ body {
   padding: 18px 20px 6px;
   font-family: var(--dar-font-display);
   font-weight: 400;
-  font-size: 24px;
+  font-size: 1.5rem;
   line-height: 1.2;
   color: var(--dar-ink);
 }
@@ -3058,7 +3110,7 @@ body {
   display: flex;
   align-items: center;
   gap: 14px;
-  min-height: 64px;
+  min-height: var(--dar-h-64);
   padding: 8px 20px;
   border-top: 1px solid var(--dar-line);
   color: var(--dar-ink);
@@ -3066,7 +3118,7 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 .dar-link-list > .dar-link-row:first-child { border-top: 0; }
-.dar-link-row.no-hint { min-height: 56px; }
+.dar-link-row.no-hint { min-height: var(--dar-h-56); }
 .dar-link-row:focus-visible {
   outline: 2px solid var(--dar-accent);
   outline-offset: -4px;
@@ -3088,8 +3140,8 @@ body {
   color: var(--dar-accent);
 }
 .dar-link-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.dar-link-name { font-weight: 600; font-size: 17px; line-height: 1.3; }
-.dar-link-hint { font-size: 14px; line-height: 1.35; color: var(--dar-ink-2); }
+.dar-link-name { font-weight: 600; font-size: 1.0625rem; line-height: 1.3; }
+.dar-link-hint { font-size: 0.875rem; line-height: 1.35; color: var(--dar-ink-2); }
 .dar-link-chev { flex: none; color: var(--dar-ink-2); }
 [dir='rtl'] .dar-link-chev { transform: scaleX(-1); }
 .dar-link-row.is-quiet .dar-link-disc { background: var(--dar-chip); color: var(--dar-ink-2); }
@@ -3118,7 +3170,7 @@ body {
   .change-password-content .form-actions button {
     flex: 1 0 auto;
     max-width: 100%;
-    min-height: 44px;
+    min-height: var(--dar-h-44);
     white-space: normal;
   }
 
@@ -3135,8 +3187,8 @@ body {
   .report-view-toggle .mantine-SegmentedControl-label {
     padding-inline: 4px;
     white-space: normal;
-    font-size: 14px;
-    min-height: 44px;
+    font-size: 0.875rem;
+    min-height: var(--dar-h-44);
     display: grid;
     place-items: center;
   }
@@ -3170,7 +3222,7 @@ body {
   .mantine-Modal-body .mantine-Group-root:has(> button[type='submit']) > .mantine-Button-root {
     height: auto !important;
     padding: 8px 10px !important;
-    min-height: 52px;
+    min-height: var(--dar-h-52);
   }
 
   .mantine-Modal-body .mantine-Button-root[type='submit'] .mantine-Button-label {
@@ -3191,7 +3243,7 @@ body {
   }
 
   .dar-medication-types .mantine-Button-root {
-    min-height: 44px;
+    min-height: var(--dar-h-44);
     height: auto;
     padding: 5px 6px !important;
   }
@@ -3200,7 +3252,7 @@ body {
     white-space: normal;
     text-wrap: balance;
     line-height: 1.2;
-    font-size: 14px;
+    font-size: 0.875rem;
     text-align: center;
     overflow-wrap: anywhere;
   }
@@ -3226,7 +3278,7 @@ body {
 
   .settings-actions-buttons button {
     flex: 1 0 auto;
-    min-height: 44px;
+    min-height: var(--dar-h-44);
     max-width: 100%;
     white-space: normal;
   }
@@ -3246,4 +3298,48 @@ body {
 
 body:has(.mobile-navigation-overlay) {
   overflow: hidden;
+}
+
+/* ---------- Text size (family/textSize.js) ---------- */
+/* Upstream's smallest size token follows the phone floor too. */
+:root {
+  --font-size-xs: max(var(--dar-fs-floor, 0rem), 0.75rem);
+}
+
+/* Paper is always printed at normal size, whatever the screen setting. */
+@media print {
+  html {
+    font-size: 100% !important;
+  }
+}
+
+/* ---------- Phones: padding does not grow with the text size ----------
+   Spacing is in rem, so at 150% text four nested paddings (page, card,
+   section) left a Settings card only ~220px of a 393px phone. Each is capped
+   at what it measures at 100%, so the standard look is unchanged and the
+   extra size goes to the words. */
+@media (max-width: 768px) {
+  .mantine-Container-root {
+    padding-inline: min(var(--mantine-spacing-md), 16px);
+  }
+  .mantine-Card-root {
+    padding: min(var(--card-padding, 1rem), 24px);
+  }
+  /* (two classes: Settings.css loads after this file) */
+  .settings-content .settings-section {
+    padding: min(1.5rem, 24px);
+  }
+  div.settings-content {
+    gap: min(1.5rem, 24px);
+    padding: min(1rem, 16px);
+  }
+
+  /* Components that ask Mantine for a tiny size (size={11}) and avatar
+     initials still meet the phone floor. */
+  .mantine-Text-root {
+    font-size: max(var(--text-fz, var(--mantine-font-size-md)), var(--dar-fs-floor, 0.875rem));
+  }
+  .mantine-Avatar-placeholder {
+    font-size: max(var(--dar-fs-floor, 0.875rem), calc(var(--avatar-size, 38px) / 2.5));
+  }
 }

@@ -24,6 +24,7 @@ import {
   signInWithPasskey,
 } from './passkeys';
 import { isNativeApp } from './native/platform';
+import { isIOS } from './ios';
 import { listenForBrowserSignIn, startBrowserSignIn } from './native/appSignIn';
 import { fingerprintStatus, signInWithFingerprint } from './native/deviceKey';
 
@@ -207,16 +208,27 @@ function BrowserPasskeySignIn({ onSignedIn, formVisible }) {
     else notifyError('family:signIn.passkeyFailed');
   };
 
+  // After a tap that did not sign in, say so next to the button: on an
+  // iPhone a cancelled or refused Face ID otherwise looks like nothing
+  // happened at all.
+  const [problem, setProblem] = useState(null);
+
   const report = err => {
-    if (quietErrors.has(err?.name)) return;
     const code = err?.errorCode || err?.response?.data?.error_code;
-    notifyError(
+    setProblem(
       code === 'PASSKEY_UNKNOWN'
-        ? 'family:signIn.passkeyUnknown'
+        ? 'signIn.passkeyUnknown'
         : code === 'PASSKEY_NOT_AVAILABLE'
-          ? 'family:signIn.passkeyNeedsHttps'
-          : 'family:signIn.passkeyFailed'
+          ? 'signIn.passkeyNeedsHttps'
+          : quietErrors.has(err?.name)
+            ? 'signIn.passkeyNotDone'
+            : 'signIn.passkeyFailed'
     );
+  };
+
+  const usePassword = () => {
+    setProblem(null);
+    document.getElementById('username')?.focus();
   };
 
   // Offer saved passkeys in the username field's suggestions.
@@ -243,6 +255,7 @@ function BrowserPasskeySignIn({ onSignedIn, formVisible }) {
 
   const click = async () => {
     setBusy(true);
+    setProblem(null);
     try {
       cancelPasskeyAutofill();
       await finish(await signInWithPasskey());
@@ -254,15 +267,33 @@ function BrowserPasskeySignIn({ onSignedIn, formVisible }) {
   };
 
   return (
-    <button
-      type="button"
-      className="dar-passkey-btn"
-      onClick={click}
-      disabled={busy}
-    >
-      <IconFingerprint size={20} stroke={1.6} aria-hidden="true" />
-      {busy ? t('signIn.passkeyWaiting') : t('signIn.passkey')}
-    </button>
+    <>
+      <button
+        type="button"
+        className="dar-passkey-btn"
+        onClick={click}
+        disabled={busy}
+      >
+        <IconFingerprint size={20} stroke={1.6} aria-hidden="true" />
+        {busy
+          ? t('signIn.passkeyWaiting')
+          : problem
+            ? isIOS()
+              ? t('signIn.passkeyIosAgain')
+              : t('signIn.passkeyAgain')
+            : isIOS()
+              ? t('signIn.passkeyIos')
+              : t('signIn.passkey')}
+      </button>
+      {problem && !busy && (
+        <div className="dar-passkey-problem" role="status">
+          <p>{t(problem)}</p>
+          <button type="button" className="dar-passkey-use-password" onClick={usePassword}>
+            {t('signIn.usePassword')}
+          </button>
+        </div>
+      )}
+    </>
   );
 }
 

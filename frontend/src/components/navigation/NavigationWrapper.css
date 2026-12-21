@@ -41,14 +41,14 @@
 
 .mobile-nav-header h3 {
   margin: 0;
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 600;
 }
 
 .mobile-nav-close {
   background: none;
   border: none;
-  font-size: 18px;
+  font-size: 1.125rem;
   cursor: pointer;
   padding: 4px 8px;
   border-radius: 4px;
@@ -73,7 +73,7 @@
 .mobile-section-title {
   margin: 0;
   padding: 8px 4px 4px;
-  font-size: 11px;
+  font-size: max(var(--dar-fs-floor, 0rem), 0.6875rem);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -88,7 +88,7 @@
   border: none;
   background: none;
   cursor: pointer;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--color-text-primary, #333);
   border-radius: 6px;
@@ -116,7 +116,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 10px 12px;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--color-text-primary, #333);
 }
 

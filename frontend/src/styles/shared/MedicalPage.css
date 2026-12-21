@@ -36,7 +36,7 @@
   padding: 8px 16px;
   border-radius: 6px;
   cursor: pointer;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 500;
   transition: all 0.3s ease;
   text-decoration: none;
@@ -97,7 +97,7 @@
   padding: 12px 24px;
   border-radius: 6px;
   cursor: pointer;
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 500;
   transition: all 0.3s ease;
   display: flex;
@@ -127,7 +127,7 @@
   border: 2px solid var(--color-border-medium, #6b7280);
   border-radius: 6px;
   background: white;
-  font-size: 14px;
+  font-size: 0.875rem;
   cursor: pointer;
   transition: border-color 0.3s ease;
 }
@@ -144,7 +144,7 @@
   padding: 8px 12px;
   border-radius: 6px;
   cursor: pointer;
-  font-size: 14px;
+  font-size: 0.875rem;
   transition: all 0.3s ease;
 }
 
@@ -166,7 +166,7 @@
   border: 2px solid var(--color-border-medium, #6b7280);
   border-radius: 6px;
   background: white;
-  font-size: 14px;
+  font-size: 0.875rem;
   cursor: pointer;
   transition: border-color 0.3s ease;
 }
@@ -235,7 +235,7 @@
   background: none;
   border: none;
   color: white;
-  font-size: 24px;
+  font-size: 1.5rem;
   cursor: pointer;
   padding: 5px;
   border-radius: 50%;
@@ -276,7 +276,7 @@
 .form-group label {
   font-weight: 600;
   color: #495057;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 .form-group input,
@@ -285,7 +285,7 @@
   padding: 12px;
   border: 2px solid var(--color-border-medium, #6b7280);
   border-radius: 6px;
-  font-size: 16px;
+  font-size: 1rem;
   transition: border-color 0.3s ease;
   background: white;
 }
@@ -318,7 +318,7 @@
   padding: 12px 24px;
   border: none;
   border-radius: 6px;
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 500;
   cursor: pointer;
   transition: all 0.3s ease;
@@ -462,7 +462,7 @@
   padding: 8px 16px;
   border-radius: 6px;
   cursor: pointer;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 500;
   transition: all 0.3s ease;
   display: flex;

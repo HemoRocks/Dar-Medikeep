@@ -22,6 +22,7 @@ import NotificationSettings from '../components/settings/NotificationSettings';
 import ProfileSettings from '../components/settings/ProfileSettings';
 import TwoFactorSettings from '../components/settings/TwoFactorSettings';
 import PasskeySettings from '../family/PasskeySettings'; // FAMILY: passkeys
+import TextSizeCard from '../family/TextSizeCard'; // FAMILY: text size
 import OtherSessionsSetting from '../components/settings/OtherSessionsSetting';
 import McpSettings from '../components/settings/mcp/McpSettings';
 import { useFeatureFlags } from '../hooks/useFeatureFlags';
@@ -557,6 +558,7 @@ const Settings = () => {
           id="settings-tabpanel-general"
           aria-labelledby="settings-tab-general"
         >
+          <TextSizeCard /> {/* FAMILY: text size, first so it is easy to find */}
           <ProfileSettings />
 
           {/* Security Settings Section */}
@@ -787,14 +789,14 @@ const Settings = () => {
                           padding: '8px',
                           borderRadius: '4px',
                           border: '1px solid var(--color-border-light)',
-                          fontSize: '14px',
+                          fontSize: '0.875rem',
                           textAlign: 'end',
                         }}
                       />
                       <span
                         style={{
                           marginInlineStart: '10px',
-                          fontSize: '14px',
+                          fontSize: '0.875rem',
                           color: 'var(--color-text-muted)',
                         }}
                       >

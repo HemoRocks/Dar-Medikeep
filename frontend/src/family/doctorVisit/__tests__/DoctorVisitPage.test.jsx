@@ -44,7 +44,10 @@ describe('doctor visit PDF', () => {
     expect(body.months).toBe(6);
     expect(body.include).toEqual(['medications', 'allergies', 'conditions', 'vitals']);
     expect(opts.responseType).toBe('blob');
-    await screen.findByText('family:doctorVisit.saved');
+    await screen.findByText('family:doctorVisit.ready');
+    // the PDF stays here: the browser never says whether a download was kept
+    screen.getByRole('button', { name: /family:doctorVisit.open/ });
+    screen.getByRole('button', { name: /family:doctorVisit.download/ });
   });
 
   it('says so when there is nothing to put in', async () => {

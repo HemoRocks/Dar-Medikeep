@@ -3,19 +3,19 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  font-size: 18px;
+  font-size: 1.125rem;
 }
 .dar-doses-title {
   margin: 0;
   font-family: var(--dar-font-display);
   font-weight: 400;
-  font-size: 40px;
+  font-size: 2.5rem;
   line-height: 1.05;
   letter-spacing: -0.015em;
 }
 .dar-doses-muted {
   color: var(--dar-ink-2, #5c625e);
-  font-size: 16px;
+  font-size: 1rem;
   margin: 0;
 }
 .dar-doses-alert {
@@ -57,7 +57,7 @@
 }
 .dar-doses-time {
   font-family: var(--dar-font-display);
-  font-size: 40px;
+  font-size: 2.5rem;
   line-height: 1;
   min-width: 92px;
   unicode-bidi: isolate;
@@ -71,7 +71,7 @@
   min-width: 0;
 }
 .dar-doses-name {
-  font-size: 20px;
+  font-size: 1.25rem;
   font-weight: 600;
 }
 .dar-doses-actions {
@@ -88,7 +88,7 @@
   gap: 6px;
   padding: 3px 14px;
   border-radius: 999px;
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 600;
 }
 .dar-doses-tag.is-taken { background: var(--dar-ok-bg); color: var(--dar-ok-fg); }
@@ -108,7 +108,7 @@
   border: 0;
   border-radius: 999px;
   font: inherit;
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
 }
@@ -133,8 +133,8 @@
   outline: 2px solid var(--dar-accent, #2b3a67);
   outline-offset: 2px;
 }
-.dar-doses-btn:disabled { opacity: 0.6; cursor: default; }
-.dar-doses-btn-wide { width: 100%; min-height: 56px; font-size: 18px; }
+.dar-doses-btn:disabled { background: var(--dar-chip); color: var(--dar-ink-2); cursor: default; }
+.dar-doses-btn-wide { width: 100%; min-height: 56px; font-size: 1.125rem; }
 .dar-doses-alerts-row {
   display: flex;
   align-items: center;
@@ -147,7 +147,7 @@
   background: var(--dar-accent-soft, #e3e7f2);
   color: var(--dar-accent, #2b3a67);
   font: inherit;
-  font-size: 18px;
+  font-size: 1.125rem;
   font-weight: 600;
   text-align: start;
   cursor: pointer;
@@ -171,7 +171,7 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 600;
 }
 .dar-doses-field select {
@@ -182,7 +182,7 @@
   background: var(--dar-surface, #fbfaf7);
   color: inherit;
   font: inherit;
-  font-size: 18px;
+  font-size: 1.125rem;
 }
 .dar-doses-note {
   display: flex;
@@ -191,7 +191,7 @@
   border-radius: 22px;
   background: var(--dar-accent-soft, #e3e7f2);
   color: var(--dar-accent, #2b3a67);
-  font-size: 16px;
+  font-size: 1rem;
 }
 @media (hover: hover) {
   .dar-doses-btn:hover { filter: brightness(1.1); }

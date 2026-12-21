@@ -50,16 +50,41 @@ const HIDDEN_ON = ['/admin', '/app-sign-in', '/test/', '/login', '/user-creation
 // treat the keyboard as open.
 const KEYBOARD_MIN_HEIGHT = 150;
 
+function editableFocused() {
+  const el = document.activeElement;
+  if (!el || el === document.body) return false;
+  if (el.isContentEditable) return true;
+  if (el.tagName === 'TEXTAREA' || el.tagName === 'SELECT') return true;
+  if (el.tagName !== 'INPUT') return false;
+  // buttons, checkboxes and radios do not raise the keyboard
+  return !/^(button|checkbox|radio|submit|reset|image|file|range|color)$/i.test(
+    el.type
+  );
+}
+
+// Pinch-zooming also shrinks the visual viewport, so the keyboard only counts
+// when a field has focus, and the zoom (visualViewport.scale) is taken out of
+// the measurement.
 function useKeyboardOpen() {
   const [open, setOpen] = useState(false);
   useEffect(() => {
     const vv = window.visualViewport;
     if (!vv) return undefined;
     const update = () =>
-      setOpen(window.innerHeight - vv.height > KEYBOARD_MIN_HEIGHT);
+      setOpen(
+        editableFocused() &&
+          window.innerHeight - vv.height * (vv.scale || 1) >
+            KEYBOARD_MIN_HEIGHT
+      );
     vv.addEventListener('resize', update);
+    document.addEventListener('focusin', update);
+    document.addEventListener('focusout', update);
     update();
-    return () => vv.removeEventListener('resize', update);
+    return () => {
+      vv.removeEventListener('resize', update);
+      document.removeEventListener('focusin', update);
+      document.removeEventListener('focusout', update);
+    };
   }, []);
   return open;
 }

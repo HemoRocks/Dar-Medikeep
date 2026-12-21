@@ -104,13 +104,13 @@
   .admin-layout .btn,
   .admin-layout .action-btn {
     padding: 6px 10px !important;
-    font-size: 0.85rem !important;
+    font-size: max(var(--dar-fs-floor, 0rem), 0.85rem) !important;
     min-width: 80px !important;
   }
 
   /* Table optimization for portrait */
   .admin-layout table {
-    font-size: 0.8rem !important;
+    font-size: max(var(--dar-fs-floor, 0rem), 0.8rem) !important;
   }
 
   .backup-table th,
@@ -144,7 +144,7 @@
   .admin-layout table {
     width: 100% !important;
     table-layout: auto !important;
-    font-size: 0.8rem !important;
+    font-size: max(var(--dar-fs-floor, 0rem), 0.8rem) !important;
   }
 
   /* Force text to wrap properly */
@@ -178,7 +178,7 @@
   .action-buttons .action-btn {
     min-width: 70px !important;
     padding: 4px 8px !important;
-    font-size: 0.75rem !important;
+    font-size: max(var(--dar-fs-floor, 0rem), 0.75rem) !important;
   }
 }
 
@@ -223,7 +223,7 @@
   .admin-layout .action-btn {
     min-width: 65px !important;
     padding: 5px 7px !important;
-    font-size: 0.75rem !important;
+    font-size: max(var(--dar-fs-floor, 0rem), 0.75rem) !important;
   }
 }
 
@@ -241,7 +241,7 @@
   .admin-layout .action-btn {
     min-width: 60px !important;
     padding: 4px 6px !important;
-    font-size: 0.7rem !important;
+    font-size: max(var(--dar-fs-floor, 0rem), 0.7rem) !important;
   }
 
   /* Ultra-compact cards */

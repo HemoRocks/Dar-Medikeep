@@ -79,5 +79,5 @@
 }
 
 .desktop-navigation.compact .desktop-nav-trigger {
-  font-size: 0.8rem;
+  font-size: max(var(--dar-fs-floor, 0rem), 0.8rem);
 }
