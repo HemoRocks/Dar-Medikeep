@@ -164,15 +164,15 @@ const ImmunizationViewModal = ({
                   </Title>
                   <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
                     <Stack gap="xs">
-                      <Text fw={500} size="sm" c="dimmed">
+                      <FieldLabel>
                         {t('shared:fields.vaccineName', 'Vaccine Name')}
-                      </Text>
+                      </FieldLabel>
                       <Text size="sm">{immunization.vaccine_name}</Text>
                     </Stack>
                     <Stack gap="xs">
-                      <Text fw={500} size="sm" c="dimmed">
+                      <FieldLabel>
                         {t('immunizations.viewModal.tradeName', 'Trade Name')}
-                      </Text>
+                      </FieldLabel>
                       <Text
                         size="sm"
                         c={
@@ -184,9 +184,9 @@ const ImmunizationViewModal = ({
                       </Text>
                     </Stack>
                     <Stack gap="xs">
-                      <Text fw={500} size="sm" c="dimmed">
+                      <FieldLabel>
                         {t('shared:fields.manufacturer', 'Manufacturer')}
-                      </Text>
+                      </FieldLabel>
                       <Text
                         size="sm"
                         c={immunization.manufacturer ? 'inherit' : 'dimmed'}
@@ -196,9 +196,9 @@ const ImmunizationViewModal = ({
                       </Text>
                     </Stack>
                     <Stack gap="xs">
-                      <Text fw={500} size="sm" c="dimmed">
+                      <FieldLabel>
                         {t('shared:fields.doseNumber', 'Dose Number')}
-                      </Text>
+                      </FieldLabel>
                       <Badge
                         color={getDoseColor(immunization.dose_number)}
                         variant="filled"
@@ -214,9 +214,9 @@ const ImmunizationViewModal = ({
                       </Badge>
                     </Stack>
                     <Stack gap="xs">
-                      <Text fw={500} size="sm" c="dimmed">
+                      <FieldLabel>
                         {t('shared:fields.lotNumber', 'Lot Number')}
-                      </Text>
+                      </FieldLabel>
                       <Text
                         size="sm"
                         c={immunization.lot_number ? 'inherit' : 'dimmed'}
@@ -226,9 +226,9 @@ const ImmunizationViewModal = ({
                       </Text>
                     </Stack>
                     <Stack gap="xs">
-                      <Text fw={500} size="sm" c="dimmed">
+                      <FieldLabel>
                         {t('shared:fields.ndcNumber', 'NDC Number')}
-                      </Text>
+                      </FieldLabel>
                       <Text
                         size="sm"
                         c={immunization.ndc_number ? 'inherit' : 'dimmed'}
@@ -238,9 +238,9 @@ const ImmunizationViewModal = ({
                       </Text>
                     </Stack>
                     <Stack gap="xs">
-                      <Text fw={500} size="sm" c="dimmed">
+                      <FieldLabel>
                         {t('shared:fields.expirationDate', 'Expiration Date')}
-                      </Text>
+                      </FieldLabel>
                       <Text
                         size="sm"
                         c={immunization.expiration_date ? 'inherit' : 'dimmed'}
@@ -287,12 +287,12 @@ const ImmunizationViewModal = ({
                   </Title>
                   <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
                     <Stack gap="xs">
-                      <Text fw={500} size="sm" c="dimmed">
+                      <FieldLabel>
                         {t(
                           'shared:fields.dateAdministered',
                           'Date Administered'
                         )}
-                      </Text>
+                      </FieldLabel>
                       <Text
                         size="sm"
                         c={
@@ -305,12 +305,12 @@ const ImmunizationViewModal = ({
                       </Text>
                     </Stack>
                     <Stack gap="xs">
-                      <Text fw={500} size="sm" c="dimmed">
+                      <FieldLabel>
                         {t(
                           'shared:labels.administrationSite',
                           'Administration Site'
                         )}
-                      </Text>
+                      </FieldLabel>
                       <Text
                         size="sm"
                         c={immunization.site ? 'inherit' : 'dimmed'}
@@ -320,9 +320,9 @@ const ImmunizationViewModal = ({
                       </Text>
                     </Stack>
                     <Stack gap="xs">
-                      <Text fw={500} size="sm" c="dimmed">
+                      <FieldLabel>
                         {t('shared:labels.route', 'Route')}
-                      </Text>
+                      </FieldLabel>
                       <Text
                         size="sm"
                         c={immunization.route ? 'inherit' : 'dimmed'}
@@ -332,12 +332,12 @@ const ImmunizationViewModal = ({
                       </Text>
                     </Stack>
                     <Stack gap="xs">
-                      <Text fw={500} size="sm" c="dimmed">
+                      <FieldLabel>
                         {t(
                           'immunizations.viewModal.locationFacility',
                           'Location/Facility'
                         )}
-                      </Text>
+                      </FieldLabel>
                       <Text
                         size="sm"
                         c={immunization.location ? 'inherit' : 'dimmed'}
@@ -347,9 +347,9 @@ const ImmunizationViewModal = ({
                       </Text>
                     </Stack>
                     <Stack gap="xs">
-                      <Text fw={500} size="sm" c="dimmed">
+                      <FieldLabel>
                         {t('shared:fields.practitioner', 'Practitioner')}
-                      </Text>
+                      </FieldLabel>
                       {immunization.practitioner_id ? (
                         <Text
                           size="sm"

@@ -3,7 +3,6 @@ from sqlalchemy import (
     Boolean,
     Column,
     Date,
-    DateTime,
     Float,
     ForeignKey,
     Index,
@@ -16,6 +15,7 @@ from sqlalchemy.ext.hybrid import hybrid_property
 from sqlalchemy.orm import relationship as orm_relationship
 
 from .base import Base, get_utc_now
+from .types import UtcDateTime
 
 
 class Medication(Base):
@@ -47,9 +47,9 @@ class Medication(Base):
     practitioner_id = Column(Integer, ForeignKey("practitioners.id"), nullable=True)
 
     # Audit fields
-    created_at = Column(DateTime, default=get_utc_now, nullable=False)
+    created_at = Column(UtcDateTime, default=get_utc_now, nullable=False)
     updated_at = Column(
-        DateTime, default=get_utc_now, onupdate=get_utc_now, nullable=False
+        UtcDateTime, default=get_utc_now, onupdate=get_utc_now, nullable=False
     )
 
     # Tagging system
@@ -174,9 +174,9 @@ class Encounter(Base):
     reminder_include_details = Column(Boolean, nullable=False, default=False)
 
     # Audit fields
-    created_at = Column(DateTime, default=get_utc_now, nullable=False)
+    created_at = Column(UtcDateTime, default=get_utc_now, nullable=False)
     updated_at = Column(
-        DateTime, default=get_utc_now, onupdate=get_utc_now, nullable=False
+        UtcDateTime, default=get_utc_now, onupdate=get_utc_now, nullable=False
     )
 
     # Tagging system
@@ -263,9 +263,9 @@ class Condition(Base):
     code_description = Column(String, nullable=True)  # Description of the medical code
 
     # Audit fields
-    created_at = Column(DateTime, default=get_utc_now, nullable=False)
+    created_at = Column(UtcDateTime, default=get_utc_now, nullable=False)
     updated_at = Column(
-        DateTime, default=get_utc_now, onupdate=get_utc_now, nullable=False
+        UtcDateTime, default=get_utc_now, onupdate=get_utc_now, nullable=False
     )
 
     # Tagging system
@@ -356,9 +356,9 @@ class Immunization(Base):
     notes = Column(Text, nullable=True)  # Additional notes
 
     # Audit fields
-    created_at = Column(DateTime, default=get_utc_now, nullable=False)
+    created_at = Column(UtcDateTime, default=get_utc_now, nullable=False)
     updated_at = Column(
-        DateTime, default=get_utc_now, onupdate=get_utc_now, nullable=False
+        UtcDateTime, default=get_utc_now, onupdate=get_utc_now, nullable=False
     )
 
     # Tagging system
@@ -417,9 +417,9 @@ class StandardizedVaccine(Base):
     default_manufacturer = Column(String(100), nullable=True)
     is_common = Column(Boolean, default=False, nullable=False)
     display_order = Column(Integer, nullable=True)
-    created_at = Column(DateTime, default=get_utc_now, nullable=False)
+    created_at = Column(UtcDateTime, default=get_utc_now, nullable=False)
     updated_at = Column(
-        DateTime, default=get_utc_now, onupdate=get_utc_now, nullable=False
+        UtcDateTime, default=get_utc_now, onupdate=get_utc_now, nullable=False
     )
 
     __table_args__ = (
@@ -452,9 +452,9 @@ class Allergy(Base):
     notes = Column(String, nullable=True)  # Additional notes about the allergy
 
     # Audit fields
-    created_at = Column(DateTime, default=get_utc_now, nullable=False)
+    created_at = Column(UtcDateTime, default=get_utc_now, nullable=False)
     updated_at = Column(
-        DateTime, default=get_utc_now, onupdate=get_utc_now, nullable=False
+        UtcDateTime, default=get_utc_now, onupdate=get_utc_now, nullable=False
     )
 
     # Tagging system
@@ -477,7 +477,7 @@ class Vitals(Base):
     practitioner_id = Column(Integer, ForeignKey("practitioners.id"), nullable=True)
 
     # Date and time when vitals were recorded
-    recorded_date = Column(DateTime, nullable=False)
+    recorded_date = Column(UtcDateTime, nullable=False)
 
     # Vital sign measurements
     systolic_bp = Column(Integer, nullable=True)  # Systolic blood pressure (mmHg)
@@ -515,9 +515,9 @@ class Vitals(Base):
     )
 
     # Audit fields
-    created_at = Column(DateTime, default=get_utc_now, nullable=False)
+    created_at = Column(UtcDateTime, default=get_utc_now, nullable=False)
     updated_at = Column(
-        DateTime, default=get_utc_now, onupdate=get_utc_now, nullable=False
+        UtcDateTime, default=get_utc_now, onupdate=get_utc_now, nullable=False
     )
 
     # Table Relationships
@@ -566,9 +566,9 @@ class Symptom(Base):
     tags = Column(JSON, nullable=True, default=list)
 
     # Audit fields
-    created_at = Column(DateTime, default=get_utc_now, nullable=False)
+    created_at = Column(UtcDateTime, default=get_utc_now, nullable=False)
     updated_at = Column(
-        DateTime, default=get_utc_now, onupdate=get_utc_now, nullable=False
+        UtcDateTime, default=get_utc_now, onupdate=get_utc_now, nullable=False
     )
 
     # Table Relationships
@@ -662,9 +662,9 @@ class SymptomOccurrence(Base):
     notes = Column(Text, nullable=True)
 
     # Audit fields
-    created_at = Column(DateTime, default=get_utc_now, nullable=False)
+    created_at = Column(UtcDateTime, default=get_utc_now, nullable=False)
     updated_at = Column(
-        DateTime, default=get_utc_now, onupdate=get_utc_now, nullable=False
+        UtcDateTime, default=get_utc_now, onupdate=get_utc_now, nullable=False
     )
 
     # Table Relationships
@@ -706,9 +706,9 @@ class BloodDonation(Base):
     notes = Column(Text, nullable=True)
     tags = Column(JSON, nullable=True, default=list)
 
-    created_at = Column(DateTime, default=get_utc_now, nullable=False)
+    created_at = Column(UtcDateTime, default=get_utc_now, nullable=False)
     updated_at = Column(
-        DateTime, default=get_utc_now, onupdate=get_utc_now, nullable=False
+        UtcDateTime, default=get_utc_now, onupdate=get_utc_now, nullable=False
     )
 
     patient = orm_relationship("Patient", back_populates="blood_donations")

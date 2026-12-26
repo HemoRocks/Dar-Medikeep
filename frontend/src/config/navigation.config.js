@@ -238,32 +238,26 @@ export const NAVIGATION_SECTIONS = {
         icon: '📤',
         id: 'export',
       },
-      {
-        nameKey: 'sidebarNav.items.settings',
-        name: 'Settings',
-        path: '/settings',
-        icon: '⚙️',
-        id: 'settings',
-        alwaysVisible: true,
-      },
     ],
   },
 };
 
-// Admin section (conditionally added based on user role)
+const ADMIN_DASHBOARD_ITEM = {
+  nameKey: 'sidebarNav.items.adminDashboard',
+  name: 'Admin Dashboard',
+  path: '/admin',
+  icon: '🔧',
+  id: 'admin-dashboard',
+};
+
+// Admin section (conditionally added on mobile based on user role)
 export const ADMIN_SECTION = {
   titleKey: 'sidebarNav.sections.administration',
   title: 'Administration',
   priority: 6,
   requiresAdmin: true,
   items: [
-    {
-      nameKey: 'sidebarNav.items.adminDashboard',
-      name: 'Admin Dashboard',
-      path: '/admin',
-      icon: '🔧',
-      id: 'admin-dashboard',
-    },
+    ADMIN_DASHBOARD_ITEM,
     {
       nameKey: 'sidebarNav.items.dataModels',
       name: 'Data Models',
@@ -347,7 +341,14 @@ export const getNavigationSections = (viewport, isAdmin = false) => {
 
   // Add admin section if user is admin
   if (isAdmin) {
-    sections.admin = ADMIN_SECTION;
+    if (viewport === 'mobile') {
+      sections.admin = ADMIN_SECTION;
+    } else {
+      sections.tools = {
+        ...sections.tools,
+        items: [...sections.tools.items, ADMIN_DASHBOARD_ITEM],
+      };
+    }
   }
 
   // Apply viewport-specific modifications

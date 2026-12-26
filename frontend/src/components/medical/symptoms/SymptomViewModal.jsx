@@ -35,6 +35,8 @@ import {
 } from '../../../constants/symptomEnums';
 import RecordVisitsTab from '../../shared/RecordVisitsTab';
 import { rememberEditTab } from '../../../utils/editTabHandoff';
+import RecordLinkPanels from '../../shared/RecordLinkPanels';
+import { OWNER_LINK_KINDS } from '../../../constants/injurySymptomLinks';
 import RecordLinkTabButtons from '../../shared/RecordLinkTabButtons';
 import { OCCURRENCE_SEVERITY_LABEL_KEYS } from '../../../utils/medicalFormFields/symptomOccurrence';
 import { usePagination } from '../../../hooks/usePagination';
@@ -247,24 +249,24 @@ const SymptomViewModal = ({
                   </Title>
                   <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
                     <Stack gap="xs">
-                      <Text fw={500} size="sm" c="dimmed">
+                      <FieldLabel>
                         {t('shared:labels.symptomName', 'Symptom Name')}
-                      </Text>
+                      </FieldLabel>
                       <Text size="sm">{symptom.symptom_name}</Text>
                     </Stack>
                     <Stack gap="xs">
-                      <Text fw={500} size="sm" c="dimmed">
+                      <FieldLabel>
                         {t('shared:labels.category', 'Category')}
-                      </Text>
+                      </FieldLabel>
                       <Text size="sm">
                         {symptom.category ||
                           t('shared:labels.notSpecified', 'Not specified')}
                       </Text>
                     </Stack>
                     <Stack gap="xs">
-                      <Text fw={500} size="sm" c="dimmed">
+                      <FieldLabel>
                         {t('shared:fields.status', 'Status')}
-                      </Text>
+                      </FieldLabel>
                       <div>
                         <Badge
                           color={SYMPTOM_STATUS_COLORS[symptom.status]}
@@ -276,9 +278,7 @@ const SymptomViewModal = ({
                       </div>
                     </Stack>
                     <Stack gap="xs">
-                      <Text fw={500} size="sm" c="dimmed">
-                        {t('shared:labels.type', 'Type')}
-                      </Text>
+                      <FieldLabel>{t('shared:labels.type', 'Type')}</FieldLabel>
                       <div>
                         <Badge
                           color={symptom.is_chronic ? 'violet' : 'blue'}
@@ -301,9 +301,9 @@ const SymptomViewModal = ({
                   </Title>
                   <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
                     <Stack gap="xs">
-                      <Text fw={500} size="sm" c="dimmed">
+                      <FieldLabel>
                         {t('symptoms.first', 'First Occurrence')}
-                      </Text>
+                      </FieldLabel>
                       <Text size="sm">
                         {firstOccurrenceDate
                           ? formatDate(firstOccurrenceDate)
@@ -314,9 +314,9 @@ const SymptomViewModal = ({
                       </Text>
                     </Stack>
                     <Stack gap="xs">
-                      <Text fw={500} size="sm" c="dimmed">
+                      <FieldLabel>
                         {t('symptoms.last', 'Last Occurrence')}
-                      </Text>
+                      </FieldLabel>
                       <Text
                         size="sm"
                         c={lastOccurrenceDate ? 'inherit' : 'dimmed'}
@@ -330,12 +330,12 @@ const SymptomViewModal = ({
                       </Text>
                     </Stack>
                     <Stack gap="xs">
-                      <Text fw={500} size="sm" c="dimmed">
+                      <FieldLabel>
                         {t(
                           'symptoms.viewModal.totalEpisodes',
                           'Total Episodes'
                         )}
-                      </Text>
+                      </FieldLabel>
                       <Text size="sm" fw={500} c="blue">
                         {totalOccurrences}{' '}
                         {totalOccurrences === 1
@@ -529,6 +529,17 @@ const SymptomViewModal = ({
               </Stack>
             </Box>
           </Tabs.Panel>
+
+          {/* Linked record tabs */}
+          <RecordLinkPanels
+            kinds={OWNER_LINK_KINDS.symptoms}
+            recordPath="symptoms"
+            record="symptom"
+            recordId={symptom.id}
+            activeTab={activeTab}
+            isViewMode
+            navigate={navigate}
+          />
 
           {/* Visits Tab */}
           <Tabs.Panel value="visits">

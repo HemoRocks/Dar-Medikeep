@@ -21,6 +21,7 @@ import StatusBadge from '../StatusBadge';
 import { ClickableTagBadge } from '../../common/ClickableTagBadge';
 import { useTagColors } from '../../../hooks/useTagColors';
 import RecordVisitsCard from '../../shared/RecordVisitsCard';
+import RecordLinkCard from '../../shared/RecordLinkCard';
 import LabResultLinkTabButtons from './LabResultLinkTabs';
 import LabResultRecordLinksCard from './LabResultRecordLinksCard';
 import DocumentManagerWithProgress from '../../shared/DocumentManagerWithProgress';
@@ -29,6 +30,7 @@ import logger from '../../../services/logger';
 import { useDateFormat } from '../../../hooks/useDateFormat';
 import { rememberEditTab } from '../../../utils/editTabHandoff';
 import { listCountState } from '../../../utils/linkCountStore';
+import FieldLabel from '../../shared/FieldLabel';
 import ViewModalFooter from '../../shared/ViewModalFooter';
 import NotesView from '../../shared/NotesView';
 import DetailModal from '../../../family/DetailModal'; // FAMILY (G4): side pane on wide screens
@@ -235,7 +237,7 @@ const LabResultViewModal = ({
                         </Title>
                         <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
                           <Stack gap="xs">
-                            <Text fw={600} size="sm" c="dimmed">
+                            <FieldLabel>
                               {t('shared:labels.category', 'Category')}
                             </Text>
                             <Text
@@ -249,9 +251,9 @@ const LabResultViewModal = ({
                             </Text>
                           </Stack>
                           <Stack gap="xs">
-                            <Text fw={600} size="sm" c="dimmed">
+                            <FieldLabel>
                               {t('shared:labels.facility', 'Facility')}
-                            </Text>
+                            </FieldLabel>
                             <Text c={labResult.facility ? 'inherit' : 'dimmed'}>
                               {labResult.facility ||
                                 t(
@@ -261,9 +263,9 @@ const LabResultViewModal = ({
                             </Text>
                           </Stack>
                           <Stack gap="xs">
-                            <Text fw={600} size="sm" c="dimmed">
+                            <FieldLabel>
                               {t('shared:labels.orderedDate', 'Ordered Date')}
-                            </Text>
+                            </FieldLabel>
                             <Text>{formatDate(labResult.ordered_date)}</Text>
                           </Stack>
                           <Stack gap="xs">
@@ -287,9 +289,9 @@ const LabResultViewModal = ({
                             </Text>
                           </Stack>
                           <Stack gap="xs">
-                            <Text fw={600} size="sm" c="dimmed">
+                            <FieldLabel>
                               {t('shared:fields.status', 'Status')}
-                            </Text>
+                            </FieldLabel>
                             <StatusBadge status={labResult.status} />
                           </Stack>
                         </SimpleGrid>
@@ -303,7 +305,7 @@ const LabResultViewModal = ({
                         </Title>
                         <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
                           <Stack gap="xs">
-                            <Text fw={600} size="sm" c="dimmed">
+                            <FieldLabel>
                               {t('shared:labels.doctor', 'Doctor')}
                             </Text>
                             <Text
@@ -322,9 +324,9 @@ const LabResultViewModal = ({
                           </Stack>
                           {practitioner?.specialty && (
                             <Stack gap="xs">
-                              <Text fw={600} size="sm" c="dimmed">
+                              <FieldLabel>
                                 {t('shared:labels.specialty', 'Specialty')}
-                              </Text>
+                              </FieldLabel>
                               <Text>{practitioner.specialty}</Text>
                             </Stack>
                           )}
@@ -344,9 +346,9 @@ const LabResultViewModal = ({
                         </Title>
                         <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
                           <Stack gap="xs">
-                            <Text fw={600} size="sm" c="dimmed">
+                            <FieldLabel>
                               {t('shared:fields.testCode', 'Test Code')}
-                            </Text>
+                            </FieldLabel>
                             <Text>
                               {labResult.test_code ||
                                 t(
@@ -356,9 +358,9 @@ const LabResultViewModal = ({
                             </Text>
                           </Stack>
                           <Stack gap="xs">
-                            <Text fw={600} size="sm" c="dimmed">
+                            <FieldLabel>
                               {t('shared:labels.category', 'Category')}
-                            </Text>
+                            </FieldLabel>
                             <Text>
                               {labResult.test_category ||
                                 t(
@@ -385,9 +387,9 @@ const LabResultViewModal = ({
                             </Text>
                           </Stack>
                           <Stack gap="xs">
-                            <Text fw={600} size="sm" c="dimmed">
+                            <FieldLabel>
                               {t('shared:labels.facility', 'Facility')}
-                            </Text>
+                            </FieldLabel>
                             <Text c={labResult.facility ? 'inherit' : 'dimmed'}>
                               {labResult.facility ||
                                 t(
@@ -409,15 +411,15 @@ const LabResultViewModal = ({
                         </Title>
                         <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
                           <Stack gap="xs">
-                            <Text fw={600} size="sm" c="dimmed">
+                            <FieldLabel>
                               {t('shared:fields.status', 'Status')}
-                            </Text>
+                            </FieldLabel>
                             <StatusBadge status={labResult.status} />
                           </Stack>
                           <Stack gap="xs">
-                            <Text fw={600} size="sm" c="dimmed">
+                            <FieldLabel>
                               {t('shared:labels.labResult', 'Lab Result')}
-                            </Text>
+                            </FieldLabel>
                             {labResult.labs_result ? (
                               <StatusBadge status={labResult.labs_result} />
                             ) : (
@@ -430,9 +432,9 @@ const LabResultViewModal = ({
                             )}
                           </Stack>
                           <Stack gap="xs">
-                            <Text fw={600} size="sm" c="dimmed">
+                            <FieldLabel>
                               {t('shared:labels.orderedDate', 'Ordered Date')}
-                            </Text>
+                            </FieldLabel>
                             <Text>{formatDate(labResult.ordered_date)}</Text>
                           </Stack>
                           <Stack gap="xs">
@@ -507,9 +509,9 @@ const LabResultViewModal = ({
                         </Title>
                         <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
                           <Stack gap="xs">
-                            <Text fw={600} size="sm" c="dimmed">
+                            <FieldLabel>
                               {t('shared:labels.doctor', 'Doctor')}
-                            </Text>
+                            </FieldLabel>
                             <Text
                               c={
                                 labResult.practitioner_id ? 'inherit' : 'dimmed'
@@ -526,9 +528,9 @@ const LabResultViewModal = ({
                           </Stack>
                           {practitioner?.specialty && (
                             <Stack gap="xs">
-                              <Text fw={600} size="sm" c="dimmed">
+                              <FieldLabel>
                                 {t('shared:labels.specialty', 'Specialty')}
-                              </Text>
+                              </FieldLabel>
                               <Text>{practitioner.specialty}</Text>
                             </Stack>
                           )}
@@ -625,6 +627,21 @@ const LabResultViewModal = ({
                     key={`procedures-${labResult.id}`}
                     linkKey="procedures"
                     labResultId={labResult.id}
+                    isViewMode
+                    navigate={navigate}
+                  />
+                )}
+              </Box>
+            </Tabs.Panel>
+
+            <Tabs.Panel value="rel-imaging-studies">
+              <Box mt="md">
+                {activeTab === 'rel-imaging-studies' && (
+                  <RecordLinkCard
+                    key={`imaging-studies-${labResult.id}`}
+                    kind="imagingStudies"
+                    recordPath="lab-results"
+                    recordId={labResult.id}
                     isViewMode
                     navigate={navigate}
                   />

@@ -32,6 +32,8 @@ import { ClickableTagBadge } from '../../common/ClickableTagBadge';
 import DocumentManagerWithProgress from '../../shared/DocumentManagerWithProgress';
 import MedicationTreatmentsList from './MedicationTreatmentsList';
 import RecordLinkCard from '../../shared/RecordLinkCard';
+import RecordLinkPanels from '../../shared/RecordLinkPanels';
+import { RECORD_OWNER_KINDS } from '../../../constants/injurySymptomLinks';
 import RecordLinkTabButtons from '../../shared/RecordLinkTabButtons';
 import logger from '../../../services/logger';
 import RecordVisitsTab from '../../shared/RecordVisitsTab';
@@ -192,18 +194,18 @@ const MedicationViewModal = ({
                   </Title>
                   <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
                     <Stack gap="xs">
-                      <Text fw={500} size="sm" c="dimmed">
+                      <FieldLabel>
                         {t('shared:labels.medicationName', 'Medication Name')}
-                      </Text>
+                      </FieldLabel>
                       <Text size="sm">{medication.medication_name}</Text>
                     </Stack>
                     <Stack gap="xs">
-                      <Text fw={500} size="sm" c="dimmed">
+                      <FieldLabel>
                         {t(
                           'medications.modal.labels.alternativeName',
                           'Alternative Name'
                         )}
-                      </Text>
+                      </FieldLabel>
                       <Text
                         size="sm"
                         c={medication.alternative_name ? 'inherit' : 'dimmed'}
@@ -213,12 +215,12 @@ const MedicationViewModal = ({
                       </Text>
                     </Stack>
                     <Stack gap="xs">
-                      <Text fw={500} size="sm" c="dimmed">
+                      <FieldLabel>
                         {t(
                           'medications.modal.labels.purposeIndication',
                           'Purpose/Indication'
                         )}
-                      </Text>
+                      </FieldLabel>
                       <Text
                         size="sm"
                         c={medication.indication ? 'inherit' : 'dimmed'}
@@ -227,17 +229,17 @@ const MedicationViewModal = ({
                       </Text>
                     </Stack>
                     <Stack gap="xs">
-                      <Text fw={500} size="sm" c="dimmed">
+                      <FieldLabel>
                         {t('shared:fields.status', 'Status')}
-                      </Text>
+                      </FieldLabel>
                       <div>
                         <StatusBadge status={medication.status} />
                       </div>
                     </Stack>
                     <Stack gap="xs">
-                      <Text fw={500} size="sm" c="dimmed">
+                      <FieldLabel>
                         {t('shared:labels.medicationType', 'Medication Type')}
-                      </Text>
+                      </FieldLabel>
                       <Text
                         size="sm"
                         c={medication.medication_type ? 'inherit' : 'dimmed'}
@@ -256,9 +258,9 @@ const MedicationViewModal = ({
                   </Title>
                   <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
                     <Stack gap="xs">
-                      <Text fw={500} size="sm" c="dimmed">
+                      <FieldLabel>
                         {t('shared:labels.startDate', 'Start Date')}
-                      </Text>
+                      </FieldLabel>
                       <Text
                         size="sm"
                         c={
@@ -273,9 +275,9 @@ const MedicationViewModal = ({
                       </Text>
                     </Stack>
                     <Stack gap="xs">
-                      <Text fw={500} size="sm" c="dimmed">
+                      <FieldLabel>
                         {t('shared:labels.endDate', 'End Date')}
-                      </Text>
+                      </FieldLabel>
                       <Text
                         size="sm"
                         c={
@@ -300,9 +302,9 @@ const MedicationViewModal = ({
                   </Title>
                   <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
                     <Stack gap="xs">
-                      <Text fw={500} size="sm" c="dimmed">
+                      <FieldLabel>
                         {t('medications.fields.prescriber', 'Prescriber')}
-                      </Text>
+                      </FieldLabel>
                       <Text
                         size="sm"
                         c={practitionerDisplay ? 'inherit' : 'dimmed'}
@@ -312,9 +314,9 @@ const MedicationViewModal = ({
                       </Text>
                     </Stack>
                     <Stack gap="xs">
-                      <Text fw={500} size="sm" c="dimmed">
+                      <FieldLabel>
                         {t('shared:fields.pharmacy', 'Pharmacy')}
-                      </Text>
+                      </FieldLabel>
                       <Text
                         size="sm"
                         c={medication.pharmacy ? 'inherit' : 'dimmed'}
@@ -384,9 +386,9 @@ const MedicationViewModal = ({
                   </Title>
                   <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
                     <Stack gap="xs">
-                      <Text fw={500} size="sm" c="dimmed">
+                      <FieldLabel>
                         {t('shared:labels.dosage', 'Dosage')}
-                      </Text>
+                      </FieldLabel>
                       <Text
                         size="sm"
                         c={medication.dosage ? 'inherit' : 'dimmed'}
@@ -396,9 +398,9 @@ const MedicationViewModal = ({
                       </Text>
                     </Stack>
                     <Stack gap="xs">
-                      <Text fw={500} size="sm" c="dimmed">
+                      <FieldLabel>
                         {t('shared:fields.frequency', 'Frequency')}
-                      </Text>
+                      </FieldLabel>
                       <Text
                         size="sm"
                         c={medication.frequency ? 'inherit' : 'dimmed'}
@@ -408,9 +410,9 @@ const MedicationViewModal = ({
                       </Text>
                     </Stack>
                     <Stack gap="xs">
-                      <Text fw={500} size="sm" c="dimmed">
+                      <FieldLabel>
                         {t('shared:labels.route', 'Route')}
-                      </Text>
+                      </FieldLabel>
                       <Text
                         size="sm"
                         c={medication.route ? 'inherit' : 'dimmed'}
@@ -420,9 +422,9 @@ const MedicationViewModal = ({
                       </Text>
                     </Stack>
                     <Stack gap="xs">
-                      <Text fw={500} size="sm" c="dimmed">
+                      <FieldLabel>
                         {t('medications.modal.labels.form', 'Form')}
-                      </Text>
+                      </FieldLabel>
                       <Text
                         size="sm"
                         c={medication.form ? 'inherit' : 'dimmed'}
@@ -439,20 +441,20 @@ const MedicationViewModal = ({
                   <Title order={4} mb="sm">Refill Information</Title>
                   <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
                     <Stack gap="xs">
-                      <Text fw={500} size="sm" c="dimmed">Quantity</Text>
+                      <FieldLabel>Quantity</FieldLabel>
                       <Text c={medication.quantity ? 'inherit' : 'dimmed'}>
                         {medication.quantity || 'Not specified'}
                       </Text>
                     </Stack>
                     <Stack gap="xs">
-                      <Text fw={500} size="sm" c="dimmed">Refills Remaining</Text>
+                      <FieldLabel>Refills Remaining</FieldLabel>
                       <Text c={medication.refills !== undefined ? 'inherit' : 'dimmed'}>
                         {medication.refills !== undefined ? medication.refills : 'Not specified'}
                       </Text>
                     </Stack>
                     {medication.last_refill_date && (
                       <Stack gap="xs">
-                        <Text fw={500} size="sm" c="dimmed">Last Refill Date</Text>
+                        <FieldLabel>Last Refill Date</FieldLabel>
                         <Text>{formatDate(medication.last_refill_date)}</Text>
                       </Stack>
                     )}
@@ -499,12 +501,12 @@ const MedicationViewModal = ({
                     </Stack>
                   )}
                   <div>
-                    <Text fw={500} size="sm" c="dimmed" mb="xs">
+                    <FieldLabel mb="xs">
                       {t(
                         'medical:medications.reminders.times.label',
                         'Reminder times'
                       )}
-                    </Text>
+                    </FieldLabel>
                     <Group gap="xs">
                       {medication.reminder_times.map(time => (
                         <Badge key={time} variant="outline" color="blue">
@@ -516,12 +518,12 @@ const MedicationViewModal = ({
                   {Array.isArray(medication.reminder_days) &&
                     medication.reminder_days.length > 0 && (
                       <div>
-                        <Text fw={500} size="sm" c="dimmed" mb="xs">
+                        <FieldLabel mb="xs">
                           {t(
                             'medical:medications.reminders.days.label',
                             'Reminder days'
                           )}
-                        </Text>
+                        </FieldLabel>
                         <Group gap="xs">
                           {medication.reminder_days.map(day => (
                             <Badge key={day} variant="outline" color="blue">
@@ -544,12 +546,12 @@ const MedicationViewModal = ({
                     )}
                   {medication.reminder_message && (
                     <div>
-                      <Text fw={500} size="sm" c="dimmed" mb="xs">
+                      <FieldLabel mb="xs">
                         {t(
                           'medical:medications.reminders.message.label',
                           'Custom reminder message'
                         )}
-                      </Text>
+                      </FieldLabel>
                       <Text size="sm">{medication.reminder_message}</Text>
                     </div>
                   )}
@@ -608,6 +610,17 @@ const MedicationViewModal = ({
               )}
             </Box>
           </Tabs.Panel>
+
+          {/* Injuries and Symptoms Tabs */}
+          <RecordLinkPanels
+            kinds={RECORD_OWNER_KINDS.medications}
+            recordPath="medications"
+            record="medication"
+            recordId={medication.id}
+            activeTab={activeTab}
+            isViewMode
+            navigate={navigate}
+          />
 
           {/* Notes Tab */}
           <Tabs.Panel value="notes">

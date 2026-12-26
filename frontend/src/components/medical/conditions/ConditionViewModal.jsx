@@ -23,6 +23,8 @@ import StatusBadge from '../StatusBadge';
 import { ClickableTagBadge } from '../../common/ClickableTagBadge';
 import DocumentManagerWithProgress from '../../shared/DocumentManagerWithProgress';
 import RecordLinkCard from '../../shared/RecordLinkCard';
+import RecordLinkPanels from '../../shared/RecordLinkPanels';
+import { RECORD_OWNER_KINDS } from '../../../constants/injurySymptomLinks';
 import RecordLinkTabButtons from '../../shared/RecordLinkTabButtons';
 import RecordVisitsTab from '../../shared/RecordVisitsTab';
 import { rememberEditTab } from '../../../utils/editTabHandoff';
@@ -203,9 +205,9 @@ const ConditionViewModal = ({
                   </Title>
                   <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
                     <Stack gap="xs">
-                      <Text fw={500} size="sm" c="dimmed">
+                      <FieldLabel>
                         {t('shared:labels.diagnosis', 'Diagnosis')}
-                      </Text>
+                      </FieldLabel>
                       <Text
                         size="sm"
                         c={condition.diagnosis ? 'inherit' : 'dimmed'}
@@ -215,9 +217,9 @@ const ConditionViewModal = ({
                       </Text>
                     </Stack>
                     <Stack gap="xs">
-                      <Text fw={500} size="sm" c="dimmed">
+                      <FieldLabel>
                         {t('shared:fields.conditionName', 'Condition Name')}
-                      </Text>
+                      </FieldLabel>
                       <Text
                         size="sm"
                         c={condition.condition_name ? 'inherit' : 'dimmed'}
@@ -227,9 +229,9 @@ const ConditionViewModal = ({
                       </Text>
                     </Stack>
                     <Stack gap="xs">
-                      <Text fw={500} size="sm" c="dimmed">
+                      <FieldLabel>
                         {t('shared:fields.severity', 'Severity')}
-                      </Text>
+                      </FieldLabel>
                       <Badge
                         color={
                           condition.severity
@@ -244,9 +246,9 @@ const ConditionViewModal = ({
                       </Badge>
                     </Stack>
                     <Stack gap="xs">
-                      <Text fw={500} size="sm" c="dimmed">
+                      <FieldLabel>
                         {t('shared:fields.status', 'Status')}
-                      </Text>
+                      </FieldLabel>
                       <StatusBadge status={condition.status} />
                     </Stack>
                   </SimpleGrid>
@@ -259,9 +261,9 @@ const ConditionViewModal = ({
                   </Title>
                   <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
                     <Stack gap="xs">
-                      <Text fw={500} size="sm" c="dimmed">
+                      <FieldLabel>
                         {t('conditions.modal.labels.onsetDate', 'Onset Date')}
-                      </Text>
+                      </FieldLabel>
                       <Text
                         size="sm"
                         c={condition.onset_date ? 'inherit' : 'dimmed'}
@@ -272,9 +274,9 @@ const ConditionViewModal = ({
                       </Text>
                     </Stack>
                     <Stack gap="xs">
-                      <Text fw={500} size="sm" c="dimmed">
+                      <FieldLabel>
                         {t('conditions.modal.labels.endDate', 'End Date')}
-                      </Text>
+                      </FieldLabel>
                       <Text
                         size="sm"
                         c={condition.end_date ? 'inherit' : 'dimmed'}
@@ -286,9 +288,9 @@ const ConditionViewModal = ({
                     </Stack>
                     {condition.onset_date && (
                       <Stack gap="xs">
-                        <Text fw={500} size="sm" c="dimmed">
+                        <FieldLabel>
                           {t('shared:labels.duration', 'Duration')}
-                        </Text>
+                        </FieldLabel>
                         <Text size="sm">
                           {getConditionDuration(
                             condition.onset_date,
@@ -370,9 +372,9 @@ const ConditionViewModal = ({
                   </Title>
                   <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
                     <Stack gap="xs">
-                      <Text fw={500} size="sm" c="dimmed">
+                      <FieldLabel>
                         {t('shared:fields.icd10Code', 'ICD-10 Code')}
-                      </Text>
+                      </FieldLabel>
                       <Text
                         size="sm"
                         c={condition.icd10_code ? 'inherit' : 'dimmed'}
@@ -382,9 +384,9 @@ const ConditionViewModal = ({
                       </Text>
                     </Stack>
                     <Stack gap="xs">
-                      <Text fw={500} size="sm" c="dimmed">
+                      <FieldLabel>
                         {t('shared:fields.snomedCode', 'SNOMED Code')}
-                      </Text>
+                      </FieldLabel>
                       <Text
                         size="sm"
                         c={condition.snomed_code ? 'inherit' : 'dimmed'}
@@ -394,9 +396,9 @@ const ConditionViewModal = ({
                       </Text>
                     </Stack>
                     <Stack gap="xs" style={{ gridColumn: '1 / -1' }}>
-                      <Text fw={500} size="sm" c="dimmed">
+                      <FieldLabel>
                         {t('shared:fields.codeDescription', 'Code Description')}
-                      </Text>
+                      </FieldLabel>
                       <Text
                         size="sm"
                         c={condition.code_description ? 'inherit' : 'dimmed'}
@@ -424,6 +426,17 @@ const ConditionViewModal = ({
               )}
             </Box>
           </Tabs.Panel>
+
+          {/* Injuries and Symptoms Tabs */}
+          <RecordLinkPanels
+            kinds={RECORD_OWNER_KINDS.conditions}
+            recordPath="conditions"
+            record="condition"
+            recordId={condition.id}
+            activeTab={activeTab}
+            isViewMode
+            navigate={navigate}
+          />
 
           {/* Notes Tab */}
           <Tabs.Panel value="notes">

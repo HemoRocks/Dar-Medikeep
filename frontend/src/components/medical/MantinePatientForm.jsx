@@ -341,7 +341,7 @@ const MantinePatientForm = ({
                     'height',
                     unitSystem
                   );
-                  handleNumberChange('height')(convertedValue);
+                  handleNumberChange('height')(convertedValue || '');
                 }}
                 disabled={saving}
                 description={labels.heightLong}
@@ -368,7 +368,7 @@ const MantinePatientForm = ({
                     'weight',
                     unitSystem
                   );
-                  handleNumberChange('weight')(convertedValue);
+                  handleNumberChange('weight')(convertedValue || '');
                 }}
                 disabled={saving}
                 description={labels.weightLong}

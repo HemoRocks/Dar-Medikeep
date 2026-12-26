@@ -25,6 +25,7 @@ import ConvertToImagingModal from '../medical/imaging/ConvertToImagingModal';
 import { linkPaperlessDocument } from '../../services/api/paperlessApi';
 import { linkPapraDocument } from '../../services/api/papraApi.jsx';
 import logger from '../../services/logger';
+import { reloadLinkCounts } from '../../utils/linkCountStore';
 
 // Separate component to properly handle React Hooks
 const DocumentManagerContent = ({

@@ -8,6 +8,8 @@ Each function takes event data and returns a (title, message) tuple.
 from datetime import datetime
 from typing import Dict, Tuple
 
+from app.core.utils.datetime_utils import get_utc_now
+
 
 def backup_completed_template(data: Dict) -> Tuple[str, str]:
     """
@@ -233,7 +235,9 @@ def password_changed_template(data: Dict) -> Tuple[str, str]:
     Returns:
         Tuple of (title, message) for the notification
     """
-    change_time = data.get("change_time", datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
+    change_time = data.get(
+        "change_time", get_utc_now().strftime("%Y-%m-%d %H:%M:%S UTC")
+    )
 
     return (
         "Password Changed",
@@ -246,7 +250,7 @@ def _event_time(data: Dict) -> str:
     try:
         return datetime.fromisoformat(occurred_at).strftime("%Y-%m-%d %H:%M:%S UTC")
     except (TypeError, ValueError):
-        return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        return get_utc_now().strftime("%Y-%m-%d %H:%M:%S UTC")
 
 
 _NOT_YOU = "If this was not you, change your password and contact your administrator."

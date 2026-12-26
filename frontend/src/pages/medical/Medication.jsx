@@ -54,6 +54,11 @@ import { useFormSubmissionWithUploads } from '../../hooks/useFormSubmissionWithU
 import logger from '../../services/logger';
 import { usePatientPermissions } from '../../hooks/usePatientPermissions';
 import { linkPendingVisitsOrWarn } from '../../utils/recordVisitLinks';
+import {
+  linkPendingRecordLinksOrWarn,
+  pendingByKind,
+} from '../../utils/pendingRecordLinks';
+import { RECORD_OWNER_KINDS } from '../../constants/injurySymptomLinks';
 import { linkPendingLabResultsOrWarn } from '../../utils/recordLabResultLinks';
 import { linkPendingMedicationConditionsOrWarn } from '../../utils/medicationConditionLinks';
 import {
@@ -219,6 +224,8 @@ const Medication = () => {
     ...INITIAL_MEDICATION_FORM_DATA,
     pending_condition_links: [],
     pending_visit_links: [],
+    pending_injury_links: [],
+    pending_symptom_links: [],
     pending_lab_result_links: [],
   });
 
@@ -277,6 +284,8 @@ const Medication = () => {
       ...INITIAL_MEDICATION_FORM_DATA,
       pending_condition_links: [],
       pending_visit_links: [],
+      pending_injury_links: [],
+      pending_symptom_links: [],
       pending_lab_result_links: [],
     });
     setEditingMedication(null);
@@ -402,6 +411,11 @@ const Medication = () => {
         // Link what was chosen in the Add form now that the record exists
         if (success && resultId && !editingMedication) {
           await Promise.allSettled([
+            linkPendingRecordLinksOrWarn(
+              'medications',
+              resultId,
+              pendingByKind(formData, RECORD_OWNER_KINDS.medications)
+            ),
             linkPendingVisitsOrWarn(
               'medications',
               resultId,

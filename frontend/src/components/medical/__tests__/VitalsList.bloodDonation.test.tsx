@@ -1,12 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { fireEvent, screen } from '@testing-library/react';
 import render from '../../../test-utils/render';
 import VitalsList from '../VitalsList';
-
-vi.mock('../../../family/confirmDialog', () => ({
-  default: vi.fn(() => Promise.resolve(true)),
-}));
-import confirmDialog from '../../../family/confirmDialog';
 
 vi.mock('../../../contexts/UserPreferencesContext', async importOriginal => ({
   ...(await importOriginal<
@@ -97,17 +92,15 @@ describe('VitalsList readings from a blood donation', () => {
     expect(onDelete).not.toHaveBeenCalled();
   });
 
-  it('still deletes a reading entered by hand', async () => {
-    confirmDialog.mockResolvedValueOnce(true);
+  it('still deletes a reading entered by hand', () => {
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
     const { onDelete } = renderList([manualReading]);
 
     const deleteButton = screen.getByTitle('Delete vitals');
     fireEvent.click(deleteButton);
 
     expect(deleteButton).not.toHaveAttribute('data-disabled');
-    await waitFor(() =>
-      expect(onDelete).toHaveBeenCalledWith(manualReading.id)
-    );
+    expect(onDelete).toHaveBeenCalledWith(manualReading.id);
   });
 
   it('shows the blood pressure value a donation recorded alone', () => {

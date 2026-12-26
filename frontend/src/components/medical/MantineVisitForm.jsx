@@ -413,6 +413,7 @@ const MantineVisitForm = ({
                 activeTab={activeTab}
                 visitId={editingVisit?.id}
                 patientId={patientId}
+                visitForm={formData}
                 pendingLinks={formData.pending_links}
                 onPendingChange={next =>
                   onInputChange({

@@ -55,6 +55,12 @@ import { notifySuccess, notifyError } from '../../utils/notifyTranslated';
 import RecordVisitsTab from '../shared/RecordVisitsTab';
 import { getRememberedEditTab } from '../../utils/editTabHandoff';
 import RecordLinkCard from '../shared/RecordLinkCard';
+import RecordLinkPanels from '../shared/RecordLinkPanels';
+import { RECORD_OWNER_KINDS } from '../../constants/injurySymptomLinks';
+import {
+  PENDING_LINK_FIELDS,
+  pendingByKind,
+} from '../../utils/pendingRecordLinks';
 import RecordLinkTabButtons from '../shared/RecordLinkTabButtons';
 import { useSubDialog } from '../../contexts/SubDialogContext';
 import FormErrorPopup from '../shared/FormErrorPopup';
@@ -621,6 +627,7 @@ const MantineMedicationForm = ({
                     visits: formData.pending_visit_links,
                     labResults: formData.pending_lab_result_links,
                     conditions: formData.pending_condition_links,
+                    ...pendingByKind(formData, RECORD_OWNER_KINDS.medications),
                   }}
                   activeTab={activeTab}
                   onSelectTab={setActiveTab}
@@ -678,6 +685,7 @@ const MantineMedicationForm = ({
                   {activeTab === 'conditions' && (
                     <RecordLinkCard
                       kind="conditions"
+                      parentForm={formData}
                       recordPath="medications"
                       recordId={editingMedication?.id}
                       description={linkPanelDescription(
@@ -834,6 +842,7 @@ const MantineMedicationForm = ({
                   {activeTab === 'visits' && (
                     <RecordVisitsTab
                       recordType="medications"
+                      parentForm={formData}
                       recordId={editingMedication?.id}
                       description={linkPanelDescription('visits', 'medication')}
                       patientId={patientId}
@@ -857,6 +866,7 @@ const MantineMedicationForm = ({
                   {activeTab === 'labResults' && (
                     <RecordLinkCard
                       kind="labResults"
+                      parentForm={formData}
                       recordPath="medications"
                       recordId={editingMedication?.id}
                       description={linkPanelDescription(
@@ -878,6 +888,29 @@ const MantineMedicationForm = ({
                   )}
                 </Box>
               </Tabs.Panel>
+            )}
+
+            {/* Injuries and Symptoms Tabs (not offered in a sub-dialog: nesting stays one level deep) */}
+            {!subDialog && (
+              <RecordLinkPanels
+                parentForm={formData}
+                kinds={RECORD_OWNER_KINDS.medications}
+                recordPath="medications"
+                record="medication"
+                recordId={editingMedication?.id}
+                activeTab={activeTab}
+                patientId={patientId}
+                pendingLinks={pendingByKind(
+                  formData,
+                  RECORD_OWNER_KINDS.medications
+                )}
+                onPendingChange={(kind, next) =>
+                  onInputChange({
+                    target: { name: PENDING_LINK_FIELDS[kind], value: next },
+                  })
+                }
+                navigate={navigate}
+              />
             )}
 
             {/* Notes Tab */}

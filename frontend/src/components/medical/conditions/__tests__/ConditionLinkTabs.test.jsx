@@ -104,6 +104,8 @@ vi.mock('../../../shared/RecordLinkCard', () => ({
 const MEDS = 'shared:categories.medications';
 const LABS = 'shared:tabs.labResults';
 const IMAGING = 'shared:categories.imaging_studies';
+const INJURIES = 'shared:categories.injuries';
+const SYMPTOMS = 'shared:categories.symptoms';
 const tab = (name, count) =>
   new RegExp(
     `^${name}${count === undefined ? '( \\(\\d+\\))?' : ` \\(${count}\\)`}$`
@@ -135,10 +137,6 @@ const formProps = (extra = {}, formData = {}) => ({
 
 const link = [{ entityId: 3, relevanceNote: 'n', purpose: null }];
 
-// FAMILY: the Link menu must be visible without waiting for a CSS transition in jsdom.
-const renderAddForm = () =>
-  render(<ConditionFormWrapper {...formProps()} />, { mantineEnv: 'test' });
-
 const openMenu = async user =>
   user.click(screen.getByRole('button', { name: 'common:buttons.link' }));
 
@@ -149,8 +147,8 @@ beforeEach(() => {
 });
 
 describe('Condition Add form - link tabs (#1128)', () => {
-  it('shows no link tabs until a link is added, with a Link menu for all four', async () => {
-    renderAddForm();
+  it('shows no link tabs until a link is added, with a Link menu for all of them', async () => {
+    render(<ConditionFormWrapper {...formProps()} />);
     for (const name of [MEDS_TAB, LABS_TAB, VISITS_TAB]) {
       expect(screen.queryByRole('tab', { name })).toBeNull();
     }
@@ -158,11 +156,11 @@ describe('Condition Add form - link tabs (#1128)', () => {
     await openMenu(user);
     expect(
       (await screen.findAllByRole('menuitem')).map(item => item.textContent)
-    ).toEqual([MEDS, LABS, 'Visits', IMAGING]);
+    ).toEqual([MEDS, LABS, 'Visits', IMAGING, INJURIES, SYMPTOMS]);
   });
 
   it('picking Medications from the Link menu shows its tab and opens the card', async () => {
-    renderAddForm();
+    render(<ConditionFormWrapper {...formProps()} />);
     const user = userEvent.setup();
     await openMenu(user);
     await user.click(await screen.findByRole('menuitem', { name: MEDS }));
@@ -177,7 +175,7 @@ describe('Condition Add form - link tabs (#1128)', () => {
   });
 
   it('a type picked from the menu goes back into it if it is left with no links', async () => {
-    renderAddForm();
+    render(<ConditionFormWrapper {...formProps()} />);
     const user = userEvent.setup();
     await openMenu(user);
     await user.click(await screen.findByRole('menuitem', { name: LABS }));
@@ -193,7 +191,7 @@ describe('Condition Add form - link tabs (#1128)', () => {
       (await screen.findAllByRole('menuitem', { hidden: true })).map(
         item => item.textContent
       )
-    ).toEqual([MEDS, LABS, 'Visits', IMAGING]);
+    ).toEqual([MEDS, LABS, 'Visits', IMAGING, INJURIES, SYMPTOMS]);
   });
 
   it.each([
@@ -268,22 +266,19 @@ describe('Condition Add form - link tabs (#1128)', () => {
     ).toBeInTheDocument();
   });
 
-  it('keeps all three tabs, and no Link menu, when editing a saved condition', async () => {
+  it('shows only the types with links when editing a saved condition, with a Link menu for the rest', async () => {
     api.getConditionMedicationLinks.mockResolvedValue([{ id: 1 }, { id: 2 }]);
     render(
       <ConditionFormWrapper
         {...formProps({ editingCondition: { id: 42, diagnosis: 'x' } })}
       />
     );
-    for (const name of [MEDS_TAB, LABS_TAB, VISITS_TAB]) {
-      expect(screen.getByRole('tab', { name })).toBeInTheDocument();
-    }
-    expect(
-      screen.queryByRole('button', { name: 'common:buttons.link' })
-    ).toBeNull();
     expect(
       await screen.findByRole('tab', { name: `${MEDS} (2)` })
     ).toBeInTheDocument();
+    for (const name of [LABS_TAB, VISITS_TAB]) {
+      expect(screen.queryByRole('tab', { name })).toBeNull();
+    }
 
     const user = userEvent.setup();
     await user.click(screen.getByRole('tab', { name: MEDS_TAB }));
@@ -291,7 +286,10 @@ describe('Condition Add form - link tabs (#1128)', () => {
       'data-condition-id',
       '42'
     );
-    await user.click(screen.getByRole('tab', { name: LABS_TAB }));
+    await openMenu(user);
+    await user.click(
+      await screen.findByRole('menuitem', { name: LABS, hidden: true })
+    );
     const labs = await screen.findByTestId('record-lab-results');
     expect(labs).toHaveAttribute('data-record-path', 'conditions');
     expect(labs).toHaveAttribute('data-record-id', '42');

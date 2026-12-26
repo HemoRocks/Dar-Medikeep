@@ -36,6 +36,7 @@ import {
   getModalityLabel,
   getStudyTitle,
 } from '../../../constants/imagingConstants';
+import { IMAGING_STUDY_LINK_KINDS } from '../../../constants/imagingStudyLinks';
 import type {
   ImagingSeries,
   ImagingStudy,
@@ -55,9 +56,7 @@ interface ImagingStudyViewModalProps {
 
 const DetailItem = ({ label, value }: { label: string; value: ReactNode }) => (
   <Stack gap={4}>
-    <Text fw={500} size="sm" c="dimmed">
-      {label}
-    </Text>
+    <FieldLabel>{label}</FieldLabel>
     <Text size="sm" component="div">
       {value}
     </Text>
@@ -349,7 +348,7 @@ const ImagingStudyViewModal = ({
             </Box>
           </Tabs.Panel>
 
-          {(['procedures', 'conditions'] as const).map(kind => (
+          {IMAGING_STUDY_LINK_KINDS.map(kind => (
             <Tabs.Panel key={kind} value={kind}>
               <Box mt="md">
                 {activeTab === kind && (

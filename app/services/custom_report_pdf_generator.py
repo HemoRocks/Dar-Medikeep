@@ -36,6 +36,7 @@ from app.core.logging.config import get_logger
 from app.core.utils.datetime_utils import (
     ensure_date,
     get_facility_today,
+    get_utc_now,
     is_future_date,
 )
 from app.services.blood_donation_units import (
@@ -619,12 +620,12 @@ class CustomReportPDFGenerator:
             )
 
         # Add generation info at bottom of first page
-        gen_date = report_data.get("generation_date", datetime.now().isoformat())
+        gen_date = report_data.get("generation_date", get_utc_now().isoformat())
         if isinstance(gen_date, str):
             try:
                 gen_date = datetime.fromisoformat(gen_date)
             except ValueError:
-                gen_date = datetime.now()
+                gen_date = get_utc_now()
 
         gen_date_str = self.translator.format_date(gen_date, include_time=True)
         info_text = f"{self.translator.text('generated_on')}: {gen_date_str} | {self.translator.text('confidential_notice')}"
@@ -726,7 +727,7 @@ class CustomReportPDFGenerator:
                     birth_date = datetime.fromisoformat(patient_data["date_of_birth"])
                 else:
                     birth_date = patient_data["date_of_birth"]
-                age = datetime.now().year - birth_date.year
+                age = get_facility_today().year - birth_date.year
                 patient_info.append(["Age:", f"{age}"])
             except (ValueError, TypeError, AttributeError):
                 pass  # Skip age if date of birth is invalid
@@ -945,7 +946,7 @@ class CustomReportPDFGenerator:
 
         col3_data = [
             f"<b>{t.text('last_visit')}:</b> {last_visit_date}",
-            f"<b>{t.text('report_date')}:</b> {t.format_date(datetime.now())}",
+            f"<b>{t.text('report_date')}:</b> {t.format_date(get_utc_now())}",
         ]
 
         # Create three separate paragraphs for each column to avoid HTML rendering issues
@@ -2350,7 +2351,13 @@ class CustomReportPDFGenerator:
             if record.get("status"):
                 rows.append((t.field("status"), t.value(record["status"])))
             if record.get("treatment_category"):
-                rows.append((t.field("type"), t.value(record["treatment_category"])))
+                # Inpatient or outpatient, not the treatment type shown in the heading
+                rows.append(
+                    (
+                        t.field("treatment_category"),
+                        t.value(record["treatment_category"]),
+                    )
+                )
             if record.get("location"):
                 rows.append((t.field("location"), record["location"]))
             if record.get("description"):
@@ -2702,9 +2709,9 @@ class CustomReportPDFGenerator:
             for condition in record.get("conditions", []) or []:
                 condition_name = condition.get("condition_name", "Unknown Condition")
                 condition_details = []
-                if condition.get("diagnosis_age"):
+                if condition.get("diagnosis_age") is not None:
                     condition_details.append(
-                        f"Diagnosed at age {condition['diagnosis_age']}"
+                        t.text("diagnosed_at_age", age=condition["diagnosis_age"])
                     )
                 if condition.get("severity"):
                     condition_details.append(

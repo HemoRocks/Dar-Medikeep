@@ -213,16 +213,22 @@ const TestComponentsTab: React.FC<TestComponentsTabProps> = ({
           component: 'TestComponentsTab',
         });
       } catch (error) {
-        handleError(error as Error, 'update_component');
+        // Not handleError: its error state replaces the list, and a refused
+        // edit leaves the loaded results as they were
         notifications.show({
-          title: 'Update Failed',
-          message: 'Failed to update test component. Please try again.',
+          title: t('shared:labels.updateFailed', 'Update Failed'),
+          message: getUserFriendlyError(error as Error, 'save'),
           color: 'red',
-          autoClose: 5000,
+        });
+        logger.error('test_component_update_error', {
+          message: 'Error updating test component from the tests tab',
+          componentId: editingComponent.id,
+          error: (error as Error)?.message,
+          component: 'TestComponentsTab',
         });
       }
     },
-    [editingComponent, currentPatient?.id, handleError]
+    [editingComponent, currentPatient?.id, t]
   );
 
   const handleComponentDelete = useCallback(

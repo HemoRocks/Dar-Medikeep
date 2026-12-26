@@ -19,9 +19,7 @@ import DetailModal from '../../../family/DetailModal'; // FAMILY (G4): side pane
 
 const DetailItem = ({ label, value }) => (
   <Stack gap="xs">
-    <Text fw={500} size="sm" c="dimmed">
-      {label}
-    </Text>
+    <FieldLabel>{label}</FieldLabel>
     <Text size="sm">{value}</Text>
   </Stack>
 );

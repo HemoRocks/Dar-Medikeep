@@ -26,6 +26,8 @@ import { navigateToEntity } from '../../../utils/linkNavigation';
 import logger from '../../../services/logger';
 import RecordVisitsTab from '../../shared/RecordVisitsTab';
 import RecordLinkCard from '../../shared/RecordLinkCard';
+import RecordLinkPanels from '../../shared/RecordLinkPanels';
+import { RECORD_OWNER_KINDS } from '../../../constants/injurySymptomLinks';
 import RecordLinkTabButtons from '../../shared/RecordLinkTabButtons';
 import { rememberEditTab } from '../../../utils/editTabHandoff';
 import ViewModalFooter from '../../shared/ViewModalFooter';
@@ -178,15 +180,15 @@ const ProcedureViewModal = ({
                     </Title>
                     <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
                       <Stack gap="xs">
-                        <Text fw={500} size="sm" c="dimmed">
+                        <FieldLabel>
                           {t('shared:fields.procedureName', 'Procedure Name')}
-                        </Text>
+                        </FieldLabel>
                         <Text size="sm">{procedure.procedure_name}</Text>
                       </Stack>
                       <Stack gap="xs">
-                        <Text fw={500} size="sm" c="dimmed">
+                        <FieldLabel>
                           {t('shared:fields.procedureType', 'Procedure Type')}
-                        </Text>
+                        </FieldLabel>
                         <Text
                           size="sm"
                           c={procedure.procedure_type ? 'inherit' : 'dimmed'}
@@ -196,9 +198,9 @@ const ProcedureViewModal = ({
                         </Text>
                       </Stack>
                       <Stack gap="xs">
-                        <Text fw={500} size="sm" c="dimmed">
+                        <FieldLabel>
                           {t('shared:fields.procedureCode', 'Procedure Code')}
-                        </Text>
+                        </FieldLabel>
                         <Text
                           size="sm"
                           c={procedure.procedure_code ? 'inherit' : 'dimmed'}
@@ -208,9 +210,9 @@ const ProcedureViewModal = ({
                         </Text>
                       </Stack>
                       <Stack gap="xs">
-                        <Text fw={500} size="sm" c="dimmed">
+                        <FieldLabel>
                           {t('shared:labels.date', 'Date')}
-                        </Text>
+                        </FieldLabel>
                         <Text
                           size="sm"
                           c={procedure.date ? 'inherit' : 'dimmed'}
@@ -221,15 +223,15 @@ const ProcedureViewModal = ({
                         </Text>
                       </Stack>
                       <Stack gap="xs">
-                        <Text fw={500} size="sm" c="dimmed">
+                        <FieldLabel>
                           {t('shared:fields.status', 'Status')}
-                        </Text>
+                        </FieldLabel>
                         <StatusBadge status={procedure.status} />
                       </Stack>
                       <Stack gap="xs">
-                        <Text fw={500} size="sm" c="dimmed">
+                        <FieldLabel>
                           {t('shared:fields.outcome', 'Outcome')}
-                        </Text>
+                        </FieldLabel>
                         {procedure.outcome ? (
                           <StatusBadge status={procedure.outcome} />
                         ) : (
@@ -239,9 +241,9 @@ const ProcedureViewModal = ({
                         )}
                       </Stack>
                       <Stack gap="xs">
-                        <Text fw={500} size="sm" c="dimmed">
+                        <FieldLabel>
                           {t('shared:labels.setting', 'Setting')}
-                        </Text>
+                        </FieldLabel>
                         <Text
                           size="sm"
                           c={procedure.procedure_setting ? 'inherit' : 'dimmed'}
@@ -251,9 +253,9 @@ const ProcedureViewModal = ({
                         </Text>
                       </Stack>
                       <Stack gap="xs">
-                        <Text fw={500} size="sm" c="dimmed">
+                        <FieldLabel>
                           {t('shared:labels.duration', 'Duration')}
-                        </Text>
+                        </FieldLabel>
                         <Text
                           size="sm"
                           c={
@@ -270,9 +272,9 @@ const ProcedureViewModal = ({
                         </Text>
                       </Stack>
                       <Stack gap="xs">
-                        <Text fw={500} size="sm" c="dimmed">
+                        <FieldLabel>
                           {t('shared:labels.facility', 'Facility')}
-                        </Text>
+                        </FieldLabel>
                         <Text
                           size="sm"
                           c={procedure.facility ? 'inherit' : 'dimmed'}
@@ -291,9 +293,9 @@ const ProcedureViewModal = ({
                     </Title>
                     <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
                       <Stack gap="xs">
-                        <Text fw={500} size="sm" c="dimmed">
+                        <FieldLabel>
                           {t('shared:labels.doctor', 'Doctor')}
-                        </Text>
+                        </FieldLabel>
                         {procedure.practitioner_id ? (
                           <Text
                             size="sm"
@@ -329,9 +331,9 @@ const ProcedureViewModal = ({
                         )}
                       </Stack>
                       <Stack gap="xs">
-                        <Text fw={500} size="sm" c="dimmed">
+                        <FieldLabel>
                           {t('shared:labels.specialty', 'Specialty')}
-                        </Text>
+                        </FieldLabel>
                         <Text
                           size="sm"
                           c={practitioner?.specialty ? 'inherit' : 'dimmed'}
@@ -392,9 +394,9 @@ const ProcedureViewModal = ({
                     </Title>
                     <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
                       <Stack gap="xs">
-                        <Text fw={500} size="sm" c="dimmed">
+                        <FieldLabel>
                           {t('shared:fields.anesthesiaType', 'Anesthesia Type')}
-                        </Text>
+                        </FieldLabel>
                         <Text
                           size="sm"
                           c={procedure.anesthesia_type ? 'inherit' : 'dimmed'}
@@ -404,12 +406,12 @@ const ProcedureViewModal = ({
                         </Text>
                       </Stack>
                       <Stack gap="xs" style={{ gridColumn: '1 / -1' }}>
-                        <Text fw={500} size="sm" c="dimmed">
+                        <FieldLabel>
                           {t(
                             'shared:fields.anesthesiaNotes',
                             'Anesthesia Notes'
                           )}
-                        </Text>
+                        </FieldLabel>
                         <NotesView
                           value={procedure.anesthesia_notes}
                           emptyText={t(
@@ -482,6 +484,17 @@ const ProcedureViewModal = ({
                 )}
               </Box>
             </Tabs.Panel>
+
+            {/* Injuries and Symptoms Tabs */}
+            <RecordLinkPanels
+              kinds={RECORD_OWNER_KINDS.procedures}
+              recordPath="procedures"
+              record="procedure"
+              recordId={procedure.id}
+              activeTab={activeTab}
+              isViewMode
+              navigate={navigate}
+            />
 
             {/* Notes Tab */}
             <Tabs.Panel value="notes">

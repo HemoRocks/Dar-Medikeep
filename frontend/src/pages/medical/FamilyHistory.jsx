@@ -468,7 +468,7 @@ const FamilyHistory = () => {
       condition_name: condition.condition_name || '',
       condition_type: condition.condition_type || '',
       severity: condition.severity || '',
-      diagnosis_age: condition.diagnosis_age || '',
+      diagnosis_age: condition.diagnosis_age ?? '',
       status: condition.status || '',
       icd10_code: condition.icd10_code || condition.icd10Code || '',
       notes: condition.notes || '',
@@ -573,7 +573,10 @@ const FamilyHistory = () => {
       condition_name: conditionFormData.condition_name,
       condition_type: conditionFormData.condition_type || null,
       severity: conditionFormData.severity || null,
-      diagnosis_age: conditionFormData.diagnosis_age || null,
+      diagnosis_age:
+        conditionFormData.diagnosis_age === ''
+          ? null
+          : conditionFormData.diagnosis_age,
       status: conditionFormData.status || null,
       icd10_code: conditionFormData.icd10_code || null,
       notes: conditionFormData.notes || null,
@@ -642,7 +645,7 @@ const FamilyHistory = () => {
       });
       setFormError(
         getUserFriendlyError(
-          error.message ||
+          (error.message && error) ||
             t(
               'familyHistory.errors.failedToSaveCondition',
               'Failed to save condition'
@@ -712,7 +715,7 @@ const FamilyHistory = () => {
         condition_name: condition.condition_name || '',
         condition_type: condition.condition_type || '',
         severity: condition.severity || '',
-        diagnosis_age: condition.diagnosis_age || '',
+        diagnosis_age: condition.diagnosis_age ?? '',
         status: condition.status || '',
         icd10_code: condition.icd10_code || condition.icd10Code || '',
         notes: condition.notes || '',
@@ -1348,7 +1351,7 @@ const FamilyHistory = () => {
                     condition_type: value => value?.replace('_', ' ') || '-',
                     severity: value => value || '-',
                     diagnosis_age: value =>
-                      value
+                      value != null
                         ? t('familyHistory.table.yearsOld', '{{age}} years', {
                             age: value,
                           })
@@ -1524,7 +1527,7 @@ const FamilyHistory = () => {
                     condition_type: value => value?.replace('_', ' ') || '-',
                     severity: value => value || '-',
                     diagnosis_age: value =>
-                      value
+                      value != null
                         ? t('familyHistory.table.yearsOld', '{{age}} years', {
                             age: value,
                           })

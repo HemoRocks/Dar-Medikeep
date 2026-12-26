@@ -27,6 +27,7 @@ from sqlalchemy.orm import Session
 from app.core.events.bus import get_event_bus
 from app.core.logging.config import get_logger
 from app.core.logging.constants import LogFields
+from app.core.utils.datetime_utils import facility_day_start_utc
 from app.events.medication_events import (
     MedicationRefillDueEvent,
     MedicationReminderDueEvent,
@@ -41,7 +42,6 @@ from app.services.medication_supply import (
 )
 from app.services.reminder_scheduler_base import (
     MinuteReminderScheduler,
-    facility_day_start_utc,
 )
 
 logger = get_logger(__name__, "app")

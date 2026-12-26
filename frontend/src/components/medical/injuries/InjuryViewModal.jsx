@@ -23,6 +23,8 @@ import { useDateFormat } from '../../../hooks/useDateFormat';
 import { navigateToEntity } from '../../../utils/linkNavigation';
 import RecordVisitsTab from '../../shared/RecordVisitsTab';
 import { rememberEditTab } from '../../../utils/editTabHandoff';
+import RecordLinkPanels from '../../shared/RecordLinkPanels';
+import { OWNER_LINK_KINDS } from '../../../constants/injurySymptomLinks';
 import RecordLinkTabButtons from '../../shared/RecordLinkTabButtons';
 import ViewModalFooter from '../../shared/ViewModalFooter';
 import NotesView from '../../shared/NotesView';
@@ -123,9 +125,7 @@ const InjuryViewModal = ({
   // Field display component
   const FieldDisplay = ({ label, value, markdown, children }) => (
     <Box mb="sm">
-      <Text size="xs" c="dimmed" mb={2}>
-        {label}
-      </Text>
+      <FieldLabel mb={2}>{label}</FieldLabel>
       {children ||
         (markdown ? (
           <NotesView
@@ -184,7 +184,7 @@ const InjuryViewModal = ({
               {t('shared:tabs.overview', 'Overview')}
             </Tabs.Tab>
             <Tabs.Tab value="treatment" leftSection={<IconBandage size={16} />}>
-              {t('shared:labels.treatment', 'Treatment')}
+              {t('shared:tabs.careAndRecovery', 'Care and Recovery')}
             </Tabs.Tab>
             <RecordLinkTabButtons
               recordPath="injuries"
@@ -279,9 +279,9 @@ const InjuryViewModal = ({
                     {/* Tags */}
                     {injury.tags && injury.tags.length > 0 && (
                       <Box mt="sm">
-                        <Text size="xs" c="dimmed" mb={4}>
+                        <FieldLabel mb={4}>
                           {t('shared:labels.tags', 'Tags')}
-                        </Text>
+                        </FieldLabel>
                         <Group gap="xs">
                           {injury.tags.map((tag, index) => (
                             <Badge key={index} variant="outline" size="sm">
@@ -334,6 +334,17 @@ const InjuryViewModal = ({
               />
             </Box>
           </Tabs.Panel>
+
+          {/* Linked record tabs */}
+          <RecordLinkPanels
+            kinds={OWNER_LINK_KINDS.injuries}
+            recordPath="injuries"
+            record="injury"
+            recordId={injury.id}
+            activeTab={activeTab}
+            isViewMode
+            navigate={navigate}
+          />
 
           {/* Visits Tab */}
           <Tabs.Panel value="visits">

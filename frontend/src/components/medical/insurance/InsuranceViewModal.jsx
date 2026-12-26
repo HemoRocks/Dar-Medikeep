@@ -247,9 +247,7 @@ const InsuranceViewModal = ({
         key={field.name}
         style={field.gridColumn === 12 ? { gridColumn: '1 / -1' } : undefined}
       >
-        <Text fw={500} size="sm" c="dimmed">
-          {translatedField.label}
-        </Text>
+        <FieldLabel>{translatedField.label}</FieldLabel>
         {valueNode}
       </Stack>
     );

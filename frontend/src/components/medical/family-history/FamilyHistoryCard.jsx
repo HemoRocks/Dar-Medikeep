@@ -394,7 +394,7 @@ const FamilyHistoryCard = ({
                         )}
                       </Group>
 
-                      {condition.diagnosis_age && (
+                      {condition.diagnosis_age != null && (
                         <Text size="xs" c="dimmed">
                           {t(
                             'familyHistory.card.diagnosedAtAge',

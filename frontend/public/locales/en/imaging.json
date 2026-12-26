@@ -32,19 +32,6 @@
     "seriesError": "The series list could not be loaded."
   },
   "viewer": {
-    "storage": {
-      "loading": "Loading measurements...",
-      "loaded": "My measurements ({{total}})",
-      "saving": "Saving measurements...",
-      "saved": "Saved to my account ({{total}})",
-      "loadError": "Measurements unavailable. Drawing disabled.",
-      "saveError": "Measurements not saved.",
-      "conflict": "Changed elsewhere. Reload to see the saved measurements."
-    },
-    "retry": "Retry",
-    "nextMeasured": "Next measured image",
-    "confirmClear": "Delete all your measurements in this series?",
-    "unsaved": "Changes may be lost. Leave this series?",
     "open": "Open Viewer",
     "title": "Imaging Viewer",
     "back": "Back to Imaging Studies",
@@ -100,7 +87,20 @@
       "item": "Item {{number}}",
       "privateTag": "Private tag",
       "unknownTag": "Unknown tag"
-    }
+    },
+    "storage": {
+      "loading": "Loading measurements...",
+      "loaded": "My measurements ({{total}})",
+      "saving": "Saving measurements...",
+      "saved": "Saved to my account ({{total}})",
+      "loadError": "Measurements unavailable. Drawing disabled.",
+      "saveError": "Measurements not saved.",
+      "conflict": "Changed elsewhere. Reload to see the saved measurements."
+    },
+    "retry": "Retry",
+    "nextMeasured": "Next measured image",
+    "confirmClear": "Delete all your measurements in this series?",
+    "unsaved": "Changes may be lost. Leave this series?"
   },
   "form": {
     "title": "Edit Imaging Study",

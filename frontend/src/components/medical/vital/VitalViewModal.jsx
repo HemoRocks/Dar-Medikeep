@@ -221,9 +221,9 @@ const VitalViewModal = ({
           : []),
         {
           label: t('vitals:modal.a1c', 'A1C'),
-          value: vital.a1c || t('labels.notAvailable', 'N/A'),
+          value: vital.a1c ?? t('labels.notAvailable', 'N/A'),
           icon: IconDroplet,
-          unit: vital.a1c ? '%' : '',
+          unit: vital.a1c != null ? '%' : '',
         },
         {
           label: t('vitals:modal.painScale', 'Pain Scale'),
@@ -322,9 +322,7 @@ const VitalViewModal = ({
                             color="var(--mantine-color-blue-6)"
                           />
                           <Box flex={1}>
-                            <Text size="xs" c="dimmed" fw={500}>
-                              {item.label}
-                            </Text>
+                            <FieldLabel>{item.label}</FieldLabel>
                             <Group gap="xs" align="baseline">
                               <Text size="sm" fw={600}>
                                 {item.value}

@@ -7,15 +7,20 @@ with selective record inclusion and template management.
 
 import json
 import time
-from datetime import datetime, timedelta
+from datetime import datetime
 from typing import Any, Dict, List, Optional
 
-from sqlalchemy import DateTime
 from sqlalchemy.orm import Session, selectinload
 
 from app.family.regional_defaults import DEFAULT_DATE_FORMAT  # FAMILY: same default as new users
 from app.core.logging.config import get_logger
 from app.core.logging.constants import LogFields
+from app.core.utils.datetime_utils import (
+    facility_date,
+    facility_day_start_utc,
+    facility_next_day_start_utc,
+    get_utc_now,
+)
 from app.crud.user_preferences import user_preferences as user_preferences_crud
 from app.models.models import (
     Allergy,
@@ -45,6 +50,7 @@ from app.models.models import (
 from app.models.clinical import BloodDonation
 from app.models.imaging import ImagingStudy
 from app.models.procedures import MedicalEquipment
+from app.models.types import UtcDateTime
 from app.schemas.custom_reports import (
     CategorySummary,
     CustomReportError,
@@ -1354,13 +1360,18 @@ class CustomReportService:
             return query
 
         column = getattr(model_class, attr)
-        is_datetime = isinstance(column.type, DateTime)
+        is_datetime = isinstance(column.type, UtcDateTime)
         if date_range.start_date:
-            query = query.filter(column >= date_range.start_date)
+            start = date_range.start_date
+            if is_datetime:
+                start = facility_day_start_utc(start)
+            query = query.filter(column >= start)
         if date_range.end_date:
             if is_datetime:
                 # Whole end day: strictly before the start of the next day
-                query = query.filter(column < date_range.end_date + timedelta(days=1))
+                query = query.filter(
+                    column < facility_next_day_start_utc(date_range.end_date)
+                )
             else:
                 query = query.filter(column <= date_range.end_date)
         return query
@@ -1392,7 +1403,7 @@ class CustomReportService:
             for record in records:
                 value = getattr(record, date_attr, None)
                 if isinstance(value, datetime):
-                    value = value.date()
+                    value = facility_date(value)
                 if value is None:
                     continue
                 if start and value < start:
@@ -1517,7 +1528,7 @@ class CustomReportService:
                 self._model_to_dict(patient) if request.include_patient_info else None
             ),
             "report_title": request.report_title,
-            "generation_date": datetime.now(),
+            "generation_date": get_utc_now(),
             "data": report_data,
             "summary": (
                 self._generate_summary(report_data) if request.include_summary else None

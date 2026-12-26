@@ -104,14 +104,14 @@ const PharmacyViewModal = ({
           <Grid.Col span={{ base: 12, sm: 6 }}>
             <Card withBorder p="md" h="100%">
               <Stack gap="sm">
-                <Text fw={600} size="sm" c="dimmed">
+                <Title order={4}>
                   {t('pharmacies.viewModal.location', 'LOCATION')}
-                </Text>
+                </Title>
                 <Divider />
-                <Group>
-                  <Text size="sm" fw={500} w={120}>
-                    {t('shared:labels.address', 'Address')}:
-                  </Text>
+                <Stack gap={2}>
+                  <FieldLabel>
+                    {t('shared:labels.address', 'Address')}
+                  </FieldLabel>
                   <Text
                     size="sm"
                     c={pharmacy.street_address ? 'inherit' : 'dimmed'}
@@ -119,47 +119,45 @@ const PharmacyViewModal = ({
                     {pharmacy.street_address ||
                       t('shared:labels.notSpecified', 'Not specified')}
                   </Text>
-                </Group>
-                <Group>
-                  <Text size="sm" fw={500} w={120}>
-                    {t('shared:labels.city', 'City')}:
-                  </Text>
+                </Stack>
+                <Stack gap={2}>
+                  <FieldLabel>{t('shared:labels.city', 'City')}</FieldLabel>
                   <Text size="sm" c={pharmacy.city ? 'inherit' : 'dimmed'}>
                     {pharmacy.city ||
                       t('shared:labels.notSpecified', 'Not specified')}
                   </Text>
-                </Group>
-                <Group>
-                  <Text size="sm" fw={500} w={120}>
-                    {t('shared:labels.stateProvince', 'State / Province')}:
-                  </Text>
+                </Stack>
+                <Stack gap={2}>
+                  <FieldLabel>
+                    {t('shared:labels.stateProvince', 'State / Province')}
+                  </FieldLabel>
                   <Text size="sm" c={pharmacy.state ? 'inherit' : 'dimmed'}>
                     {pharmacy.state ||
                       t('shared:labels.notSpecified', 'Not specified')}
                   </Text>
-                </Group>
-                <Group>
-                  <Text size="sm" fw={500} w={120}>
-                    {t('shared:labels.postalCode', 'Postal Code')}:
-                  </Text>
+                </Stack>
+                <Stack gap={2}>
+                  <FieldLabel>
+                    {t('shared:labels.postalCode', 'Postal Code')}
+                  </FieldLabel>
                   <Text size="sm" c={pharmacy.zip_code ? 'inherit' : 'dimmed'}>
                     {pharmacy.zip_code ||
                       t('shared:labels.notSpecified', 'Not specified')}
                   </Text>
-                </Group>
-                <Group>
-                  <Text size="sm" fw={500} w={120}>
-                    {t('shared:labels.country', 'Country')}:
-                  </Text>
+                </Stack>
+                <Stack gap={2}>
+                  <FieldLabel>
+                    {t('shared:labels.country', 'Country')}
+                  </FieldLabel>
                   <Text size="sm" c={pharmacy.country ? 'inherit' : 'dimmed'}>
                     {pharmacy.country ||
                       t('shared:labels.notSpecified', 'Not specified')}
                   </Text>
-                </Group>
-                <Group>
-                  <Text size="sm" fw={500} w={120}>
-                    {t('pharmacies.viewModal.storeNumber', 'Store #')}:
-                  </Text>
+                </Stack>
+                <Stack gap={2}>
+                  <FieldLabel>
+                    {t('pharmacies.viewModal.storeNumber', 'Store #')}
+                  </FieldLabel>
                   <Text
                     size="sm"
                     c={pharmacy.store_number ? 'inherit' : 'dimmed'}
@@ -167,7 +165,7 @@ const PharmacyViewModal = ({
                     {pharmacy.store_number ||
                       t('shared:labels.notSpecified', 'Not specified')}
                   </Text>
-                </Group>
+                </Stack>
               </Stack>
             </Card>
           </Grid.Col>
@@ -175,14 +173,12 @@ const PharmacyViewModal = ({
           <Grid.Col span={{ base: 12, sm: 6 }}>
             <Card withBorder p="md" h="100%">
               <Stack gap="sm">
-                <Text fw={600} size="sm" c="dimmed">
+                <Title order={4}>
                   {t('pharmacies.viewModal.contact', 'CONTACT INFORMATION')}
-                </Text>
+                </Title>
                 <Divider />
-                <Group>
-                  <Text size="sm" fw={500} w={120}>
-                    {t('shared:labels.phone', 'Phone')}:
-                  </Text>
+                <Stack gap={2}>
+                  <FieldLabel>{t('shared:labels.phone', 'Phone')}</FieldLabel>
                   <Text
                     size="sm"
                     c={pharmacy.phone_number ? 'inherit' : 'dimmed'}
@@ -190,11 +186,11 @@ const PharmacyViewModal = ({
                     {pharmacy.phone_number ||
                       t('shared:labels.notSpecified', 'Not specified')}
                   </Text>
-                </Group>
-                <Group>
-                  <Text size="sm" fw={500} w={120}>
-                    {t('shared:labels.website', 'Website')}:
-                  </Text>
+                </Stack>
+                <Stack gap={2}>
+                  <FieldLabel>
+                    {t('shared:labels.website', 'Website')}
+                  </FieldLabel>
                   <Text size="sm" c={pharmacy.website ? 'inherit' : 'dimmed'}>
                     {pharmacy.website ? (
                       <Anchor
@@ -214,11 +210,11 @@ const PharmacyViewModal = ({
                       t('shared:labels.notSpecified', 'Not specified')
                     )}
                   </Text>
-                </Group>
-                <Group wrap="nowrap" align="flex-start">
-                  <Text size="sm" fw={500} w={120} style={{ flexShrink: 0 }}>
-                    {t('shared:labels.specialties', 'Specialties')}:
-                  </Text>
+                </Stack>
+                <Stack gap={2}>
+                  <FieldLabel>
+                    {t('shared:labels.specialties', 'Specialties')}
+                  </FieldLabel>
                   <Text
                     size="sm"
                     c={pharmacy.specialty_services ? 'inherit' : 'dimmed'}
@@ -226,7 +222,7 @@ const PharmacyViewModal = ({
                     {pharmacy.specialty_services ||
                       t('shared:labels.notSpecified', 'Not specified')}
                   </Text>
-                </Group>
+                </Stack>
               </Stack>
             </Card>
           </Grid.Col>
