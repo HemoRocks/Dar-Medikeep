@@ -87,7 +87,20 @@
       "item": "Element {{number}}",
       "privateTag": "Privétag",
       "unknownTag": "Onbekende tag"
-    }
+    },
+    "storage": {
+      "loading": "Metingen laden",
+      "loaded": "Mijn metingen ({{total}})",
+      "saving": "Opslaan",
+      "saved": "Opgeslagen in mijn account ({{total}})",
+      "loadError": "Metingen niet beschikbaar. Tekenen uitgeschakeld.",
+      "saveError": "Metingen niet opgeslagen",
+      "conflict": "Elders gewijzigd. Laad metingen opnieuw."
+    },
+    "retry": "Opnieuw proberen",
+    "nextMeasured": "Volgende afbeelding met metingen",
+    "confirmClear": "Al uw metingen in deze serie verwijderen?",
+    "unsaved": "Wijzigingen kunnen verloren gaan. Serie verlaten?"
   },
   "form": {
     "title": "Beeldvormend onderzoek bewerken",

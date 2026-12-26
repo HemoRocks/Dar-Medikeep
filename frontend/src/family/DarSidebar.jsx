@@ -49,7 +49,7 @@ import {
   IconBuildingStore,
   IconArchive,
 } from '@tabler/icons-react';
-import { getNavigationSections } from '../config/navigation.config';
+import { ADMIN_SECTION, getNavigationSections } from '../config/navigation.config';
 import { ENTITY_TYPES } from '../utils/entityRelationships';
 import { buildEntityUrl } from '../utils/entityNavigation';
 import LanguageSwitcher from '../components/shared/LanguageSwitcher';
@@ -129,7 +129,9 @@ export function isActivePath(path, pathname) {
 /** Upstream sections minus the pinned pages and the settings item (foot). */
 export function sidebarSections(isAdmin) {
   const pinned = new Set(PINNED.map(p => p.id));
-  return Object.entries(getNavigationSections('desktop', isAdmin))
+  const sections = getNavigationSections('desktop', false);
+  if (isAdmin) sections.admin = ADMIN_SECTION;
+  return Object.entries(sections)
     .map(([key, section]) => ({
       key,
       section,

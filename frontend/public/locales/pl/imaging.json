@@ -87,7 +87,20 @@
       "item": "Element {{number}}",
       "privateTag": "Tag prywatny",
       "unknownTag": "Nieznany tag"
-    }
+    },
+    "storage": {
+      "loading": "Wczytywanie pomiarów",
+      "loaded": "Moje pomiary ({{total}})",
+      "saving": "Zapisywanie",
+      "saved": "Zapisano na moim koncie ({{total}})",
+      "loadError": "Pomiary niedostępne. Rysowanie wyłączone.",
+      "saveError": "Nie zapisano pomiarów",
+      "conflict": "Zmieniono gdzie indziej. Wczytaj pomiary ponownie."
+    },
+    "retry": "Ponów",
+    "nextMeasured": "Następny obraz z pomiarami",
+    "confirmClear": "Usunąć wszystkie swoje pomiary w tej serii?",
+    "unsaved": "Zmiany mogą zostać utracone. Opuścić serię?"
   },
   "form": {
     "title": "Edytuj badanie obrazowe",

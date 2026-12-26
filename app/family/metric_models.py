@@ -9,7 +9,6 @@ from sqlalchemy import (
     JSON,
     Column,
     Date,
-    DateTime,
     Float,
     ForeignKey,
     Index,
@@ -19,6 +18,7 @@ from sqlalchemy import (
 )
 
 from app.models.base import Base, get_utc_now
+from app.models.types import UtcDateTime
 
 
 class FamilyHealthMetric(Base):
@@ -45,16 +45,16 @@ class FamilyHealthMetric(Base):
     # the day it counts for (a night's sleep counts for the morning it ends)
     day = Column(Date, nullable=False)
     # local wall time, like Vitals.recorded_date; a day's total starts at 00:00
-    start_time = Column(DateTime, nullable=False)
-    end_time = Column(DateTime, nullable=True)
+    start_time = Column(UtcDateTime, nullable=False)
+    end_time = Column(UtcDateTime, nullable=True)
     value = Column(Float, nullable=False)
     unit = Column(String(20), nullable=False)
     # sleep stages, exercise type, food breakdown
     details = Column(JSON, nullable=True)
     source = Column(String(40), nullable=False, default="health_connect")
     device = Column(String(200), nullable=True)
-    created_at = Column(DateTime, default=get_utc_now, nullable=False)
-    updated_at = Column(DateTime, default=get_utc_now, onupdate=get_utc_now, nullable=False)
+    created_at = Column(UtcDateTime, default=get_utc_now, nullable=False)
+    updated_at = Column(UtcDateTime, default=get_utc_now, onupdate=get_utc_now, nullable=False)
 
 
 class FamilyHealthConnectRecord(Base):
@@ -82,7 +82,7 @@ class FamilyHealthConnectRecord(Base):
     )
     record_id = Column(String(64), nullable=False)
     kind = Column(String(40), nullable=False)
-    recorded = Column(DateTime, nullable=False)
+    recorded = Column(UtcDateTime, nullable=False)
     # Health Connect's lastModifiedTime in epoch milliseconds
     version = Column(String(40), nullable=True)
-    created_at = Column(DateTime, default=get_utc_now, nullable=False)
+    created_at = Column(UtcDateTime, default=get_utc_now, nullable=False)

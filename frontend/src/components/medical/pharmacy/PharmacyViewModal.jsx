@@ -13,6 +13,7 @@ import {
 import logger from '../../../services/logger';
 import { useTranslation } from 'react-i18next';
 import ViewModalFooter from '../../shared/ViewModalFooter';
+import FieldLabel from '../../shared/FieldLabel';
 import DetailModal from '../../../family/DetailModal'; // FAMILY (G4): side pane on wide screens
 
 const PharmacyViewModal = ({

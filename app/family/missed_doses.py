@@ -30,9 +30,9 @@ from app.family.dose_models import FamilyCaregiverAlert, FamilyDoseLog
 from app.models.clinical import Medication
 from app.models.notifications import NotificationHistory
 from app.models.patient import Patient
+from app.core.utils.datetime_utils import facility_day_start_utc
 from app.services.reminder_scheduler_base import (
     MinuteReminderScheduler,
-    facility_day_start_utc,
 )
 
 logger = get_logger(__name__, "app")

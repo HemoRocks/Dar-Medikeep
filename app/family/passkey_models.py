@@ -3,7 +3,6 @@
 from sqlalchemy import (
     BigInteger,
     Column,
-    DateTime,
     ForeignKey,
     Integer,
     LargeBinary,
@@ -12,6 +11,7 @@ from sqlalchemy import (
 )
 
 from app.models.base import Base, get_utc_now
+from app.models.types import UtcDateTime
 
 
 class FamilyPasskey(Base):
@@ -36,5 +36,5 @@ class FamilyPasskey(Base):
     transports = Column(String(200), nullable=True)
     name = Column(String(100), nullable=False)
 
-    created_at = Column(DateTime, default=get_utc_now, nullable=False)
-    last_used_at = Column(DateTime, nullable=True)
+    created_at = Column(UtcDateTime, default=get_utc_now, nullable=False)
+    last_used_at = Column(UtcDateTime, nullable=True)

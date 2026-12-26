@@ -15,6 +15,7 @@ import {
   formatTemperature,
   formatHemoglobin,
 } from './BloodDonationCard';
+import FieldLabel from '../../shared/FieldLabel';
 import DetailModal from '../../../family/DetailModal'; // FAMILY (G4): side pane on wide screens
 
 const DetailItem = ({ label, value }) => (

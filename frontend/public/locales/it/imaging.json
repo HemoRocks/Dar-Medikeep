@@ -87,7 +87,20 @@
       "item": "Elemento {{number}}",
       "privateTag": "Tag privato",
       "unknownTag": "Tag sconosciuto"
-    }
+    },
+    "storage": {
+      "loading": "Caricamento misure",
+      "loaded": "Le mie misure ({{total}})",
+      "saving": "Salvataggio",
+      "saved": "Salvate nel mio account ({{total}})",
+      "loadError": "Misure non disponibili. Disegno disattivato.",
+      "saveError": "Misure non salvate",
+      "conflict": "Modifiche esterne. Ricarica le misure."
+    },
+    "retry": "Riprova",
+    "nextMeasured": "Immagine misurata successiva",
+    "confirmClear": "Eliminare tutte le tue misure della serie?",
+    "unsaved": "Le modifiche potrebbero andare perse. Uscire dalla serie?"
   },
   "form": {
     "title": "Modifica esame di diagnostica per immagini",

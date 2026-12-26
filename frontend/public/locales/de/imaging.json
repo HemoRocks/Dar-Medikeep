@@ -87,7 +87,20 @@
       "item": "Element {{number}}",
       "privateTag": "Privater Tag",
       "unknownTag": "Unbekannter Tag"
-    }
+    },
+    "storage": {
+      "loading": "Messungen werden geladen",
+      "loaded": "Meine Messungen ({{total}})",
+      "saving": "Speichern",
+      "saved": "Im Konto gespeichert ({{total}})",
+      "loadError": "Messungen nicht verfügbar. Zeichnen deaktiviert.",
+      "saveError": "Nicht gespeichert",
+      "conflict": "Anderswo geändert. Messungen neu laden."
+    },
+    "retry": "Erneut versuchen",
+    "nextMeasured": "Nächstes Bild mit Messungen",
+    "confirmClear": "Alle eigenen Messungen dieser Serie löschen?",
+    "unsaved": "Ungespeicherte Änderungen können verloren gehen. Serie verlassen?"
   },
   "form": {
     "title": "Bildgebende Untersuchung bearbeiten",

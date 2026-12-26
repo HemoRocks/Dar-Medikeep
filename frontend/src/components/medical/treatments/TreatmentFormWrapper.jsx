@@ -510,15 +510,10 @@ const TreatmentFormWrapper = ({
                         <SegmentedControl
                           value={formData.mode || 'simple'}
                           onChange={async value => {
-                            // Simple mode has no Medications tab, so medications linked
-                            // to the treatment would stay linked without being shown
-                            if (
-                              value === 'simple' &&
-                              getTabCount('medications') > 0
-                            ) {
-                              // The links of a saved treatment are deleted on their own
-                              // tab, not by switching mode
-                              if (editingTreatment) {
+                            // Simple mode has no Medications tab to show linked medications
+                            if (value === 'simple' && editingTreatment) {
+                              const block = getSavedSimpleModeBlock();
+                              if (block) {
                                 notifications.show({
                                   message: block,
                                   color: 'yellow',

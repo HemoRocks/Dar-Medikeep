@@ -43,6 +43,7 @@ import { usePagination } from '../../../hooks/usePagination';
 import ViewModalFooter from '../../shared/ViewModalFooter';
 import NotesView from '../../shared/NotesView';
 import confirmDialog from '../../../family/confirmDialog'; // FAMILY: app-styled confirm
+import FieldLabel from '../../shared/FieldLabel';
 import DetailModal from '../../../family/DetailModal'; // FAMILY (G4): side pane on wide screens
 
 const SymptomViewModal = ({

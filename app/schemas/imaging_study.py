@@ -347,3 +347,16 @@ class ViewerMeasurements(BaseModel):
     )
 
     model_config = ConfigDict(extra="forbid")
+
+
+class ViewerMeasurementResponse(BaseModel):
+    imageIndex: int
+    tool: str
+    points: List[Tuple[float, float, float]]
+
+
+class ViewerMeasurementsResponse(BaseModel):
+    """Read existing annotations independently of current write limits."""
+
+    revision: int
+    measurements: List[ViewerMeasurementResponse]

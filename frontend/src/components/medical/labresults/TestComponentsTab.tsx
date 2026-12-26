@@ -45,6 +45,7 @@ import {
 } from '../../../services/api/labTestComponentApi';
 import { useCurrentPatient } from '../../../hooks/useGlobalData';
 import logger from '../../../services/logger';
+import { getUserFriendlyError } from '../../../constants/errorMessages';
 import confirmDialog from '../../../family/confirmDialog'; // FAMILY: app-styled confirm
 
 interface TestComponentsTabProps {

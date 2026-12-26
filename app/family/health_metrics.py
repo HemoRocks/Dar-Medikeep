@@ -20,7 +20,7 @@ by kind, for the charts on /activity.
 from __future__ import annotations
 
 from collections import defaultdict
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from typing import Dict, Iterable, List, Optional, Tuple
 
 from fastapi import APIRouter, Depends, Query
@@ -69,7 +69,7 @@ def _time(text) -> Optional[datetime]:
         when = datetime.fromisoformat(str(text).replace("Z", ""))
     except (TypeError, ValueError):
         return None
-    return when.replace(tzinfo=None, microsecond=0)
+    return when.replace(tzinfo=timezone.utc, microsecond=0)
 
 
 def _num(value) -> Optional[float]:

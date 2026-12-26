@@ -1,8 +1,9 @@
 """FAMILY: fingerprint sign-in keys of the Dar Android app (app/family/device_keys.py)."""
 
-from sqlalchemy import Column, DateTime, ForeignKey, Integer, LargeBinary, String
+from sqlalchemy import Column, ForeignKey, Integer, LargeBinary, String
 
 from app.models.base import Base, get_utc_now
+from app.models.types import UtcDateTime
 
 
 class FamilyDeviceKey(Base):
@@ -18,5 +19,5 @@ class FamilyDeviceKey(Base):
     # the public half, X.509 SubjectPublicKeyInfo (DER), EC P-256
     public_key = Column(LargeBinary, nullable=False)
     name = Column(String(100), nullable=False)
-    created_at = Column(DateTime, default=get_utc_now, nullable=False)
-    last_used_at = Column(DateTime, nullable=True)
+    created_at = Column(UtcDateTime, default=get_utc_now, nullable=False)
+    last_used_at = Column(UtcDateTime, nullable=True)

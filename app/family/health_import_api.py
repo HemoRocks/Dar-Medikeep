@@ -54,7 +54,7 @@ def _existing_times(db: Session, patient_id: int, source: str) -> set:
         .filter(Vitals.patient_id == patient_id, Vitals.import_source == source)
         .all()
     )
-    return {r[0].replace(microsecond=0) for r in rows if r[0]}
+    return {r[0].replace(tzinfo=None, microsecond=0) for r in rows if r[0]}
 
 
 def _latest(readings) -> Dict[str, Dict]:
@@ -395,7 +395,7 @@ def save_connect(
         )
         .all()
     )
-    seen_times = {r.recorded_date.replace(microsecond=0) for r in rows if r.recorded_date}
+    seen_times = {r.recorded_date.replace(tzinfo=None, microsecond=0) for r in rows if r.recorded_date}
     # one row per day for daily readings: a day that has one keeps it
     seen_daily = {
         (r.recorded_date.date(), column)

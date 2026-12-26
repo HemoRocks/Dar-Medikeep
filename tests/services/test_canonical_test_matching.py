@@ -581,7 +581,9 @@ class TestOgttInsulinProthrombinActivityUrineClarityHsCrpAnionGapAndHPylori:
             ("TP %", "Prothrombin Activity"),
             ("Clarity Ur", "Urine Clarity"),
             ("Clarity of Urine", "Urine Clarity"),
-            ("Urine Appearance", "Urine Clarity"),
+            # Dar has a separate coded entry for appearance.
+            ("Urine Appearance", "Urine Appearance"),
+            ("Appearance, Urine", "Urine Appearance"),
             ("Urine Turbidity", "Urine Clarity"),
             ("hsCRP", "High-Sensitivity C-Reactive Protein"),
             ("hs-CRP", "High-Sensitivity C-Reactive Protein"),

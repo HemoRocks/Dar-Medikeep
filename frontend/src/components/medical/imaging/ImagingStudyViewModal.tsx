@@ -42,6 +42,7 @@ import type {
   ImagingStudy,
   LinkOption,
 } from '../../../types/imaging';
+import FieldLabel from '../../shared/FieldLabel';
 import DetailModal from '../../../family/DetailModal'; // FAMILY (G4): side pane on wide screens
 
 interface ImagingStudyViewModalProps {

@@ -63,6 +63,7 @@ from app.schemas.imaging_study import (
     ImagingStudyResponse,
     ImagingStudyUpdate,
     ViewerMeasurements,
+    ViewerMeasurementsResponse,
 )
 from app.services.attachment_cleanup import cleanup_attachments, find_record_attachments
 from app.services.generic_entity_file_service import GenericEntityFileService
@@ -680,7 +681,7 @@ def _get_accessible_series(
 
 @router.get(
     "/{study_id}/series/{series_id}/measurements",
-    response_model=ViewerMeasurements,
+    response_model=ViewerMeasurementsResponse,
 )
 def read_series_measurements(
     *,
@@ -714,7 +715,7 @@ def read_series_measurements(
 
 @router.put(
     "/{study_id}/series/{series_id}/measurements",
-    response_model=ViewerMeasurements,
+    response_model=ViewerMeasurementsResponse,
 )
 def update_series_measurements(
     *,

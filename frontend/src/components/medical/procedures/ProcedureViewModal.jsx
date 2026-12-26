@@ -32,6 +32,7 @@ import RecordLinkTabButtons from '../../shared/RecordLinkTabButtons';
 import { rememberEditTab } from '../../../utils/editTabHandoff';
 import ViewModalFooter from '../../shared/ViewModalFooter';
 import NotesView from '../../shared/NotesView';
+import FieldLabel from '../../shared/FieldLabel';
 import DetailModal from '../../../family/DetailModal'; // FAMILY (G4): side pane on wide screens
 
 const ProcedureViewModal = ({

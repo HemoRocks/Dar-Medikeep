@@ -87,7 +87,20 @@
       "item": "Élément {{number}}",
       "privateTag": "Balise privée",
       "unknownTag": "Balise inconnue"
-    }
+    },
+    "storage": {
+      "loading": "Chargement des mesures",
+      "loaded": "Mes mesures ({{total}})",
+      "saving": "Enregistrement",
+      "saved": "Enregistrées sur mon compte ({{total}})",
+      "loadError": "Mesures indisponibles. Dessin désactivé.",
+      "saveError": "Mesures non enregistrées",
+      "conflict": "Modifications ailleurs. Rechargez les mesures."
+    },
+    "retry": "Réessayer",
+    "nextMeasured": "Image mesurée suivante",
+    "confirmClear": "Supprimer toutes vos mesures de cette série ?",
+    "unsaved": "Les modifications peuvent être perdues. Quitter la série ?"
   },
   "form": {
     "title": "Modifier l'examen d'imagerie",

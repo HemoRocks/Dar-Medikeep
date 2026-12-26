@@ -87,7 +87,20 @@
       "item": "Elemento {{number}}",
       "privateTag": "Etiqueta privada",
       "unknownTag": "Etiqueta desconhecida"
-    }
+    },
+    "storage": {
+      "loading": "A carregar medições",
+      "loaded": "As minhas medições ({{total}})",
+      "saving": "A guardar",
+      "saved": "Guardadas na minha conta ({{total}})",
+      "loadError": "Medições indisponíveis. Desenho desativado.",
+      "saveError": "Medições não guardadas",
+      "conflict": "Alterações externas. Recarregue as medições."
+    },
+    "retry": "Tentar novamente",
+    "nextMeasured": "Próxima imagem medida",
+    "confirmClear": "Eliminar todas as suas medições desta série?",
+    "unsaved": "Pode perder alterações. Sair da série?"
   },
   "form": {
     "title": "Editar exame de imagem",

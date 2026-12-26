@@ -30,6 +30,7 @@ import NotesView from '../../shared/NotesView';
 import UpcomingVisitBadge from './UpcomingVisitBadge';
 import { withStartTime } from '../../../utils/upcomingVisits';
 import { formatReminderOffset } from '../../../utils/visitReminders';
+import FieldLabel from '../../shared/FieldLabel';
 import DetailModal from '../../../family/DetailModal'; // FAMILY (G4): side pane on wide screens
 
 const VisitViewModal = ({

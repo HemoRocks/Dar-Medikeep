@@ -8,7 +8,6 @@ from sqlalchemy import (
     Boolean,
     Column,
     Date,
-    DateTime,
     ForeignKey,
     Integer,
     String,
@@ -16,6 +15,7 @@ from sqlalchemy import (
 )
 
 from app.models.base import Base, get_utc_now
+from app.models.types import UtcDateTime
 
 
 class FamilyDoseLog(Base):
@@ -48,7 +48,7 @@ class FamilyDoseLog(Base):
     recorded_by_user_id = Column(
         Integer, ForeignKey("users.id", ondelete="SET NULL"), nullable=True
     )
-    recorded_at = Column(DateTime, default=get_utc_now, nullable=False)
+    recorded_at = Column(UtcDateTime, default=get_utc_now, nullable=False)
 
 
 class FamilyCaregiverAlert(Base):
@@ -71,5 +71,5 @@ class FamilyCaregiverAlert(Base):
     )
     grace_minutes = Column(Integer, nullable=False, default=60)
     enabled = Column(Boolean, nullable=False, default=True)
-    created_at = Column(DateTime, default=get_utc_now, nullable=False)
-    updated_at = Column(DateTime, default=get_utc_now, onupdate=get_utc_now, nullable=False)
+    created_at = Column(UtcDateTime, default=get_utc_now, nullable=False)
+    updated_at = Column(UtcDateTime, default=get_utc_now, onupdate=get_utc_now, nullable=False)

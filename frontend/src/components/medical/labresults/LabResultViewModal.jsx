@@ -239,7 +239,7 @@ const LabResultViewModal = ({
                           <Stack gap="xs">
                             <FieldLabel>
                               {t('shared:labels.category', 'Category')}
-                            </Text>
+                            </FieldLabel>
                             <Text
                               c={labResult.test_category ? 'inherit' : 'dimmed'}
                             >
@@ -307,7 +307,7 @@ const LabResultViewModal = ({
                           <Stack gap="xs">
                             <FieldLabel>
                               {t('shared:labels.doctor', 'Doctor')}
-                            </Text>
+                            </FieldLabel>
                             <Text
                               c={
                                 labResult.practitioner_id ? 'inherit' : 'dimmed'

@@ -213,9 +213,9 @@ class ImagingSeriesMeasurements(Base):
     revision = Column(Integer, nullable=False, default=0)
     measurements = Column(JSON, nullable=False, default=list)
 
-    created_at = Column(DateTime, default=get_utc_now, nullable=False)
+    created_at = Column(UtcDateTime, default=get_utc_now, nullable=False)
     updated_at = Column(
-        DateTime, default=get_utc_now, onupdate=get_utc_now, nullable=False
+        UtcDateTime, default=get_utc_now, onupdate=get_utc_now, nullable=False
     )
 
     series = orm_relationship("ImagingSeries", back_populates="measurement_sets")

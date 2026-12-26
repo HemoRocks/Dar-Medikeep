@@ -14,7 +14,6 @@
  */
 import i18n from 'i18next';
 
-const t = (key, options) => i18n.t(`family:files.${key}`, options);
 
 export function isIOS(ua = navigator.userAgent, touchPoints = navigator.maxTouchPoints) {
   return (
@@ -166,15 +165,15 @@ function showFileSheet({ name, load, view = false }) {
   root.dir = document.documentElement.dir || 'ltr';
 
   const bar = el('div', 'dar-file-sheet-bar');
-  const back = el('button', 'dar-file-back', t('back'));
+  const back = el('button', 'dar-file-back', i18n.t('family:files.back'));
   back.type = 'button';
   back.addEventListener('click', closeSheet);
-  const title = el('p', 'dar-file-sheet-name', name || t('file'));
+  const title = el('p', 'dar-file-sheet-name', name || i18n.t('family:files.file'));
   title.id = 'dar-file-sheet-title';
   bar.append(back, title);
 
   const body = el('div', 'dar-file-sheet-body');
-  const status = el('p', 'dar-file-sheet-status', t('loading'));
+  const status = el('p', 'dar-file-sheet-status', i18n.t('family:files.loading'));
   status.setAttribute('role', 'status');
   body.append(status);
   root.append(bar, body);
@@ -209,7 +208,7 @@ function showFileSheet({ name, load, view = false }) {
     viewer.src = objectUrl;
     body.append(viewer);
     if (canShareFile(file)) {
-      const share = el('button', 'dar-file-share-small', t('share'));
+      const share = el('button', 'dar-file-share-small', i18n.t('family:files.share'));
       share.type = 'button';
       share.addEventListener('click', () => shareFile(file, status));
       bar.append(share);
@@ -218,7 +217,7 @@ function showFileSheet({ name, load, view = false }) {
 
   const shareFile = (file, where) =>
     navigator.share({ files: [file], title: file.name }).catch(err => {
-      if (err?.name !== 'AbortError' && where) where.textContent = t('shareFailed');
+      if (err?.name !== 'AbortError' && where) where.textContent = i18n.t('family:files.shareFailed');
     });
 
   Promise.resolve()
@@ -232,27 +231,27 @@ function showFileSheet({ name, load, view = false }) {
         return;
       }
       body.replaceChildren();
-      body.append(el('h2', 'dar-file-sheet-title', t('ready')));
+      body.append(el('h2', 'dar-file-sheet-title', i18n.t('family:files.ready')));
       const actions = el('div', 'dar-file-sheet-actions');
       if (canShareFile(file)) {
-        const share = el('button', 'dar-file-primary', t('saveOrShare'));
+        const share = el('button', 'dar-file-primary', i18n.t('family:files.saveOrShare'));
         share.type = 'button';
         share.addEventListener('click', () => shareFile(file, hint));
         actions.append(share);
       }
       if (viewable(file.type)) {
-        const open = el('button', 'dar-file-secondary', t('open'));
+        const open = el('button', 'dar-file-secondary', i18n.t('family:files.open'));
         open.type = 'button';
         open.addEventListener('click', () => openHere(file));
         actions.append(open);
       }
-      const hint = el('p', 'dar-file-sheet-hint', t('hint'));
+      const hint = el('p', 'dar-file-sheet-hint', i18n.t('family:files.hint'));
       body.append(actions);
       if (actions.querySelector('.dar-file-primary')) body.append(hint);
       actions.querySelector('button')?.focus();
     })
     .catch(() => {
-      if (sheet === mine) status.textContent = t('failed');
+      if (sheet === mine) status.textContent = i18n.t('family:files.failed');
     });
 }
 
@@ -352,7 +351,7 @@ function installStandaloneFiles() {
       showFileSheet({
         name: '',
         view: true,
-        load: () => fetchFile(target, t('file')),
+        load: () => fetchFile(target, i18n.t('family:files.file')),
       });
       // Callers only check for null (a blocked pop-up).
       return { closed: false, close: closeSheet, focus() {}, blur() {} };

@@ -6,7 +6,7 @@
 import { Modal } from '@mantine/core';
 import { DETAIL_PANE_PROPS, useDetailPane } from './detailPane';
 
-export default function DetailModal({ styles, ...props }) {
+export default function DetailModal({ styles = undefined, ...props }) {
   const asPane = useDetailPane();
   if (!asPane) return <Modal styles={styles} {...props} />;
   return (

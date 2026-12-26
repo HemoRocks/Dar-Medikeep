@@ -87,6 +87,8 @@ const DocumentManagerContent = ({
   const handleImagingFilesChanged = useCallback(() => {
     noteFilesChanged?.();
     loadFiles?.({ background: true });
+    // A conversion can link the new study to this record
+    reloadLinkCounts();
   }, [noteFilesChanged, loadFiles]);
 
   // logger.debug('document_manager_with_progress_render', 'DocumentManagerWithProgress rendering', {

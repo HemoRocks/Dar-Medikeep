@@ -40,6 +40,7 @@ import { formatBloodPressure } from '../../../utils/formatBloodPressure';
 import ViewModalFooter from '../../shared/ViewModalFooter';
 import NotesView from '../../shared/NotesView';
 import { glucoseDisplay } from '../../../family/glucose'; // FAMILY
+import FieldLabel from '../../shared/FieldLabel';
 import DetailModal from '../../../family/DetailModal'; // FAMILY (G4): side pane on wide screens
 
 // BMI conversion factor for imperial units (pounds and inches)

@@ -87,7 +87,20 @@
       "item": "Elemento {{number}}",
       "privateTag": "Etiqueta privada",
       "unknownTag": "Etiqueta desconocida"
-    }
+    },
+    "storage": {
+      "loading": "Cargando medidas",
+      "loaded": "Mis medidas ({{total}})",
+      "saving": "Guardando",
+      "saved": "Guardadas en mi cuenta ({{total}})",
+      "loadError": "Medidas no disponibles. Dibujo desactivado.",
+      "saveError": "Medidas sin guardar",
+      "conflict": "Cambios externos. Vuelva a cargar las medidas."
+    },
+    "retry": "Reintentar",
+    "nextMeasured": "Siguiente imagen medida",
+    "confirmClear": "¿Eliminar todas sus medidas de esta serie?",
+    "unsaved": "Puede perder cambios. ¿Salir de la serie?"
   },
   "form": {
     "title": "Editar estudio de imagen",
