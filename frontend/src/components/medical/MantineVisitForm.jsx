@@ -52,7 +52,7 @@ const MantineVisitForm = ({
   formData,
   onInputChange,
   onSubmit,
-  practitioners = [],
+  practitioners = /** @type {Array<{id: number, name: string, specialty?: string}>} */ ([]),
   editingVisit = null,
   isLoading = false,
   statusMessage,

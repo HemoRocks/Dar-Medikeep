@@ -53,7 +53,7 @@ const ImmunizationFormWrapper = ({
   onInputChange,
   onSubmit,
   editingImmunization = null,
-  practitioners = [],
+  practitioners = /** @type {Array<{id: number, name: string, specialty?: string}>} */ ([]),
   isLoading = false,
   statusMessage,
   onDocumentManagerRef,

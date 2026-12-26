@@ -61,7 +61,7 @@ function shortStatusLabel(
 const QualitativeChart: React.FC<{ trendData: TrendResponse }> = ({
   trendData,
 }) => {
-  const { t } = useTranslation(['medical', 'shared']);
+  const { t } = useTranslation(['medical', 'shared', 'labresults']);
   const chartData = useMemo(() => {
     return trendData.data_points
       .map(point => {
@@ -204,7 +204,7 @@ const QualitativeChart: React.FC<{ trendData: TrendResponse }> = ({
 const StatusChart: React.FC<{ trendData: TrendResponse }> = ({
   trendData,
 }) => {
-  const { t } = useTranslation(['medical', 'shared']);
+  const { t } = useTranslation(['medical', 'shared', 'labresults']);
 
   // Points with neither date can't be plotted at all (see chartData below) -
   // exclude them here too, otherwise a status that only appears on an
@@ -357,7 +357,7 @@ const StatusChart: React.FC<{ trendData: TrendResponse }> = ({
 const TestComponentTrendChart: React.FC<TestComponentTrendChartProps> = ({
   trendData,
 }) => {
-  const { t } = useTranslation(['medical', 'shared']);
+  const { t } = useTranslation(['medical', 'shared', 'labresults']);
   const chartData = useMemo(() => {
     return trendData.data_points
       .map(point => {

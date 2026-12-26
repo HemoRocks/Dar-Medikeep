@@ -45,7 +45,7 @@ vi.mock('../PatientSharingModal', () => ({ default: () => null }));
 describe('PatientSelector minimized view', () => {
   it('opens the create patient modal from the switch menu', async () => {
     const user = userEvent.setup();
-    render(<PatientSelector compact={true} />);
+    render(<PatientSelector currentPatientId={undefined} onPatientChange={undefined} compact={true} />);
 
     await user.click(await screen.findByLabelText('Switch patient'));
     await user.click(await screen.findByText('Add New Patient'));

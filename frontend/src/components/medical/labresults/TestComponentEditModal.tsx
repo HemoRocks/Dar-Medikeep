@@ -79,7 +79,7 @@ const TestComponentEditModal: React.FC<TestComponentEditModalProps> = ({
   onClose,
   onSubmit,
 }) => {
-  const { t } = useTranslation(['common', 'shared']);
+  const { t } = useTranslation(['common', 'shared', 'labresults']);
   const [formData, setFormData] = useState<Partial<LabTestComponent>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -276,7 +276,7 @@ const TestComponentEditModal: React.FC<TestComponentEditModalProps> = ({
       // Only suggest if category is currently empty
       if (prev.category) return prev;
 
-      const suggestedCategory = suggestCategory(formData.test_name);
+      const suggestedCategory = suggestCategory(formData.test_name ?? '');
       if (suggestedCategory) {
         return { ...prev, category: suggestedCategory };
       }
@@ -484,7 +484,7 @@ const TestComponentEditModal: React.FC<TestComponentEditModalProps> = ({
                     'labresults:testComponents.editModal.placeholders.value',
                     'Enter test value'
                   )}
-                  value={formData.value}
+                  value={formData.value ?? ''}
                   onChange={value =>
                     setFormData(prev => ({ ...prev, value: value as number }))
                   }
@@ -588,8 +588,8 @@ const TestComponentEditModal: React.FC<TestComponentEditModalProps> = ({
               data={QUALITATIVE_SELECT_OPTIONS}
               value={formData.qualitative_value || null}
               onChange={value => {
-                const qv = value || undefined;
-                let autoStatus: string | undefined;
+                const qv = (value || undefined) as LabTestComponent['qualitative_value'];
+                let autoStatus: LabTestComponent['status'];
                 if (qv === 'positive' || qv === 'detected')
                   autoStatus = 'abnormal';
                 else if (qv === 'negative' || qv === 'undetected')

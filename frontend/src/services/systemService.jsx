@@ -7,7 +7,6 @@ import { env } from '../config/env';
 
 /**
  * Get application version information
- * @returns {Promise<Object>} Version information including app name and version
  */
 export const getVersionInfo = async () => {
   // Try the proxied version endpoint first
@@ -45,7 +44,6 @@ export const getSystemHealth = async () => {
 /**
  * Get application release notes from GitHub
  * @param {number} limit - Maximum number of releases to return
- * @returns {Promise<Object>} Release notes, current and newer version, and the pop-up setting
  */
 export const getReleaseNotes = async (limit = 10) => {
   let response = await fetch(`/api/v1/system/releases?limit=${limit}`);

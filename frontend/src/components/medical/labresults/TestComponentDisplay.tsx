@@ -61,7 +61,7 @@ const TestComponentDisplay: React.FC<TestComponentDisplayProps> = ({
   onTrendClick,
   onError,
 }) => {
-  const { t } = useTranslation(['medical', 'common', 'shared']);
+  const { t } = useTranslation(['medical', 'common', 'shared', 'labresults']);
   const handleError = (error: Error, context: string) => {
     logger.error('test_component_display_error', {
       message: `Error in TestComponentDisplay: ${context}`,

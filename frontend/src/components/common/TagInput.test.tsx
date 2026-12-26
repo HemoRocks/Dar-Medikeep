@@ -9,7 +9,7 @@ import '@testing-library/jest-dom';
 // TagInput fetches popular/suggested tags on mount; stub the API so tests
 // don't depend on network behaviour.
 const { mockGet } = vi.hoisted(() => ({
-  mockGet: vi.fn(() => Promise.resolve({ data: [] })),
+  mockGet: vi.fn(() => Promise.resolve({ data: [] as string[] })),
 }));
 
 vi.mock('../../services/api', () => ({

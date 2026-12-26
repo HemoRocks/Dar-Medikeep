@@ -1,3 +1,4 @@
+import dayjs from 'dayjs';
 /**
  * TestComponentCatalog - Main catalog view showing one card per unique test name
  * across all lab results for a patient. Includes search, filters, category grouping,
@@ -452,7 +453,7 @@ const TestComponentCatalog: React.FC<TestComponentCatalogProps> = ({
                 <DateInput
                   placeholder={t('labresults:resultsTable.dateFrom', 'Date from')}
                   value={dateFrom}
-                  onChange={(val: Date | null) => setDateFrom(val)}
+                  onChange={val => setDateFrom(val ? dayjs(val).toDate() : null)}
                   size="sm"
                   clearable
                   style={{ flex: '1 1 140px', minWidth: 120 }}
@@ -460,7 +461,7 @@ const TestComponentCatalog: React.FC<TestComponentCatalogProps> = ({
                 <DateInput
                   placeholder={t('labresults:resultsTable.dateTo', 'Date to')}
                   value={dateTo}
-                  onChange={(val: Date | null) => setDateTo(val)}
+                  onChange={val => setDateTo(val ? dayjs(val).toDate() : null)}
                   size="sm"
                   clearable
                   style={{ flex: '1 1 140px', minWidth: 120 }}

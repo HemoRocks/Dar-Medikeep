@@ -66,7 +66,8 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
       try {
         await i18n.changeLanguage(normalizedValue);
 
-        logger.info('language_changed', 'User changed language', {
+        logger.info('User changed language', {
+          event: 'language_changed',
           component: 'LanguageSwitcher',
           newLanguage: normalizedValue,
           previousLanguage: previousLanguage,
@@ -75,19 +76,13 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
         // Save to backend via UserPreferencesContext
         try {
           await updatePreferences({ language: normalizedValue });
-          logger.info(
-            'language_saved_to_backend',
-            'Language preference saved to backend',
-            {
-              component: 'LanguageSwitcher',
-              language: normalizedValue,
-            }
-          );
+          logger.info('Language preference saved to backend', {
+            event: 'language_saved_to_backend',
+            component: 'LanguageSwitcher',
+            language: normalizedValue,
+          });
         } catch (backendError) {
-          logger.error(
-            'language_backend_save_failed',
-            'Failed to save language to backend',
-            {
+          logger.error('Failed to save language to backend', { event: 'language_backend_save_failed',
               component: 'LanguageSwitcher',
               language: normalizedValue,
               error:
@@ -109,7 +104,8 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
         // Revert local state on failure
         setSelectedLanguage(previousLanguage);
 
-        logger.error('language_change_failed', 'Failed to change language', {
+        logger.error('Failed to change language', {
+          event: 'language_change_failed',
           component: 'LanguageSwitcher',
           targetLanguage: normalizedValue,
           error: error instanceof Error ? error.message : 'Unknown error',

@@ -5,7 +5,7 @@ import IntegrationSettingsCard from './IntegrationSettingsCard';
 const renderCard = (props = {}) => {
   const onTestConnection = vi.fn();
   render(
-    <IntegrationSettingsCard
+    <IntegrationSettingsCard hasTokenSaved={false} testingConnection={false} connectionStatus={null}
       name="Paperless"
       enabled
       onEnabledChange={vi.fn()}

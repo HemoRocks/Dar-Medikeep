@@ -71,7 +71,6 @@ export function useCurrentPatient(autoFetch = true) {
 /**
  * Hook for accessing practitioners list with automatic caching
  * @param {boolean} autoFetch - Whether to automatically fetch data on mount
- * @returns {object} Practitioners data, loading state, error, and refresh function
  */
 export function usePractitioners(autoFetch = true) {
   const {

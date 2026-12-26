@@ -34,6 +34,35 @@ import StorageBackendSelector from './StorageBackendSelector';
  * when only internal state changes (like progress tracking) occur.
  */
 const RenderModeContent = memo(
+  /**
+   * @param {{
+   *   mode?: string,
+   *   loading?: boolean,
+   *   files?: object,
+   *   paperlessLoading?: boolean,
+   *   selectedStorageBackend?: string,
+   *   onStorageBackendChange?: Function,
+   *   paperlessSettings?: object,
+   *   syncStatus?: object,
+   *   syncLoading?: boolean,
+   *   pendingFiles?: object,
+   *   pendingLinks?: object,
+   *   filesToDelete?: object,
+   *   onUploadModalOpen?: Function,
+   *   onLinkModalOpen?: Function,
+   *   onPapraLinkModalOpen?: Function,
+   *   onCheckSyncStatus?: Function,
+   *   onDownloadFile?: Function,
+   *   onViewFile?: Function,
+   *   onConvertToImaging?: Function,
+   *   onMarkFileForDeletion?: Function,
+   *   onUnmarkFileForDeletion?: Function,
+   *   onRemovePendingFile?: Function,
+   *   onPendingFileDescriptionChange?: Function,
+   *   onRemovePendingLink?: Function,
+   *   onPendingLinkDescriptionChange?: Function
+   * }} props
+   */
   ({
     mode,
     loading,

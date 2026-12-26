@@ -33,7 +33,7 @@ vi.mock('../practitioners/PractitionerSelectWithCreate', () => ({
         id="mock-prac-select"
         value={value ?? ''}
         onChange={e => onChange(e.target.value || null)}
-        placeholder={placeholder}
+        {...{ placeholder }}
       >
         <option value="">--</option>
         <option value="1">Dr. Smith - General Practice</option>

@@ -71,7 +71,7 @@ const TestComponentStats: React.FC<TestComponentStatsProps> = ({
   loading = false,
   onError,
 }) => {
-  const { t } = useTranslation(['medical', 'shared']);
+  const { t } = useTranslation(['medical', 'shared', 'labresults']);
   const handleError = useCallback(
     (error: Error, context: string) => {
       logger.error('test_component_stats_error', {

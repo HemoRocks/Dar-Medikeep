@@ -77,7 +77,7 @@ describe('getTemplateRowsForPanel', () => {
     panelNames.forEach(name => {
       const rows = getTemplateRowsForPanel(name);
       rows!.forEach(r =>
-        expect(VALID_BACKEND_CATEGORIES.has(r.category), `category "${r.category}" in ${name}`).toBe(true)
+        expect(VALID_BACKEND_CATEGORIES.has(r.category ?? ''), `category "${r.category}" in ${name}`).toBe(true)
       );
     });
   });

@@ -68,6 +68,10 @@ import {
 } from '../../../utils/vitalDataAggregation';
 
 // Maps vital types to their corresponding measurement types for unit conversion
+function unwrapVitals<T>(records: T[] | { data?: T[] }) {
+  return Array.isArray(records) ? records : records?.data ?? [];
+}
+
 const CONVERTIBLE_VITAL_TYPES: Partial<
   Record<VitalType, 'weight' | 'temperature'>
 > = {
@@ -215,9 +219,7 @@ const VitalTrendsPanel: React.FC<VitalTrendsPanelProps> = ({
           );
         }
 
-        const recordsArray = Array.isArray(records)
-          ? records
-          : records?.data || [];
+        const recordsArray = unwrapVitals(records);
 
         // Check for duplicates to detect pagination issues
         let newRecordsCount = 0;
@@ -312,7 +314,7 @@ const VitalTrendsPanel: React.FC<VitalTrendsPanelProps> = ({
             // Calculate BMI from weight and patient height
             value = calculateBMI(vital.weight, patientHeight);
           } else {
-            value = config.getValue(vital);
+            value = config.getValue(vital)!; // Missing values were filtered above.
           }
           const secondaryValue = config.getSecondaryValue
             ? config.getSecondaryValue(vital)
@@ -468,7 +470,7 @@ const VitalTrendsPanel: React.FC<VitalTrendsPanelProps> = ({
 
     // Determine display unit based on user preference
     const displayUnit = measurementType
-      ? unitLabels[unitSystem][measurementType]
+      ? unitLabels[unitSystem === 'metric' ? 'metric' : 'imperial'][measurementType]
       : rawTrendData.base_unit;
 
     // Calculate statistics from converted values

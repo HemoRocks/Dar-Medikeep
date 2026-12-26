@@ -106,7 +106,7 @@ const TestComponentTrendsPanel: React.FC<TestComponentTrendsPanelProps> = ({
   onEditLegacyResult,
   onDeleteLegacyResult,
 }) => {
-  const { t } = useTranslation(['medical', 'shared']);
+  const { t } = useTranslation(['medical', 'shared', 'labresults']);
   const [trendData, setTrendData] = useState<TrendResponse | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);

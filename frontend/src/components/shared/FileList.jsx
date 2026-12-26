@@ -38,17 +38,17 @@ import { isImagingAttachment } from '../../constants/imagingConstants';
 import { useDateFormat } from '../../hooks/useDateFormat';
 
 const FileList = ({
-  files = [],
-  filesToDelete = [],
+  files = /** @type {Record<string, unknown>[]} */ ([]),
+  filesToDelete = /** @type {unknown[]} */ ([]),
   syncStatus = {}, // Object mapping file.id to sync status
   showActions = true,
   showDescriptions = true,
-  onDownload,
-  onDelete,
-  onPreview,
-  onRestore,
-  onView,
-  onConvertToImaging,
+  onDownload = /** @type {Function | undefined} */ (undefined),
+  onDelete = /** @type {Function | undefined} */ (undefined),
+  onPreview = /** @type {Function | undefined} */ (undefined),
+  onRestore = /** @type {Function | undefined} */ (undefined),
+  onView = /** @type {Function | undefined} */ (undefined),
+  onConvertToImaging = /** @type {Function | undefined} */ (undefined),
   className = '',
 }) => {
   const { formatDate } = useDateFormat();

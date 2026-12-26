@@ -55,7 +55,7 @@ const InjuryFormWrapper = ({
   formData,
   onInputChange,
   onSubmit,
-  practitionersOptions = [],
+  practitionersOptions = /** @type {Array<{id: number, name: string, specialty?: string}>} */ ([]),
   practitionersLoading: _practitionersLoading = false,
   injuryTypes = [],
   injuryTypesLoading = false,
@@ -63,7 +63,7 @@ const InjuryFormWrapper = ({
   statusMessage,
   onDocumentManagerRef,
   onFileUploadComplete,
-  onPractitionerCreated = undefined,
+  onPractitionerCreated = /** @type {Function | undefined} */ (undefined),
 }) => {
   // Translation hooks
   const { t } = useTranslation(['medical', 'common', 'shared']);

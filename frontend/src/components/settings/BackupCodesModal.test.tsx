@@ -68,7 +68,7 @@ describe('BackupCodesModal', () => {
   });
 
   test('downloads the codes as a text file', async () => {
-    const createObjectURL = vi.fn(() => 'blob:codes');
+    const createObjectURL = vi.fn((_blob: Blob) => 'blob:codes');
     vi.stubGlobal('URL', { ...URL, createObjectURL, revokeObjectURL: vi.fn() });
     const click = vi
       .spyOn(HTMLAnchorElement.prototype, 'click')

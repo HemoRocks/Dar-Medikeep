@@ -95,19 +95,19 @@ export function SearchResultsHeader({
                     variant="transparent"
                     onClick={() => onTypeToggle(type)}
                     aria-label={t('search.removeTypeFilter', {
-                      type: typeConfig ? t(typeConfig.labelKey) : type,
+                      type: typeConfig ? t(typeConfig.labelKey, type) : type,
                     })}
                   />
                 }
               >
-                {typeConfig ? t(typeConfig.labelKey) : type}
+                {typeConfig ? t(typeConfig.labelKey, type) : type}
               </Badge>
             );
           })}
           {selectedTags.map(tag => (
             <Badge
               key={tag}
-              color={getTagColor(tag)}
+              color={getTagColor(tag) ?? undefined}
               variant="light"
               size="sm"
               leftSection={<IconTag size="0.6rem" />}

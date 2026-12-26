@@ -124,7 +124,7 @@ describe('useReleaseNotes', () => {
       mockUseAuth.mockReturnValue({
         user: null,
         isAuthenticated: false,
-      } as ReturnType<typeof useAuth>);
+      } as unknown as ReturnType<typeof useAuth>);
 
       const { result } = renderHook(() => useReleaseNotes(), {
         wrapper: Wrapper,
@@ -139,9 +139,9 @@ describe('useReleaseNotes', () => {
 
     it('does not fetch data when authenticated but user id is absent', async () => {
       mockUseAuth.mockReturnValue({
-        user: { id: undefined as unknown as string },
+        user: { id: undefined },
         isAuthenticated: true,
-      } as ReturnType<typeof useAuth>);
+      } as unknown as ReturnType<typeof useAuth>);
 
       const { result } = renderHook(() => useReleaseNotes(), {
         wrapper: Wrapper,

@@ -29,7 +29,6 @@ import {
 
 /**
  * Hook that provides date formatting functions using user's preferred format
- * @returns {Object} Date formatting utilities
  */
 export const useDateFormat = () => {
   const { dateFormat } = useUserPreferences();

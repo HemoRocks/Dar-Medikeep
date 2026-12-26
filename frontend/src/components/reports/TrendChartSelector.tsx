@@ -116,27 +116,21 @@ const TrendChartSelector: React.FC<TrendChartSelectorProps> = ({
         if (!controller.signal.aborted && result) {
           setAvailableVitals(result.vital_types || []);
           setAvailableLabTests(result.lab_test_names || []);
-          logger.debug(
-            'trend_chart_available_data_loaded',
-            'Available trend data loaded',
-            {
-              vitalTypeCount: result.vital_types?.length || 0,
-              labTestCount: result.lab_test_names?.length || 0,
-              component: 'TrendChartSelector',
-            }
-          );
+          logger.debug('Available trend data loaded', {
+            event: 'trend_chart_available_data_loaded',
+            vitalTypeCount: result.vital_types?.length || 0,
+            labTestCount: result.lab_test_names?.length || 0,
+            component: 'TrendChartSelector',
+          });
         }
       })
       .catch((err: Error) => {
         if (err.name !== 'AbortError') {
-          logger.debug(
-            'trend_chart_available_data_error',
-            'Failed to fetch available trend data',
-            {
-              error: err.message,
-              component: 'TrendChartSelector',
-            }
-          );
+          logger.debug('Failed to fetch available trend data', {
+            event: 'trend_chart_available_data_error',
+            error: err.message,
+            component: 'TrendChartSelector',
+          });
         }
       })
       .finally(() => {
@@ -171,14 +165,11 @@ const TrendChartSelector: React.FC<TrendChartSelectorProps> = ({
         })
         .catch((err: Error) => {
           if (err.name !== 'AbortError') {
-            logger.debug(
-              'trend_chart_counts_error',
-              'Failed to fetch chart counts',
-              {
-                error: err.message,
-                component: 'TrendChartSelector',
-              }
-            );
+            logger.debug('Failed to fetch chart counts', {
+              event: 'trend_chart_counts_error',
+              error: err.message,
+              component: 'TrendChartSelector',
+            });
           }
         });
     }, 300);

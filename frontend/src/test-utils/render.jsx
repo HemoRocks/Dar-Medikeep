@@ -44,7 +44,7 @@ function render(
     // Mantine theme overrides
     mantineTheme = {},
     // FAMILY: allow interaction tests to opt out of animation timing in jsdom.
-    mantineEnv = undefined,
+    mantineEnv = /** @type {import('@mantine/core').MantineProviderProps['env']} */ (undefined),
     // RTL render options
     ...renderOptions
   } = {}

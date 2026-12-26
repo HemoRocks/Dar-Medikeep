@@ -21,7 +21,7 @@ import AppName from '../../family/AppName'; // FAMILY
  * must set a new password before accessing the rest of the application.
  */
 const ForceChangePassword = () => {
-  const { t } = useTranslation(['settings', 'common']);
+  const { t } = useTranslation(['settings', 'common', 'navigation']);
   const [passwordData, setPasswordData] = useState({
     currentPassword: '',
     newPassword: '',

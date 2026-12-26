@@ -32,7 +32,7 @@ describe('resolvePaperlessAuthMethod', () => {
     [undefined, 'token'],
     [null, 'token'],
   ])('%s displays as %s', (stored, expected) => {
-    expect(resolvePaperlessAuthMethod(stored)).toBe(expected);
+    expect(resolvePaperlessAuthMethod(stored ?? undefined)).toBe(expected);
   });
 });
 

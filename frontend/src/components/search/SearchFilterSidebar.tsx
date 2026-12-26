@@ -1,3 +1,4 @@
+import dayjs from 'dayjs';
 /**
  * SearchFilterSidebar
  * Collapsible filter sidebar for the search results page.
@@ -443,7 +444,7 @@ export function SearchFilterSidebar({
         <DatePickerInput
           type="range"
           value={dateRange}
-          onChange={onDateRangeChange}
+          onChange={([start, end]) => onDateRangeChange([start ? dayjs(start).toDate() : null, end ? dayjs(end).toDate() : null])}
           placeholder={t('search.dateRangePlaceholder')}
           size="xs"
           clearable

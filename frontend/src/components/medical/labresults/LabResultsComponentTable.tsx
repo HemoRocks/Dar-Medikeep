@@ -1,3 +1,4 @@
+import dayjs from 'dayjs';
 import React, { useState, useMemo, useCallback } from 'react';
 import {
   Table,
@@ -429,7 +430,7 @@ const LabResultsComponentTable: React.FC<Props> = ({
               <DateInput
                 placeholder={t('labresults:resultsTable.dateFrom', 'Date from')}
                 value={filters.dateFrom}
-                onChange={(val: Date | null) => setFilters(prev => ({ ...prev, dateFrom: val }))}
+                onChange={val => setFilters(prev => ({ ...prev, dateFrom: val ? dayjs(val).toDate() : null }))}
                 size="sm"
                 clearable
                 style={{ flex: '1 1 140px', minWidth: 120 }}
@@ -437,7 +438,7 @@ const LabResultsComponentTable: React.FC<Props> = ({
               <DateInput
                 placeholder={t('labresults:resultsTable.dateTo', 'Date to')}
                 value={filters.dateTo}
-                onChange={(val: Date | null) => setFilters(prev => ({ ...prev, dateTo: val }))}
+                onChange={val => setFilters(prev => ({ ...prev, dateTo: val ? dayjs(val).toDate() : null }))}
                 size="sm"
                 clearable
                 style={{ flex: '1 1 140px', minWidth: 120 }}

@@ -11,7 +11,7 @@ vi.mock('sanitize-html', () => ({
 // Capture the real sanitize-html for use in the XSS suite.
 // vi.importActual is called at module scope so it resolves before tests run.
 const realSanitizeHtmlPromise = vi.importActual<{
-  default: (typeof import('sanitize-html'))['default'];
+  default: typeof import('sanitize-html');
 }>('sanitize-html');
 
 // The config used by renderReleaseMarkdown — mirrored here so the XSS tests
@@ -31,7 +31,7 @@ const SANITIZE_CONFIG = {
   allowedAttributes: {
     a: ['href', 'target', 'rel'],
   },
-} as const;
+};
 
 describe('renderReleaseMarkdown', () => {
   describe('empty and null input', () => {

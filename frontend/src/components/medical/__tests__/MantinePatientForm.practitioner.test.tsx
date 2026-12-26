@@ -27,7 +27,7 @@ vi.mock('../practitioners/PractitionerSelectWithCreate', () => ({
         id="mock-physician-select"
         value={value ?? ''}
         onChange={e => onChange(e.target.value || null)}
-        placeholder={placeholder}
+        {...{ placeholder }}
         data-practitioner-count={practitioners.length}
         data-value={value ?? 'null'}
       >
@@ -96,6 +96,7 @@ const defaultFormData = {
 };
 
 const defaultProps = {
+  onPhotoChange: undefined,
   formData: defaultFormData,
   onInputChange: vi.fn(),
   onSave: vi.fn(),

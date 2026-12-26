@@ -51,7 +51,7 @@ describe('AllergyViewModal - document errors', () => {
     const onError = vi.fn();
     render(
       <MantineProvider>
-        <AllergyViewModal
+        <AllergyViewModal disableEditTooltip={undefined}
           isOpen
           onClose={vi.fn()}
           allergy={{ id: 1, allergen: 'Peanuts', tags: [] }}
@@ -64,7 +64,7 @@ describe('AllergyViewModal - document errors', () => {
 
     expect(documentManagerProps.current).not.toBeNull();
     // The document manager shows this error inside the dialog itself.
-    documentManagerProps.current?.onError('Failed to load files');
+    (documentManagerProps.current as { onError: (_message: string) => void } | null)?.onError('Failed to load files');
 
     expect(onError).not.toHaveBeenCalled();
   });

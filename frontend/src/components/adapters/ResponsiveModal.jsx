@@ -21,6 +21,18 @@ import logger from '../../services/logger';
  * - Performance: Optimized rendering and portal management
  */
 export const ResponsiveModal = memo(
+  /**
+   * @param {import('@mantine/core').ModalProps & {
+   *   formType?: string,
+   *   medicalContext?: string,
+   *   complexity?: string,
+   *   responsiveSize?: boolean,
+   *   forceFullScreen?: boolean,
+   *   adaptToContent?: boolean,
+   *   withScrollArea?: boolean,
+   *   maxHeight?: string | number
+   * }} props
+   */
   ({
     // Core modal props
     opened = false,

@@ -123,7 +123,7 @@ describe('LabResultsComponentTable', () => {
 
   it('shows empty state when no components provided', () => {
     render(
-      <LabResultsComponentTable
+      <LabResultsComponentTable patientId={1}
         components={[]}
         labResults={defaultLabResults}
         practitioners={defaultPractitioners}
@@ -143,7 +143,7 @@ describe('LabResultsComponentTable', () => {
     ];
 
     render(
-      <LabResultsComponentTable
+      <LabResultsComponentTable patientId={1}
         components={components}
         labResults={defaultLabResults}
         practitioners={defaultPractitioners}
@@ -162,7 +162,7 @@ describe('LabResultsComponentTable', () => {
     ];
 
     render(
-      <LabResultsComponentTable
+      <LabResultsComponentTable patientId={1}
         components={components}
         labResults={defaultLabResults}
         practitioners={defaultPractitioners}
@@ -180,7 +180,7 @@ describe('LabResultsComponentTable', () => {
     ];
 
     render(
-      <LabResultsComponentTable
+      <LabResultsComponentTable patientId={1}
         components={components}
         labResults={defaultLabResults}
         practitioners={defaultPractitioners}
@@ -199,7 +199,7 @@ describe('LabResultsComponentTable', () => {
     ];
 
     render(
-      <LabResultsComponentTable
+      <LabResultsComponentTable patientId={1}
         components={components}
         labResults={defaultLabResults}
         practitioners={defaultPractitioners}
@@ -217,7 +217,7 @@ describe('LabResultsComponentTable', () => {
     ];
 
     render(
-      <LabResultsComponentTable
+      <LabResultsComponentTable patientId={1}
         components={components}
         labResults={defaultLabResults}
         practitioners={defaultPractitioners}
@@ -239,7 +239,7 @@ describe('LabResultsComponentTable', () => {
     ];
 
     render(
-      <LabResultsComponentTable
+      <LabResultsComponentTable patientId={1}
         components={components}
         labResults={defaultLabResults}
         practitioners={defaultPractitioners}
@@ -261,7 +261,7 @@ describe('LabResultsComponentTable', () => {
     const onDelete = vi.fn();
 
     render(
-      <LabResultsComponentTable
+      <LabResultsComponentTable patientId={1}
         components={components}
         labResults={defaultLabResults}
         practitioners={defaultPractitioners}
@@ -296,7 +296,7 @@ describe('LabResultsComponentTable', () => {
     const onDelete = vi.fn();
 
     render(
-      <LabResultsComponentTable
+      <LabResultsComponentTable patientId={1}
         components={components}
         labResults={defaultLabResults}
         practitioners={defaultPractitioners}
@@ -317,7 +317,7 @@ describe('LabResultsComponentTable', () => {
   it('wires the trends panel so editing a status_only trend point routes to the same onEdit as a legacy row in this table (#1025 follow-up)', () => {
     const onEdit = vi.fn();
     render(
-      <LabResultsComponentTable
+      <LabResultsComponentTable patientId={1}
         components={[]}
         labResults={[...defaultLabResults, { id: 42, test_name: 'A1C', practitioner_id: 10 }]}
         practitioners={defaultPractitioners}
@@ -341,7 +341,7 @@ describe('LabResultsComponentTable', () => {
   it('wires the trends panel so deleting a legacy trend point routes to the same onDelete as a legacy row in this table (#1025 follow-up)', () => {
     const onDelete = vi.fn();
     render(
-      <LabResultsComponentTable
+      <LabResultsComponentTable patientId={1}
         components={[]}
         labResults={[...defaultLabResults, { id: 42, test_name: 'A1C', practitioner_id: 10 }]}
         practitioners={defaultPractitioners}
@@ -364,7 +364,7 @@ describe('LabResultsComponentTable', () => {
 
   it('does not wire the trends panel edit route when no onEdit is provided', () => {
     render(
-      <LabResultsComponentTable
+      <LabResultsComponentTable patientId={1}
         components={[]}
         labResults={defaultLabResults}
         practitioners={defaultPractitioners}
@@ -387,7 +387,7 @@ describe('LabResultsComponentTable', () => {
     ];
 
     render(
-      <LabResultsComponentTable
+      <LabResultsComponentTable patientId={1}
         components={components}
         labResults={defaultLabResults}
         practitioners={defaultPractitioners}
@@ -410,7 +410,7 @@ describe('LabResultsComponentTable', () => {
     ];
 
     render(
-      <LabResultsComponentTable
+      <LabResultsComponentTable patientId={1}
         components={components}
         labResults={defaultLabResults}
         practitioners={defaultPractitioners}
@@ -433,7 +433,7 @@ describe('LabResultsComponentTable', () => {
     ];
 
     render(
-      <LabResultsComponentTable
+      <LabResultsComponentTable patientId={1}
         components={components}
         labResults={defaultLabResults}
         practitioners={defaultPractitioners}
@@ -458,7 +458,7 @@ describe('LabResultsComponentTable', () => {
     ];
 
     render(
-      <LabResultsComponentTable
+      <LabResultsComponentTable patientId={1}
         components={components}
         labResults={defaultLabResults}
         practitioners={defaultPractitioners}
@@ -490,7 +490,7 @@ describe('LabResultsComponentTable', () => {
     ];
 
     render(
-      <LabResultsComponentTable
+      <LabResultsComponentTable patientId={1}
         components={components}
         labResults={defaultLabResults}
         practitioners={defaultPractitioners}
@@ -517,7 +517,7 @@ describe('LabResultsComponentTable', () => {
     ];
 
     render(
-      <LabResultsComponentTable
+      <LabResultsComponentTable patientId={1}
         components={components}
         labResults={defaultLabResults}
         practitioners={defaultPractitioners}
@@ -541,7 +541,7 @@ describe('LabResultsComponentTable', () => {
     ];
 
     render(
-      <LabResultsComponentTable
+      <LabResultsComponentTable patientId={1}
         components={components}
         labResults={defaultLabResults}
         practitioners={defaultPractitioners}
@@ -567,7 +567,7 @@ describe('LabResultsComponentTable', () => {
     ];
 
     render(
-      <LabResultsComponentTable
+      <LabResultsComponentTable patientId={1}
         components={components}
         labResults={defaultLabResults}
         practitioners={defaultPractitioners}
@@ -585,7 +585,7 @@ describe('LabResultsComponentTable', () => {
     ];
 
     render(
-      <LabResultsComponentTable
+      <LabResultsComponentTable patientId={1}
         components={components}
         labResults={defaultLabResults}
         practitioners={defaultPractitioners}
@@ -604,7 +604,7 @@ describe('LabResultsComponentTable', () => {
     ];
 
     render(
-      <LabResultsComponentTable
+      <LabResultsComponentTable patientId={1}
         components={components}
         labResults={defaultLabResults}
         practitioners={defaultPractitioners}
@@ -626,7 +626,7 @@ describe('LabResultsComponentTable', () => {
     ];
 
     render(
-      <LabResultsComponentTable
+      <LabResultsComponentTable patientId={1}
         components={components}
         labResults={defaultLabResults}
         practitioners={defaultPractitioners}
@@ -649,7 +649,7 @@ describe('LabResultsComponentTable', () => {
     ];
 
     render(
-      <LabResultsComponentTable
+      <LabResultsComponentTable patientId={1}
         components={components}
         labResults={defaultLabResults}
         practitioners={defaultPractitioners}
@@ -679,7 +679,7 @@ describe('LabResultsComponentTable', () => {
     ];
 
     render(
-      <LabResultsComponentTable
+      <LabResultsComponentTable patientId={1}
         components={components}
         labResults={defaultLabResults}
         practitioners={defaultPractitioners}

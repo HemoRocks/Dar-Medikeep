@@ -18,7 +18,7 @@ const Harness = ({
   onUpdate,
 }: {
   initial: Prefs;
-  onUpdate: ReturnType<typeof vi.fn>;
+  onUpdate: (_next: Prefs) => void;
 }) => {
   const [prefs, setPrefs] = useState<Prefs>(initial);
   return (

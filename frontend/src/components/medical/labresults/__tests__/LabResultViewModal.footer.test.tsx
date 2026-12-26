@@ -21,6 +21,15 @@ const labResult = {
 const renderModal = (overrides = {}) =>
   render(
     <LabResultViewModal
+      fetchLabResultConditions={undefined}
+      navigate={undefined}
+      isBlocking={undefined}
+      onError={undefined}
+      onLabResultUpdated={undefined}
+      fetchLabResultMedications={undefined}
+      fetchLabResultProcedures={undefined}
+      fetchLabResultTreatments={undefined}
+      disableEditTooltip={undefined}
       isOpen
       onClose={vi.fn()}
       onEdit={vi.fn()}

@@ -31,6 +31,7 @@ const tWithFallback: TFunc = (key, fallback) =>
 // A text search result as the search page renders it
 function textRow(groupKey: string, item: Record<string, unknown>) {
   const raw = searchService.formatResultItem(groupKey, item);
+  if (!raw) throw new Error('Unknown search group: ' + groupKey);
   return toSearchRow(raw.type, raw.data, tWithFallback, 'text');
 }
 
@@ -68,7 +69,7 @@ describe('search record type registry', () => {
       });
 
       expect(row).not.toBeNull();
-      expect(row.type).toBe(itemType);
+      expect(row?.type).toBe(itemType);
       expect(getTypeIcon(itemType)).not.toBe(FALLBACK_ICON);
       expect(getRecordRoute(itemType, 7)).toMatch(/^\/[a-z-]+\?view=7$/);
       expect(getItemTitle(itemType, {}, t)).not.toBe('search.fallbacks.record');

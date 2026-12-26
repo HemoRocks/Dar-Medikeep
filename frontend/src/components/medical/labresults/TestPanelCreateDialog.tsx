@@ -1,6 +1,7 @@
 import React, { useState, useRef, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
+  Box,
   Modal,
   Stack,
   Grid,
@@ -285,7 +286,7 @@ const TestPanelCreateDialog: React.FC<TestPanelCreateDialogProps> = ({
       closeOnClickOutside={!isSubmitting}
       closeOnEscape={!isSubmitting}
       zIndex={subDialog?.zIndex ?? 2000}
-      scrollAreaComponent="div"
+      scrollAreaComponent={Box}
       // The loading overlay covers the body, so it covers the whole form when scrolled
       styles={{ body: { position: 'relative' } }}
     >
@@ -351,7 +352,7 @@ const TestPanelCreateDialog: React.FC<TestPanelCreateDialogProps> = ({
               }}
               placeholder={dateInputFormat}
               valueFormat={dateInputFormat}
-              dateParser={dateParser}
+              dateParser={input => dateParser(input) ?? null}
               clearable
               firstDayOfWeek={0}
               popoverProps={{ withinPortal: true, zIndex: 3000 }}
@@ -370,7 +371,7 @@ const TestPanelCreateDialog: React.FC<TestPanelCreateDialogProps> = ({
               }}
               placeholder={dateInputFormat}
               valueFormat={dateInputFormat}
-              dateParser={dateParser}
+              dateParser={input => dateParser(input) ?? null}
               clearable
               firstDayOfWeek={0}
               popoverProps={{ withinPortal: true, zIndex: 3000 }}

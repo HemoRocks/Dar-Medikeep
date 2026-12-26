@@ -1,3 +1,4 @@
+import dayjs from 'dayjs';
 /**
  * TestComponentBulkEntry component for bulk entry of lab test components
  * Allows users to copy/paste lab results and parse them automatically
@@ -325,7 +326,7 @@ const TableRow = React.memo<{
   onRemove: (_index: number) => void;
   getConfidenceColor: (_confidence: number) => string;
 }>(({ index, component, onEdit, onRemove, getConfidenceColor }) => {
-  const { t } = useTranslation(['medical', 'common', 'shared']);
+  const { t } = useTranslation(['medical', 'common', 'shared', 'labresults']);
 
   // Local state for inputs to avoid triggering parent re-renders on every keystroke
   const [localTestName, setLocalTestName] = React.useState(component.test_name);
@@ -603,7 +604,7 @@ const TestComponentBulkEntry: React.FC<TestComponentBulkEntryProps> = ({
   orderedDate,
   onError,
 }) => {
-  const { t } = useTranslation(['medical', 'common', 'shared']);
+  const { t } = useTranslation(['medical', 'common', 'shared', 'labresults']);
   const { dateInputFormat, dateParser } = useDateFormat();
 
   const [rawText, setRawText] = useState('');
@@ -1715,11 +1716,11 @@ SARS-CoV-2: Not Detected`,
                 </Text>
                 <DateInput
                   value={completedDate}
-                  onChange={setCompletedDate}
+                  onChange={val => setCompletedDate(val ? dayjs(val).toDate() : null)}
                   label={t('labresults:bulkEntry.completedDate')}
                   placeholder={dateInputFormat}
                   valueFormat={dateInputFormat}
-                  dateParser={dateParser}
+                  dateParser={input => dateParser(input) ?? null}
                   clearable
                   required
                   allowDeselect={false}

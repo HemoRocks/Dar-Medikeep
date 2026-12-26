@@ -20,6 +20,16 @@ const baseResult = {
 const renderModal = (isGroupedResult: boolean, tags: string[] = ['fasting']) =>
   render(
     <LabResultViewModal
+      fetchLabResultConditions={undefined}
+      navigate={undefined}
+      isBlocking={undefined}
+      onError={undefined}
+      onLabResultUpdated={undefined}
+      fetchLabResultMedications={undefined}
+      fetchLabResultProcedures={undefined}
+      fetchLabResultTreatments={undefined}
+      disableEditTooltip={undefined}
+      onEdit={undefined}
       isOpen
       onClose={vi.fn()}
       labResult={{ ...baseResult, tags }}

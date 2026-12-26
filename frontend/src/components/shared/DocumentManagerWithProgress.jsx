@@ -221,6 +221,20 @@ const DocumentManagerContent = ({
 };
 
 const DocumentManagerWithProgress = React.memo(
+  /**
+   * @param {{
+   *   entityType: string,
+   *   entityId: number,
+   *   mode?: string,
+   *   config?: object,
+   *   onError?: Function,
+   *   onFileCountChange?: Function,
+   *   onUploadPendingFiles?: Function,
+   *   onUploadComplete?: Function,
+   *   className?: string,
+   *   showProgressModal?: boolean
+   * }} props
+   */
   ({
     entityType,
     entityId,

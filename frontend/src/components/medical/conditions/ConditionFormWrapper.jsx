@@ -54,7 +54,7 @@ const ConditionFormWrapper = ({
   onInputChange,
   onSubmit,
   editingCondition = null,
-  practitioners = [],
+  practitioners = /** @type {Array<{id: number, name: string, specialty?: string}>} */ ([]),
   isLoading = false,
   statusMessage,
   onDocumentManagerRef,

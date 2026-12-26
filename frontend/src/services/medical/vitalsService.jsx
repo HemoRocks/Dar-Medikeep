@@ -131,7 +131,6 @@ class VitalsService {
    * @param {number} patientId
    * @param {string} deviceKey - e.g., "dexcom_clarity"
    * @param {File} file - CSV file
-   * @returns {Promise<Object>} Preview response with counts and sample rows
    */
   async previewImport(patientId, deviceKey, file) {
     const formData = new FormData();
@@ -150,7 +149,6 @@ class VitalsService {
    * @param {string} deviceKey
    * @param {File} file - CSV file (re-uploaded)
    * @param {boolean} skipDuplicates
-   * @returns {Promise<Object>} Import result with counts
    */
   async executeImport(patientId, deviceKey, file, skipDuplicates = true) {
     const formData = new FormData();

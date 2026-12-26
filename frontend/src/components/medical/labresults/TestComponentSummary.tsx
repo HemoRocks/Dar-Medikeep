@@ -46,7 +46,7 @@ const TestComponentSummary: React.FC<TestComponentSummaryProps> = ({
   compact = true,
   onError,
 }) => {
-  const { t } = useTranslation(['medical', 'shared']);
+  const { t } = useTranslation(['medical', 'shared', 'labresults']);
   const [stats, setStats] = useState<SummaryStats | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);

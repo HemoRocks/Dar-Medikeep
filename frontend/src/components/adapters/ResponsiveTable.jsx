@@ -46,6 +46,15 @@ import RowContextMenu from '../../family/RowContextMenu'; // FAMILY (G4)
  * - Performance: Memoized rendering, optimized re-renders
  */
 export const ResponsiveTable = memo(
+  /**
+   * @param {{
+   *   data?: object[],
+   *   columns?: object[],
+   *   sortable?: boolean,
+   *   pagination?: boolean,
+   *   allFieldsOnCards?: boolean
+   * }} props
+   */
   ({
     // Core data props
     data = [],

@@ -84,7 +84,7 @@ const VitalsImportModal: React.FC<VitalsImportModalProps> = ({
   patientId,
   onImportComplete,
 }) => {
-  const { t } = useTranslation(['common', 'shared']);
+  const { t } = useTranslation(['common', 'shared', 'vitals']);
   const { formatDateTime, formatDate } = useDateFormat();
 
   // State

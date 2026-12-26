@@ -43,7 +43,7 @@ function ReleaseItem({
               </Badge>
             )}
           </Group>
-          <Text c="dimmed" size="xs" style={{ flexShrink: 0 }}>
+          <Text c="dimmed" size="small" style={{ flexShrink: 0 }}>
             {formatReleaseDate(release.published_at)}
           </Text>
         </Group>
@@ -68,7 +68,7 @@ function ReleaseItem({
           href={release.html_url}
           target="_blank"
           rel="noopener noreferrer"
-          size="xs"
+          size="small"
           mt="sm"
           display="inline-block"
         >
@@ -157,7 +157,7 @@ function ReleaseNotesHistory(): React.ReactElement {
       {releases.length > 1 && (
         <Button
           variant="secondary"
-          size="xs"
+          size="small"
           onClick={() => setExpanded(prev => !prev)}
           style={{ alignSelf: 'center' }}
         >

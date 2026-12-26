@@ -70,7 +70,7 @@ const LabResultFormWrapper = ({
   onInputChange,
   onSubmit,
   editingItem,
-  practitioners = [],
+  practitioners = /** @type {Array<{id: number, name: string, specialty?: string}>} */ ([]),
   isLoading = false,
   onDocumentManagerRef,
   onPendingRelationshipsRef,

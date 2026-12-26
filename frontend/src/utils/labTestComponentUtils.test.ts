@@ -165,6 +165,7 @@ describe('calculateStatus', () => {
 describe('makeLegacyResultHandler', () => {
   const point = {
     id: -42,
+    created_at: '2026-01-01T00:00:00Z',
     result_type: 'status_only' as const,
     status: 'abnormal',
     lab_result: { id: 42, test_name: 'A1C' },

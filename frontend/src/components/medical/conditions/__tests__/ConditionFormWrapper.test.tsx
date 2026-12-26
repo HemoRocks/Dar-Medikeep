@@ -27,7 +27,7 @@ vi.mock('../../practitioners/PractitionerSelectWithCreate', () => ({
         id="mock-practitioner-select"
         value={value ?? ''}
         onChange={e => onChange(e.target.value || null)}
-        placeholder={placeholder}
+        {...{ placeholder }}
       >
         <option value="">--</option>
         <option value="1">Dr. Smith - Surgery</option>
@@ -53,6 +53,10 @@ vi.mock('../../../services/logger', () => ({
 }));
 
 const defaultProps = {
+  statusMessage: undefined,
+  onDocumentManagerRef: undefined,
+  onFileUploadComplete: undefined,
+  navigate: undefined,
   isOpen: true,
   onClose: vi.fn(),
   title: 'Add New Condition',

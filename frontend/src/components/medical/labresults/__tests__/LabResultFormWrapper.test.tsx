@@ -40,7 +40,7 @@ vi.mock('../../practitioners/PractitionerSelectWithCreate', () => ({
         id="mock-practitioner-select"
         value={value ?? ''}
         onChange={e => onChange(e.target.value || null)}
-        placeholder={placeholder}
+        {...{ placeholder }}
       >
         <option value="">--</option>
         <option value="1">Dr. Smith - Internal Medicine</option>
@@ -52,7 +52,7 @@ vi.mock('../../practitioners/PractitionerSelectWithCreate', () => ({
 const mockSetComponents = vi.hoisted(() => vi.fn());
 
 vi.mock('../InlineTestComponentEntry', () => ({
-  default: ({ onRef }) => {
+  default: ({ onRef }: { onRef?: (_methods: object) => void }) => {
     if (onRef)
       onRef({ getComponents: () => [], setComponents: mockSetComponents });
     return <div data-testid="inline-test-component" />;
@@ -179,7 +179,7 @@ vi.mock('../../../shared/RecordVisitsCard', () => ({
 vi.mock('../../../../hooks/useDateFormat', () => ({
   useDateFormat: () => ({
     dateInputFormat: 'MM/DD/YYYY',
-    dateParser: s => new Date(s),
+    dateParser: (s: string) => new Date(s),
   }),
 }));
 vi.mock('../../../../services/logger', () => ({
@@ -187,6 +187,20 @@ vi.mock('../../../../services/logger', () => ({
 }));
 
 const defaultProps = {
+  onDocumentManagerRef: undefined,
+  onPendingRelationshipsRef: undefined,
+  onPendingComponentsRef: undefined,
+  onSwitchToQuickImport: undefined,
+  onFileUploadComplete: undefined,
+  onError: undefined,
+  fetchLabResultConditions: undefined,
+  patientId: undefined,
+  fetchLabResultMedications: undefined,
+  fetchLabResultProcedures: undefined,
+  fetchLabResultTreatments: undefined,
+  navigate: undefined,
+  onAdvancedModeChange: undefined,
+  children: undefined,
   isOpen: true,
   onClose: vi.fn(),
   title: 'Add Lab Result',
@@ -294,7 +308,7 @@ describe('LabResultFormWrapper', () => {
         screen.getByDisplayValue('labresults:category.chemistry')
       ).toBeInTheDocument();
       expect(mockSetComponents).toHaveBeenCalled();
-      const rows = mockSetComponents.mock.calls.at(-1)?.[0];
+      const rows = mockSetComponents.mock.calls.slice(-1)[0]?.[0];
       expect(rows.length).toBeGreaterThan(1);
     });
 
@@ -949,7 +963,7 @@ describe('LabResultFormWrapper', () => {
       );
 
       expect(onPendingRelationshipsRef).toHaveBeenCalled();
-      const methods = onPendingRelationshipsRef.mock.calls.at(-1)[0];
+      const methods = onPendingRelationshipsRef.mock.calls.slice(-1)[0]![0];
       expect(methods.hasPendingRelationships()).toBe(false);
       expect(methods.getPendingRelationships()).toEqual({
         conditions: [],
@@ -1015,7 +1029,7 @@ describe('LabResultFormWrapper', () => {
         await user.click(
           screen.getByRole('button', { name: `add-pending-${key}` })
         );
-        const methods = onPendingRelationshipsRef.mock.calls.at(-1)[0];
+        const methods = onPendingRelationshipsRef.mock.calls.slice(-1)[0]![0];
         expect(methods.hasPendingRelationships()).toBe(true);
         expect(methods.getPendingRelationships()[pendingKey]).toEqual(pending);
         unmount();

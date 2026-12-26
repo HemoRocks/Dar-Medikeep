@@ -37,7 +37,7 @@ class SearchService {
    * Wrap one backend search item; display text is built where it is rendered.
    * @param {string} recordType - Backend group key, e.g. `blood_donations`
    * @param {Object} item - Item from that group
-   * @returns {Object|null} `{type, id, tags, data}`, or null for an unknown group
+   * @returns {{type: string, id: number, tags: string[], data: Record<string, unknown>} | null}
    */
   formatResultItem(recordType, item) {
     const config = RECORD_TYPE_BY_VALUE[recordType];

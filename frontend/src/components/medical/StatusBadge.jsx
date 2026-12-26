@@ -51,7 +51,7 @@ const StatusBadge = ({
   size = 'md',
   className = '',
   showIcon = false,
-  color, // Legacy prop for backward compatibility
+  color = /** @type {string | undefined} */ (undefined), // Legacy prop for backward compatibility
   variant = 'light',
   ...props
 }) => {

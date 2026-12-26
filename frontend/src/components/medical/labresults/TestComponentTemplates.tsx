@@ -83,7 +83,7 @@ function TestComponentTemplates({
   onError,
   disabled = false,
 }: TestComponentTemplatesProps): React.ReactElement {
-  const { t } = useTranslation(['medical', 'common', 'shared']);
+  const { t } = useTranslation(['medical', 'common', 'shared', 'labresults']);
   const [selectedTemplate, setSelectedTemplate] = useState<TestTemplate | null>(
     null
   );

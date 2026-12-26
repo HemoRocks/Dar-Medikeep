@@ -1,3 +1,4 @@
+import dayjs from 'dayjs';
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -197,7 +198,8 @@ function TrashManagement(): React.ReactElement {
     } catch (err: unknown) {
       const message = getErrorMessage(err, 'Failed to load trash contents');
       setError(message);
-      logger.error('trash_fetch_error', 'Failed to fetch trash contents', {
+      logger.error('Failed to fetch trash contents', {
+        event: 'trash_fetch_error',
         component: 'TrashManagement',
         error: message,
       });
@@ -241,7 +243,8 @@ function TrashManagement(): React.ReactElement {
         message,
         color: 'red',
       });
-      logger.error('trash_restore_error', 'Failed to restore file from trash', {
+      logger.error('Failed to restore file from trash', {
+        event: 'trash_restore_error',
         component: 'TrashManagement',
         error: message,
       });
@@ -273,14 +276,11 @@ function TrashManagement(): React.ReactElement {
         message,
         color: 'red',
       });
-      logger.error(
-        'trash_delete_error',
-        'Failed to permanently delete file from trash',
-        {
-          component: 'TrashManagement',
-          error: message,
-        }
-      );
+      logger.error('Failed to permanently delete file from trash', {
+        event: 'trash_delete_error',
+        component: 'TrashManagement',
+        error: message,
+      });
     } finally {
       setDeleting(null);
     }
@@ -315,7 +315,8 @@ function TrashManagement(): React.ReactElement {
         message,
         color: 'red',
       });
-      logger.error('trash_purge_error', 'Failed to purge expired trash files', {
+      logger.error('Failed to purge expired trash files', {
+        event: 'trash_purge_error',
         component: 'TrashManagement',
         error: message,
       });
@@ -447,7 +448,7 @@ function TrashManagement(): React.ReactElement {
               type="range"
               placeholder={t('trash.deletedDateRange', 'Deleted date range')}
               value={dateRange}
-              onChange={setDateRange}
+              onChange={([start, end]) => setDateRange([start ? dayjs(start).toDate() : null, end ? dayjs(end).toDate() : null])}
               clearable
               aria-label={t(
                 'trash.filterByDeletedDate',

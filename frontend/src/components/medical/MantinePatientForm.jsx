@@ -42,7 +42,7 @@ const MantinePatientForm = ({
   onInputChange,
   onSave,
   onCancel,
-  practitioners = [],
+  practitioners = /** @type {Array<{id: number, name: string, specialty?: string}>} */ ([]),
   saving = false,
   isCreating = false,
   onPhotoChange, // New callback for photo changes

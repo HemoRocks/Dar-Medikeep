@@ -820,7 +820,13 @@ const en = {
   },
 };
 
-const ar: typeof en = {
+type ArabicPluralForms<T> = {
+  [K in keyof T]: T[K] extends object ? ArabicPluralForms<T[K]> : T[K];
+} & {
+  [K in keyof T as K extends `${infer Stem}_other` ? `${Stem}_${'zero' | 'two' | 'few' | 'many'}` : never]?: string;
+};
+
+const ar: ArabicPluralForms<typeof en> = {
   choosePhoto: 'اختيار صورة',
   crumbs: {
     createUser: 'إنشاء مستخدم',
